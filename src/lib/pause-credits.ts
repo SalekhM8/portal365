@@ -482,13 +482,13 @@ export interface PartialMonthSettlement {
 }
 
 /**
- * @param opts.unpaidMonths  'YYYY-MM' keys of months whose subscription invoice
- *   was NOT actually paid (void / open / uncollectible). The calendar alone
- *   cannot know this: a pause starting after the 1st USED to be treated as
- *   "customer was charged" purely from the date, which credited paused days
- *   of months the gym never received (Zeeshan Mushtaq Rasul £30.97 and
- *   Zakariya Ali £49.68, Aug 2026). An unpaid month is written off: no credit,
- *   no post-resume charge.
+ * POLICY (4 Dec 2026): a pause moves NO money. Full months inside the window are
+ * skipped by Stripe's pause_collection; partial months are left exactly as they
+ * were billed. totalSettlementAmount and totalChargeAmount are therefore always 0
+ * now — kept in the shape so the cron / resume / UI callers need no restructuring.
+ *
+ * @param opts.unpaidMonths  'YYYY-MM' keys of months whose invoice was never
+ *   paid. Only used to annotate the breakdown (writtenOff) for display.
  */
 export function calculateSettlementBreakdown(period: PausePeriod, opts?: { unpaidMonths?: Set<string> }): SettlementBreakdown {
   const { startDate, endDate, monthlyPrice } = period
@@ -532,43 +532,26 @@ export function calculateSettlementBreakdown(period: PausePeriod, opts?: { unpai
       // Full month paused - no charge, skip billing
       fullMonthsSkipped.push(shortMonthName)
     } else if (pausedDaysInMonth > 0) {
-      // Partial month. Two flavours:
-      //  - "creditable": pause started AFTER day 1 → Stripe billed the full month
-      //    before pause_collection took effect. Refund the paused days.
-      //  - "non-creditable": pause covered day 1 → Stripe voided the month's
-      //    invoice, customer was not charged. The days between pause-end and the
-      //    end of the month are days the customer used but was never billed for,
-      //    so charge proration on those days against the next renewal.
+      // Partial month — NO MONEY MOVES. Gym policy (Suhail, 4 Dec 2026): a month
+      // is a month. If it was paid it stays paid, if it was voided it stays void;
+      // a pause never credits unused days and never charges days used after the
+      // pause ends. Billing simply restarts on the next 1st. Anything else is an
+      // admin doing it by hand (Credit note / Refund buttons).
+      // The breakdown entry is kept so screens can still say "Dec 2026: unchanged".
       const monthKey = `${year}-${String(monthNum + 1).padStart(2, '0')}`
       const writtenOff = !!opts?.unpaidMonths?.has(monthKey)
-      // "Charged" requires BOTH: the pause began after the 1st (Stripe raised the
-      // month's invoice) AND that invoice was actually paid.
-      const customerWasCharged = overlapStart.getTime() > monthStart.getTime() && !writtenOff
-      const dailyRate = monthlyPrice / daysInMonth
-      const credit = pausedDaysInMonth * dailyRate
-      const roundedCredit = Math.round(credit * 100) / 100
-      const usedDays = (customerWasCharged || writtenOff) ? 0 : (daysInMonth - pausedDaysInMonth)
-      const charge = usedDays * dailyRate
-      const roundedCharge = Math.round(charge * 100) / 100
-
       partialMonths.push({
         month: shortMonthName,
         year,
         monthNumber: monthNum + 1,
         pausedDays: pausedDaysInMonth,
         totalDaysInMonth: daysInMonth,
-        creditAmount: customerWasCharged ? roundedCredit : 0,
-        creditable: customerWasCharged,
+        creditAmount: 0,
+        creditable: false,
         ...(writtenOff ? { writtenOff: true } : {}),
-        usedDays,
-        chargeAmount: customerWasCharged ? 0 : roundedCharge
+        usedDays: 0,
+        chargeAmount: 0
       })
-
-      if (customerWasCharged) {
-        totalSettlement += roundedCredit
-      } else if (usedDays > 0) {
-        totalCharge += roundedCharge
-      }
     }
 
     // Move to first day of next month
@@ -580,10 +563,9 @@ export function calculateSettlementBreakdown(period: PausePeriod, opts?: { unpai
   
   // Generate description
   const parts: string[] = []
-  if (fullMonthsSkipped.length > 0) parts.push(`${fullMonthsSkipped.length} full month(s) voided`)
-  if (totalSettlement > 0) parts.push(`credit £${totalSettlement.toFixed(2)}`)
-  if (totalCharge > 0) parts.push(`post-resume charge £${totalCharge.toFixed(2)}`)
-  const description = parts.length > 0 ? parts.join(', ') : 'No pause days calculated'
+  if (fullMonthsSkipped.length > 0) parts.push(`${fullMonthsSkipped.length} full month(s) skipped (no bill)`)
+  if (partialMonths.length > 0) parts.push(`${partialMonths.map(p => p.month).join(', ')} unchanged — no credit, no extra charge`)
+  const description = parts.length > 0 ? parts.join('; ') : 'No pause days calculated'
 
   return {
     totalDays,

@@ -143,17 +143,11 @@ export async function POST(
         pauseConfig
       )
 
-      // If behavior is 'void', proactively void any open invoice
-      if (pauseBehavior === 'void') {
-        try {
-          const invoices = await stripeClient.invoices.list({ customer: updatedStripeSubscription.customer as string, limit: 3 })
-          for (const inv of invoices.data) {
-            if (inv.status === 'open') {
-              await stripeClient.invoices.voidInvoice(inv.id as string)
-            }
-          }
-        } catch {}
-      }
+      // No invoice voiding here. The Stripe customer may be a family parent, so
+      // "void every open invoice on the customer" could void a sibling's or the
+      // parent's unpaid bill. pause_collection already stops NEW invoices; an
+      // existing unpaid one stays unpaid and shows the member as Unpaid.
+      void updatedStripeSubscription
 
       stripeOperationSuccess = true
       console.log(`✅ [${operationId}] Stripe subscription paused successfully`)

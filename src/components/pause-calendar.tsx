@@ -173,14 +173,13 @@ export function PauseCalendar({
         // Full month covered
         fullMonthsSkipped.push(monthName)
       } else if (daysInPause > 0) {
-        // Partial month - needs settlement
-        const dailyRate = monthlyPrice / daysInMonth
-        const credit = daysInPause * dailyRate
+        // Partial month — left exactly as billed. Policy: a pause never credits
+        // unused days and never charges days after it ends.
         partialMonths.push({
           month: monthName,
           days: daysInPause,
           totalDays: daysInMonth,
-          credit: Math.round(credit * 100) / 100
+          credit: 0
         })
       }
       
@@ -311,10 +310,7 @@ export function PauseCalendar({
       const data = await res.json()
       
       if (data.success) {
-        const hasSettlement = pauseBreakdown.totalSettlement > 0
-        const msg = hasSettlement 
-          ? `Pause scheduled! Settlement of £${pauseBreakdown.totalSettlement.toFixed(2)} will apply.`
-          : `Pause scheduled! ${pauseBreakdown.fullMonthsSkipped.length} billing month(s) will be skipped.`
+        const msg = `Pause scheduled! ${pauseBreakdown.fullMonthsSkipped.length} billing month(s) will be skipped. No credits, no extra charges.`
         setSuccess(msg)
         clearSelection()
         await loadPauseWindows()
@@ -541,42 +537,30 @@ export function PauseCalendar({
                 </div>
               )}
 
-              {/* Partial months - SETTLEMENT */}
+              {/* Partial months - left as billed */}
               {pauseBreakdown.partialMonths.length > 0 && (
-                <div className="bg-amber-500/10 border border-amber-500/20 rounded-lg p-3">
-                  <div className="flex items-center gap-2 text-amber-400 font-medium text-sm mb-2">
+                <div className="bg-white/5 border border-white/10 rounded-lg p-3">
+                  <div className="flex items-center gap-2 text-white/80 font-medium text-sm mb-2">
                     <AlertCircle className="w-4 h-4" />
-                    Settlement (Partial Months)
+                    Part months — unchanged
                   </div>
                   <div className="space-y-1">
                     {pauseBreakdown.partialMonths.map((pm, idx) => (
                       <div key={idx} className="flex justify-between text-sm">
-                        <span className="text-white/80">
-                          {pm.month}: {pm.days}/{pm.totalDays} days
-                        </span>
-                        <span className="text-green-400 font-medium">
-                          -£{pm.credit.toFixed(2)}
-                        </span>
+                        <span className="text-white/80">{pm.month}: {pm.days}/{pm.totalDays} days paused</span>
+                        <span className="text-white/60">no credit, no charge</span>
                       </div>
                     ))}
                   </div>
-                  {pauseBreakdown.totalSettlement > 0 && (
-                    <div className="flex justify-between text-sm mt-2 pt-2 border-t border-white/10">
-                      <span className="text-white font-medium">Total Credit</span>
-                      <span className="text-green-400 font-bold">
-                        -£{pauseBreakdown.totalSettlement.toFixed(2)}
-                      </span>
-                    </div>
-                  )}
+                  <p className="text-xs text-white/50 mt-2">
+                    A month is a month: if it was paid it stays paid, if it was voided it stays void. Billing restarts on the next 1st after the pause.
+                  </p>
                 </div>
               )}
 
-              {/* No settlement needed message */}
-              {pauseBreakdown.partialMonths.length === 0 && pauseBreakdown.fullMonthsSkipped.length > 0 && (
-                <p className="text-xs text-white/50 text-center">
-                  ✨ No settlement needed - entire months will be skipped
-                </p>
-              )}
+              <p className="text-xs text-white/50 text-center">
+                Pauses never create credits. If money should move, do it manually with Credit note or Refund afterwards.
+              </p>
 
               {/* Reason input */}
               <input
@@ -634,8 +618,8 @@ export function PauseCalendar({
                             {formatShortDate(parseDate(pw.startDate.split('T')[0]))} → {formatShortDate(parseDate(pw.endDate.split('T')[0]))}
                           </div>
                           <div className="text-xs text-white/50">
-                            {pw.pausedDays} days • -£{pw.creditAmount?.toFixed(2) || '0.00'}
-                            {pw.status === 'CREDIT_APPLIED' && ' ✓ applied'}
+                            {pw.pausedDays} days{pw.creditAmount > 0 ? ` • -£${pw.creditAmount.toFixed(2)} (old rules)` : ''}
+                            {pw.status === 'CREDIT_APPLIED' && pw.creditAmount > 0 && ' ✓ applied'}
                           </div>
                         </div>
                       </div>

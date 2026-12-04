@@ -3,7 +3,7 @@ import { getServerSession } from 'next-auth/next'
 import { authOptions } from '@/lib/auth'
 import { prisma } from '@/lib/prisma'
 import { CHECKIN_BLOCK_MS, CHECKIN_BLOCK_HOURS } from '@/lib/checkin'
-import { effectiveMemberStatus } from '@/lib/member-status'
+import { effectiveMemberStatus, isUnpaidThisMonth, ukMonthStart } from '@/lib/member-status'
 import { outsidePlanDays } from '@/lib/plan-access'
 
 const ALLOWED = ['RECEPTIONIST', 'ADMIN', 'SUPER_ADMIN']
@@ -39,7 +39,8 @@ export async function POST(request: NextRequest) {
   const membership = await prisma.membership.findFirst({ where: { userId }, orderBy: { updatedAt: 'desc' } })
   // snapshot the EFFECTIVE status (cash-package aware) — this is what the Today
   // list and the wall screen render, so a raw old CANCELLED sub must not leak here
-  const { status } = effectiveMemberStatus(sub, membership)
+  const monthPays = await prisma.payment.findMany({ where: { userId, stripeInvoiceId: { not: null }, createdAt: { gte: ukMonthStart() } }, select: { status: true, createdAt: true, stripeInvoiceId: true, failureReason: true } })
+  const { status } = effectiveMemberStatus(sub, membership, { unpaidThisMonth: isUnpaidThisMonth(monthPays) })
   // Flag (don't block) visits on days the plan doesn't cover, e.g. a weekend plan on a Monday
   const offPlan = outsidePlanDays(membership?.membershipType || sub?.membershipType || null)
 

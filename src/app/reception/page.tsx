@@ -20,6 +20,7 @@ type Entry = { userId?: string; time: string; name: string; photo: string | null
 const PILL: Record<string, { label: string; sub: string; cls: string; dot: string }> = {
   ACTIVE:    { label: 'Active',        sub: 'Good to go',                           cls: 'bg-green-100 text-green-800',   dot: 'bg-green-600' },
   TRIALING:  { label: 'Active',        sub: 'Good to go',                           cls: 'bg-green-100 text-green-800',   dot: 'bg-green-600' },
+  UNPAID:    { label: 'Unpaid',        sub: "This month's payment failed or was voided — take payment before they train", cls: 'bg-red-100 text-red-800', dot: 'bg-red-600' },
   PAST_DUE:  { label: 'Payment due',   sub: 'Let in — mention the failed payment',  cls: 'bg-amber-100 text-amber-800',   dot: 'bg-amber-500' },
   PAUSED:    { label: 'Paused',        sub: 'Membership is paused',                 cls: 'bg-zinc-200 text-zinc-700',     dot: 'bg-zinc-500' },
   CANCELLED: { label: 'Cancelled',     sub: 'No active membership',                 cls: 'bg-red-100 text-red-800',       dot: 'bg-red-600' },
