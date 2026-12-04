@@ -3,7 +3,6 @@ import { getServerSession } from 'next-auth/next'
 import { authOptions } from '@/lib/auth'
 import { prisma } from '@/lib/prisma'
 import { getStripeClient } from '@/lib/stripe'
-import { chargeProration, prorateRemainderOfMonth } from '@/lib/proration'
 import { calculateSettlementBreakdown } from '@/lib/pause-credits'
 
 /**
@@ -153,42 +152,14 @@ export async function POST(
       const account = ((pausedSubscription as any).stripeAccountKey || 'SU')
       const customerId = (pausedSubscription as any).stripeCustomerId as string
 
-      // STEP 2: charge the prorated remainder of THIS month BEFORE resuming.
-      // The gym bills on the 1st, so resuming mid-month owes for the days left
-      // until the 1st of next month. (Previously this read current_period_end off
-      // the subscription object, which is undefined in stripe@18 → NaN → the
-      // charge was silently skipped and members resumed for free.)
-      const monthlyPrice = Number(pausedSubscription.monthlyPrice) || 0
-      const { amountPence, remainingDays, daysInMonth } = prorateRemainderOfMonth(monthlyPrice)
-      console.log(`📊 [${operationId}] Resume proration: ${remainingDays}/${daysInMonth} days @ £${monthlyPrice} => £${(amountPence / 100).toFixed(2)}`)
+      // STEP 2 (policy, 4 Dec 2026): NO remainder-of-month charge on resume. A pause
+      // moves no money in either direction — billing simply restarts on the next 1st.
+      // If the desk wants money for the days between resume and the 1st, that is a
+      // manual charge, not an automatic one.
+      void account; void customerId; void paidCurrentMonth
+      console.log(`ℹ️ [${operationId}] Resume: no proration charged (policy: pauses never credit or charge part-months)`)
 
-      if (paidCurrentMonth) {
-        console.log(`ℹ️ [${operationId}] Pause started mid-month this month — member already paid this month in full, skipping remainder-of-month charge`)
-      }
-      if (amountPence > 0 && !paidCurrentMonth) {
-        // Idempotency key makes this safe to retry — never double-charges.
-        const result = await chargeProration({
-          account,
-          customerId,
-          amountPence,
-          description: `Resume proration: ${remainingDays} days`,
-          metadata: { reason: 'resume_proration', operationId, dbSubscriptionId: pausedSubscription.id },
-          idempotencyKey: `resume-proration:${pausedSubscription.id}:${amountPence}`,
-        })
-        if (!result.paid) {
-          // Do NOT unpause for free. Stay paused and surface the failure.
-          return NextResponse.json({
-            success: false,
-            error: `Could not collect the £${(amountPence / 100).toFixed(2)} resume charge (${result.error || 'card declined'}). Member stays paused — ask them to update their card and retry.`,
-            code: 'RESUME_PRORATION_FAILED',
-            operationId,
-          }, { status: 402 })
-        }
-        prorationCharged = result.amountPaidPence / 100
-        console.log(`✅ [${operationId}] Resume proration paid: £${prorationCharged.toFixed(2)} (invoice ${result.invoiceId})`)
-      }
-
-      // STEP 3: proration collected (or £0 genuinely owed) — NOW unpause.
+      // STEP 3: NOW unpause.
       // We do NOT auto-pay any other open invoice here: the resume charge above is
       // the only money owed for resuming; normal Stripe billing handles the rest.
       // (The old "pay any open invoice" sweep could overcharge on top of this.)

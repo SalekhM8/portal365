@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from 'next/server'
 import { getServerSession } from 'next-auth/next'
 import { authOptions } from '@/lib/auth'
 import { prisma } from '@/lib/prisma'
-import { effectiveMemberStatus } from '@/lib/member-status'
+import { effectiveMemberStatus, isUnpaidThisMonth, ukMonthStart } from '@/lib/member-status'
 import { planAccessDays, planAllowedWeekdays, ukWeekday } from '@/lib/plan-access'
 
 const ALLOWED = ['RECEPTIONIST', 'ADMIN', 'SUPER_ADMIN']
@@ -21,7 +21,8 @@ export async function GET(request: NextRequest) {
   const membership = await prisma.membership.findFirst({ where: { userId }, orderBy: { updatedAt: 'desc' } })
   let ec: any = {}
   try { ec = u.emergencyContact ? JSON.parse(u.emergencyContact) : {} } catch {}
-  const { status, isOfflinePackage: isOffline } = effectiveMemberStatus(sub, membership)
+  const monthPays = await prisma.payment.findMany({ where: { userId, stripeInvoiceId: { not: null }, createdAt: { gte: ukMonthStart() } }, select: { status: true, createdAt: true, stripeInvoiceId: true, failureReason: true } })
+  const { status, isOfflinePackage: isOffline } = effectiveMemberStatus(sub, membership, { unpaidThisMonth: isUnpaidThisMonth(monthPays) })
   const plan = membership?.membershipType || sub?.membershipType || null
   const since30 = new Date(Date.now() - 30 * 24 * 3600 * 1000)
   const since90 = new Date(Date.now() - 90 * 24 * 3600 * 1000)

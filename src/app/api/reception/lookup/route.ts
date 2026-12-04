@@ -3,7 +3,7 @@ import { getServerSession } from 'next-auth/next'
 import { authOptions } from '@/lib/auth'
 import { prisma } from '@/lib/prisma'
 import { CHECKIN_BLOCK_MS } from '@/lib/checkin'
-import { effectiveMemberStatus } from '@/lib/member-status'
+import { effectiveMemberStatus, isUnpaidThisMonth, ukMonthStart } from '@/lib/member-status'
 import { outsidePlanDays, planAccessDays, planAllowedWeekdays, ukWeekday } from '@/lib/plan-access'
 
 const ALLOWED = ['RECEPTIONIST', 'ADMIN', 'SUPER_ADMIN']
@@ -53,7 +53,8 @@ export async function POST(request: NextRequest) {
       orderBy: { accessTime: 'desc' },
     })
     const todayCheckin = lastCheckin && lastCheckin.accessTime >= startOfDay ? lastCheckin : null
-    const { status, isOfflinePackage } = effectiveMemberStatus(sub, membership)
+    const monthPays = await prisma.payment.findMany({ where: { userId: u.id, stripeInvoiceId: { not: null }, createdAt: { gte: ukMonthStart() } }, select: { status: true, createdAt: true, stripeInvoiceId: true, failureReason: true } })
+    const { status, isOfflinePackage } = effectiveMemberStatus(sub, membership, { unpaidThisMonth: isUnpaidThisMonth(monthPays) })
     const plan = membership?.membershipType || sub?.membershipType || null
     // How often they come, and how often on days their plan doesn't cover (last 30 days)
     const since30 = new Date(Date.now() - 30 * 24 * 3600 * 1000)

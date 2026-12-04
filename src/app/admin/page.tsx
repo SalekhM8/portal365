@@ -80,6 +80,7 @@ interface VATStatus {
 interface CustomerDetail {
   id: string
   pin?: string | null
+  unpaidThisMonth?: boolean
   account?: string
   stripeCustomerId?: string | null
   name: string
@@ -2110,6 +2111,9 @@ function AdminDashboardContent() {
                             <Badge variant={getStatusBadgeVariant(customer.status)}>
                               {customer.status}
                             </Badge>
+                            {customer.unpaidThisMonth && (
+                              <Badge variant="destructive" className="text-xs">Unpaid this month</Badge>
+                            )}
                             {(customer as any).pendingPackage ? (
                               <Badge variant="outline" className="text-xs border-green-500/40 text-green-300">
                                 → {(customer as any).pendingPackage.name}
@@ -2576,7 +2580,7 @@ function AdminDashboardContent() {
                   <Pencil onClick={() => { const parts = (selectedCustomer.name || '').split(' '); setEditField({ key: 'name', label: 'Name', v1: parts[0] || '', v2: parts.slice(1).join(' ') }) }} />
                 </p>
                 <p className="text-white/80 text-sm">
-                  {selectedCustomer.membershipType} • {selectedCustomer.status}
+                  {selectedCustomer.membershipType} • {selectedCustomer.unpaidThisMonth ? "UNPAID — this month's payment failed or was voided" : selectedCustomer.status}
                   {selectedCustomer.account && <> • {selectedCustomer.account}</>}
                 </p>
                 {selectedCustomer.familyContext?.isChild && (

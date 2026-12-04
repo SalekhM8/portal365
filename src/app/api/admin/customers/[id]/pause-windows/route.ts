@@ -3,7 +3,7 @@ import { getServerSession } from 'next-auth/next'
 import { authOptions } from '@/lib/auth'
 import { prisma } from '@/lib/prisma'
 import { 
-  calculatePauseCredit, 
+  
   calculateSettlementBreakdown,
   validatePauseWindow,
   decimalToNumber 
@@ -70,18 +70,14 @@ export async function GET(
     const windowsWithCredits = pauseWindows
       .filter((window: any) => window.startDate && window.endDate)
       .map((window: any) => {
-        const credit = calculatePauseCredit({
-          startDate: new Date(window.startDate),
-          endDate: new Date(window.endDate),
-          monthlyPrice: decimalToNumber(subscription.monthlyPrice)
-        })
-
         return {
           id: window.id,
           startDate: window.startDate,
           endDate: window.endDate,
-          pausedDays: window.pausedDays ?? credit.pausedDays,
-          creditAmount: window.creditAmount ? decimalToNumber(window.creditAmount) : credit.creditAmount,
+          pausedDays: window.pausedDays ?? 0,
+          // Historic windows may carry a credit that was applied under the old
+          // rules; new windows are always 0 (pauses no longer move money).
+          creditAmount: window.creditAmount ? decimalToNumber(window.creditAmount) : 0,
           creditAppliedAt: window.creditAppliedAt,
           stripeInvoiceItemId: window.stripeInvoiceItemId,
           status: window.status,
@@ -211,7 +207,7 @@ export async function POST(
         startDate: start,
         endDate: end,
         pausedDays: settlement.totalDays,
-        creditAmount: settlement.totalSettlementAmount,
+        creditAmount: 0, // policy: pauses never credit
         status: shouldStartImmediately ? 'ACTIVE' : 'SCHEDULED',
         reason: reason || null,
         createdBy: `${adminUser.firstName} ${adminUser.lastName}`
@@ -404,29 +400,8 @@ export async function DELETE(
       }
     }
 
-    // Calculate partial credit for days actually paused (if ACTIVE)
-    let partialCredit = 0
-    if (wasActive && pauseWindow.startDate) {
-      const today = new Date()
-      today.setUTCHours(0, 0, 0, 0)
-      const startDate = new Date(pauseWindow.startDate)
-      
-      // Only calculate credit if pause actually started
-      if (startDate <= today) {
-        const actualEndDate = new Date(today)
-        actualEndDate.setDate(actualEndDate.getDate() - 1) // Yesterday was last paused day
-        
-        if (actualEndDate >= startDate) {
-          const { calculateSettlementBreakdown, decimalToNumber: toNum } = require('@/lib/pause-credits')
-          const settlement = calculateSettlementBreakdown({
-            startDate,
-            endDate: actualEndDate,
-            monthlyPrice: toNum(sub.monthlyPrice)
-          })
-          partialCredit = settlement.totalSettlementAmount
-        }
-      }
-    }
+    // Policy: pauses never credit, so cancelling / ending one early owes nothing.
+    const partialCredit = 0
 
     // Update to cancelled
     await (prisma as any).subscriptionPauseWindow.update({

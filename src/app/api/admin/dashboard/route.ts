@@ -4,6 +4,7 @@ export const revalidate = 0
 export const fetchCache = 'force-no-store'
 export const runtime = 'nodejs'
 import { NextResponse } from 'next/server'
+import { isUnpaidThisMonth, ukMonthStart } from '@/lib/member-status'
 import { getServerSession } from 'next-auth/next'
 import { authOptions, hasPermission } from '@/lib/auth'
 import { prisma } from '@/lib/prisma'
@@ -553,6 +554,13 @@ export async function GET(request: Request) {
 
     // Prefetch upcoming pause windows for all listed subscriptions
     const subIds = customers.map((c: any) => c.subscriptions?.[0]?.id).filter((x: any) => !!x)
+    // This month's subscription invoices per member, for the "Unpaid" flag
+    const monthInvoicePays = await prisma.payment.findMany({
+      where: { userId: { in: customers.map((c: any) => c.id) }, stripeInvoiceId: { not: null }, createdAt: { gte: ukMonthStart() } },
+      select: { userId: true, status: true, createdAt: true, stripeInvoiceId: true, failureReason: true }
+    })
+    const monthPaysByUser = new Map<string, typeof monthInvoicePays>()
+    for (const p of monthInvoicePays) { const a = monthPaysByUser.get(p.userId) || []; a.push(p); monthPaysByUser.set(p.userId, a) }
     const upcomingWindows = subIds.length
       ? await (prisma as any).subscriptionPauseWindow.findMany({
           where: {
@@ -964,6 +972,7 @@ export async function GET(request: Request) {
         pin: (customer as any).pin || null,
         membershipType: membership?.membershipType || 'None',
         status: derivedStatus,
+        unpaidThisMonth: !isOfflinePackage && !!subscription && ['ACTIVE', 'TRIALING', 'PAST_DUE'].includes(subscription.status) && isUnpaidThisMonth(monthPaysByUser.get(customer.id) || []),
         subscriptionStatus: subscription?.status || 'NO_SUBSCRIPTION',
         membershipStatus: membership?.status || 'NO_MEMBERSHIP',
         cancelAtPeriodEnd: subscription?.cancelAtPeriodEnd || false,
