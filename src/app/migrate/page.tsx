@@ -31,7 +31,7 @@ export default function MigratePage() {
   }, [])
 
   return (
-    <div className="min-h-screen bg-black text-white">
+    <div className="min-h-screen bg-canvas text-white">
       {/* Background Elements */}
       <div className="absolute inset-0 overflow-hidden">
         <div className="absolute top-20 left-10 w-72 h-72 bg-red-500/10 rounded-full blur-3xl"></div>
@@ -43,26 +43,26 @@ export default function MigratePage() {
         {/* Header */}
         <div className="text-center mb-12 space-y-6">
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-8 mb-8">
-            <Link href="/" className="inline-flex items-center gap-2 text-white/60 hover:text-white transition-colors">
+            <Link href="/" className="inline-flex items-center gap-2 text-muted hover:text-ink transition-colors">
               <ArrowLeft className="h-4 w-4" />
               Back to Portal365
             </Link>
             
             <div className="inline-flex items-center gap-3 px-4 py-2 bg-orange-500/20 border border-orange-500/30 rounded-full">
-              <RefreshCw className="h-5 w-5 text-orange-400" />
-              <span className="text-orange-300 font-medium">Migration Portal</span>
+              <RefreshCw className="h-5 w-5 text-orange-700" />
+              <span className="text-orange-700 font-medium">Migration Portal</span>
             </div>
           </div>
 
           <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold leading-tight">
-            Welcome, <span className="bg-gradient-to-r from-orange-400 to-red-500 bg-clip-text text-transparent">Existing Members!</span>
+            Welcome, <span className="text-aura">Existing Members!</span>
           </h1>
           
-          <p className="text-lg text-white/70 max-w-2xl mx-auto">
+          <p className="text-lg text-ink2 max-w-2xl mx-auto">
             Moving from GoCardless/Direct Debit to our new system. Select your membership below - <strong className="text-white">no payment today</strong>, your first charge will be on the <strong className="text-white">1st of next month</strong>.
           </p>
 
-          <div className="flex items-center justify-center gap-2 text-green-400">
+          <div className="flex items-center justify-center gap-2 text-green-700">
             <CheckCircle2 className="h-5 w-5" />
             <span>Immediate access &bull; No proration &bull; First charge May 1st</span>
           </div>
@@ -71,15 +71,15 @@ export default function MigratePage() {
         {/* Plans Grid */}
         {loading ? (
           <div className="flex items-center justify-center py-20">
-            <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-white"></div>
+            <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-ink"></div>
           </div>
         ) : (
           <div className="space-y-12">
             {/* Aura MMA Plans */}
             <div>
               <h2 className="text-2xl font-bold text-white mb-6 flex items-center gap-3">
-                <span className="bg-gradient-to-r from-red-500 to-orange-500 bg-clip-text text-transparent">Aura MMA</span>
-                <Badge variant="outline" className="text-orange-400 border-orange-400/30">Mixed Martial Arts</Badge>
+                <span className="text-aura">Aura MMA</span>
+                <Badge variant="outline" className="text-orange-700 border-orange-400/30">Mixed Martial Arts</Badge>
               </h2>
               <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
                 {plans.filter(p => p.migrationOnly && (p.preferredEntities || []).includes('aura_mma')).map((plan) => (
@@ -91,8 +91,8 @@ export default function MigratePage() {
             {/* Women's Striking Plans */}
             <div>
               <h2 className="text-2xl font-bold text-white mb-6 flex items-center gap-3">
-                <span className="bg-gradient-to-r from-pink-500 to-purple-500 bg-clip-text text-transparent">Women's Striking Classes</span>
-                <Badge variant="outline" className="text-pink-400 border-pink-400/30">Ladies Only</Badge>
+                <span className="text-aura">Women's Striking Classes</span>
+                <Badge variant="outline" className="text-pink-700 border-pink-400/30">Ladies Only</Badge>
               </h2>
               <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
                 {plans.filter(p => p.migrationOnly && (p.preferredEntities || []).includes('aura_womens')).map((plan) => (
@@ -104,7 +104,7 @@ export default function MigratePage() {
         )}
 
         {/* Footer Note */}
-        <div className="mt-12 text-center text-white/50 text-sm">
+        <div className="mt-12 text-center text-muted text-sm">
           <p>Questions? Contact us at the gym or message us on WhatsApp.</p>
         </div>
       </div>
@@ -129,32 +129,32 @@ function PlanCard({ plan, business, accentColor = 'orange' }: { plan: any; busin
 
   return (
     <Link href={`/register/details?business=${business}&plan=${plan.key}&start=firstOfNextMonth`}>
-      <Card className={`group bg-white/5 border-white/10 hover:bg-white/10 hover:border-${accentColor}-500/30 transition-all duration-500 cursor-pointer backdrop-blur-sm h-full`}>
+      <Card className={`group bg-white/70 border-line hover:bg-black/5 hover:border-${accentColor}-500/30 transition-all duration-500 cursor-pointer backdrop-blur-sm h-full`}>
         <CardHeader className="text-center space-y-4 p-6">
-          <div className={`mx-auto p-3 rounded-xl bg-gradient-to-br ${colors.icon} text-white shadow-lg w-fit`}>
+          <div className={`mx-auto p-3 rounded-3xl bg-ink ${colors.icon} text-white shadow-lg w-fit`}>
             <Dumbbell className="h-6 w-6" />
           </div>
           <div className="space-y-2">
             <CardTitle className="text-xl text-white font-bold">{plan.displayName || plan.name}</CardTitle>
-            <CardDescription className="text-white/60">{plan.description}</CardDescription>
+            <CardDescription className="text-muted">{plan.description}</CardDescription>
           </div>
           <div className="space-y-1">
             <div className="text-4xl font-bold text-white">£{plan.monthlyPrice}</div>
-            <div className="text-sm text-white/50">/month</div>
+            <div className="text-sm text-muted">/month</div>
           </div>
         </CardHeader>
         
         <CardContent className="space-y-3 px-6 pb-4">
           {(plan.features || []).map((feature: string, i: number) => (
-            <div key={i} className="flex items-start gap-3 text-sm text-white/70">
-              <CheckCircle2 className="h-4 w-4 text-green-400 flex-shrink-0 mt-0.5" />
+            <div key={i} className="flex items-start gap-3 text-sm text-ink2">
+              <CheckCircle2 className="h-4 w-4 text-green-700 flex-shrink-0 mt-0.5" />
               <span>{feature}</span>
             </div>
           ))}
         </CardContent>
         
         <CardFooter className="p-6 pt-2">
-          <Button className={`w-full bg-gradient-to-r ${colors.button} text-white font-semibold py-6 rounded-xl transition-all duration-300 group-hover:shadow-lg ${colors.shadow}`}>
+          <Button className={`w-full bg-ink ${colors.button} text-white font-semibold py-6 rounded-3xl transition-all duration-300 group-hover:shadow-lg ${colors.shadow}`}>
             Select {plan.displayName || plan.name}
             <ArrowRight className="h-5 w-5 ml-2 group-hover:translate-x-1 transition-transform duration-300" />
           </Button>

@@ -14,7 +14,7 @@ const businessConfigs = {
   aura_mma: {
     name: 'Aura MMA',
     icon: Dumbbell,
-    color: 'bg-gradient-to-br from-red-500 to-red-600',
+    color: 'bg-aura',
     description: 'Premier martial arts training facility',
     memberships: [
       { type: 'FULL_ADULT', popular: true },
@@ -27,7 +27,7 @@ const businessConfigs = {
   aura_womens: {
     name: "Women's Striking Classes",
     icon: Heart,
-    color: 'bg-gradient-to-br from-pink-500 to-pink-600',
+    color: 'bg-aura',
     description: 'Dedicated women-only striking program',
     memberships: [
       { type: 'WOMENS_CLASSES', popular: true }
@@ -75,7 +75,7 @@ function RegisterContent() {
   // Show business selection if no business selected
   if (!selectedBusiness) {
     return (
-      <div className="min-h-screen bg-black text-white">
+      <div className="min-h-screen bg-canvas text-white">
         {/* Background Elements */}
         <div className="absolute inset-0">
           <div className="absolute top-20 left-10 w-72 h-72 bg-red-500/10 rounded-full blur-3xl"></div>
@@ -84,14 +84,14 @@ function RegisterContent() {
         
         <div className="relative container mx-auto px-4 sm:px-6 py-12 max-w-4xl">
           <div className="text-center mb-12 space-y-4">
-            <Link href="/" className="inline-flex items-center gap-2 text-white/60 hover:text-white transition-colors mb-6">
+            <Link href="/" className="inline-flex items-center gap-2 text-muted hover:text-ink transition-colors mb-6">
               <ArrowLeft className="h-4 w-4" />
               Back to Portal365
             </Link>
             <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold leading-tight text-center">
-              Choose a <span className="bg-gradient-to-r from-red-500 to-red-700 bg-clip-text text-transparent">Business</span> to Join
+              Choose a <span className="text-aura">Business</span> to Join
             </h1>
-            <p className="text-lg text-white/70 max-w-2xl mx-auto">
+            <p className="text-lg text-ink2 max-w-2xl mx-auto">
               Select which business you'd like to become a member of
             </p>
           </div>
@@ -102,22 +102,22 @@ function RegisterContent() {
               return (
                 <Card 
                   key={key}
-                  className="group bg-white/5 border-white/10 hover:bg-white/10 hover:border-white/20 transition-all duration-500 cursor-pointer backdrop-blur-sm"
+                  className="group bg-white/70 border-line hover:bg-black/5 hover:border-line transition-all duration-500 cursor-pointer backdrop-blur-sm"
                   onClick={() => setSelectedBusiness(key)}
                 >
                   <CardHeader className="p-6 sm:p-8">
                     <div className="flex items-center gap-4">
-                      <div className={`p-4 rounded-xl ${business.color} text-white shadow-lg`}>
+                      <div className={`p-4 rounded-3xl ${business.color} text-white shadow-lg`}>
                         <IconComponent className="h-7 w-7" />
                       </div>
                       <div>
                         <CardTitle className="text-xl sm:text-2xl text-white font-bold">{business.name}</CardTitle>
-                        <CardDescription className="text-white/70 text-base">{business.description}</CardDescription>
+                        <CardDescription className="text-ink2 text-base">{business.description}</CardDescription>
                       </div>
                     </div>
                   </CardHeader>
                   <CardContent className="p-6 sm:p-8 pt-0">
-                    <Button className="w-full bg-white text-black hover:bg-white/90 font-semibold text-base py-6 rounded-xl transition-all duration-300 group-hover:shadow-lg group-hover:shadow-white/20">
+                    <Button className="w-full bg-ink text-white hover:bg-ink/90 font-semibold text-base py-6 rounded-3xl transition-all duration-300 group-hover:shadow-lg group-hover:shadow-white/20">
                       Join {business.name}
                       <ArrowRight className="h-5 w-5 ml-2 group-hover:translate-x-1 transition-transform duration-300" />
                     </Button>
@@ -132,7 +132,7 @@ function RegisterContent() {
   }
 
   return (
-    <div className="min-h-screen bg-black text-white">
+    <div className="min-h-screen bg-canvas text-white">
       {/* Background Elements */}
       <div className="absolute inset-0">
         <div className="absolute top-20 left-10 w-72 h-72 bg-red-500/10 rounded-full blur-3xl"></div>
@@ -142,20 +142,20 @@ function RegisterContent() {
       <div className="relative container mx-auto px-4 sm:px-6 py-12 max-w-6xl space-y-12">
         {/* Header */}
         <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4 mb-12">
-          <Link href="/" className="text-white/60 hover:text-white transition-colors">
+          <Link href="/" className="text-muted hover:text-ink transition-colors">
             <ArrowLeft className="h-5 w-5" />
           </Link>
           <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4">
             {currentBusiness && (
               <>
-                <div className={`p-3 rounded-xl ${currentBusiness.color} text-white shadow-lg`}>
+                <div className={`p-3 rounded-3xl ${currentBusiness.color} text-white shadow-lg`}>
                   <currentBusiness.icon className="h-6 w-6" />
                 </div>
                 <div>
                   <h1 className="text-2xl sm:text-3xl font-bold leading-tight">
-                    Join <span className="bg-gradient-to-r from-red-500 to-red-700 bg-clip-text text-transparent">{currentBusiness.name}</span>
+                    Join <span className="text-aura">{currentBusiness.name}</span>
                   </h1>
-                  <p className="text-lg text-white/70 mt-2">{currentBusiness.description}</p>
+                  <p className="text-lg text-ink2 mt-2">{currentBusiness.description}</p>
                 </div>
               </>
             )}
@@ -166,7 +166,7 @@ function RegisterContent() {
         <div className="space-y-8">
           <div className="text-center space-y-4">
             <h2 className="text-2xl sm:text-3xl font-bold text-white">Select Your Membership</h2>
-            <p className="text-white/70 text-lg">Choose the plan that fits your training goals</p>
+            <p className="text-ink2 text-lg">Choose the plan that fits your training goals</p>
           </div>
           
           <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3 max-w-6xl mx-auto">
@@ -175,13 +175,13 @@ function RegisterContent() {
               return (
                 <Link key={index} href={`/register/details?business=${selectedBusiness}&plan=${plan.key}`}>
                   <Card 
-                    className={`group bg-white/5 border-white/10 hover:bg-white/10 hover:border-white/20 transition-all duration-500 cursor-pointer backdrop-blur-sm h-full ${
+                    className={`group bg-white/70 border-line hover:bg-black/5 hover:border-line transition-all duration-500 cursor-pointer backdrop-blur-sm h-full ${
                       (plan as any).popular ? 'ring-2 ring-red-500/50 relative' : ''
                     }`}
                   >
                     {(plan as any).popular && (
                       <div className="absolute -top-4 left-1/2 transform -translate-x-1/2">
-                        <Badge className="bg-gradient-to-r from-red-500 to-red-700 text-white border-0 px-4 py-1">
+                        <Badge className="bg-aura text-white border-0 px-4 py-1">
                           <Crown className="h-3 w-3 mr-1" />
                           Most Popular
                         </Badge>
@@ -191,27 +191,27 @@ function RegisterContent() {
                     <CardHeader className="text-center space-y-4 p-6 sm:p-8">
                       <div className="space-y-2">
                         <CardTitle className="text-xl sm:text-2xl text-white font-bold">{plan.displayName}</CardTitle>
-                        <CardDescription className="text-white/70 text-base">{plan.description}</CardDescription>
+                        <CardDescription className="text-ink2 text-base">{plan.description}</CardDescription>
                       </div>
                       <div className="space-y-1">
                         <div className="text-4xl sm:text-5xl font-bold text-white">
                           £{plan.monthlyPrice}
                         </div>
-                        <div className="text-sm text-white/60">/month</div>
+                        <div className="text-sm text-muted">/month</div>
                       </div>
                     </CardHeader>
                     
                     <CardContent className="space-y-4 p-6 sm:p-8 pt-0">
                       {plan.features.map((feature: string, featureIndex: number) => (
-                        <div key={featureIndex} className="flex items-start gap-3 text-sm text-white/80">
-                          <CheckCircle2 className="h-4 w-4 text-green-400 flex-shrink-0 mt-0.5" />
+                        <div key={featureIndex} className="flex items-start gap-3 text-sm text-ink/80">
+                          <CheckCircle2 className="h-4 w-4 text-green-700 flex-shrink-0 mt-0.5" />
                           <span className="leading-relaxed">{feature}</span>
                         </div>
                       ))}
                     </CardContent>
                     
                     <CardFooter className="p-6 sm:p-8 pt-0">
-                      <Button className="w-full bg-white text-black hover:bg-white/90 font-semibold text-base py-6 rounded-xl transition-all duration-300 group-hover:shadow-lg group-hover:shadow-white/20">
+                      <Button className="w-full bg-ink text-white hover:bg-ink/90 font-semibold text-base py-6 rounded-3xl transition-all duration-300 group-hover:shadow-lg group-hover:shadow-white/20">
                         Choose {plan.displayName}
                         <ArrowRight className="h-5 w-5 ml-2 group-hover:translate-x-1 transition-transform duration-300" />
                       </Button>
@@ -230,8 +230,8 @@ function RegisterContent() {
 export default function RegisterPage() {
   return (
     <Suspense fallback={
-      <div className="min-h-screen bg-black flex items-center justify-center">
-        <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-white"></div>
+      <div className="min-h-screen bg-canvas flex items-center justify-center">
+        <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-ink"></div>
       </div>
     }>
       <RegisterContent />

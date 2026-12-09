@@ -41,13 +41,13 @@ const businessConfigs = {
   aura_mma: {
     name: 'Aura MMA',
     icon: Dumbbell,
-    color: 'bg-gradient-to-br from-red-500 to-red-700',
+    color: 'bg-aura',
     description: 'Premier martial arts training facility'
   },
   aura_womens: {
     name: "Women's Striking Classes",
     icon: Heart,
-    color: 'bg-gradient-to-br from-pink-500 to-pink-600',
+    color: 'bg-aura',
     description: 'Dedicated women-only striking program'
   }
 } as const
@@ -270,17 +270,17 @@ function RegisterDetailsContent() {
 
   if (!currentBusiness || !currentPlan) {
     return (
-      <div className="min-h-screen bg-black flex items-center justify-center">
+      <div className="min-h-screen bg-canvas flex items-center justify-center">
         <div className="text-center space-y-4">
-          <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-white mx-auto"></div>
-          <p className="text-white/70">Loading registration details...</p>
+          <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-ink mx-auto"></div>
+          <p className="text-ink2">Loading registration details...</p>
         </div>
       </div>
     )
   }
 
   return (
-    <div className="min-h-screen bg-black text-white">
+    <div className="min-h-screen bg-canvas text-white">
       {/* Background Elements */}
       <div className="absolute inset-0">
         <div className="absolute top-20 left-10 w-72 h-72 bg-red-500/10 rounded-full blur-3xl"></div>
@@ -290,18 +290,18 @@ function RegisterDetailsContent() {
       <div className="relative container mx-auto px-4 sm:px-6 py-8 max-w-4xl">
         {/* Header */}
         <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4 mb-8">
-          <Link href={`/register?business=${selectedBusiness}`} className="text-white/60 hover:text-white transition-colors">
+          <Link href={`/register?business=${selectedBusiness}`} className="text-muted hover:text-ink transition-colors">
             <ArrowLeft className="h-5 w-5" />
           </Link>
           <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4">
-            <div className={`p-3 rounded-xl ${currentBusiness.color} text-white shadow-lg`}>
+            <div className={`p-3 rounded-3xl ${currentBusiness.color} text-white shadow-lg`}>
               <currentBusiness.icon className="h-6 w-6" />
             </div>
             <div>
               <h1 className="text-2xl sm:text-3xl md:text-4xl font-bold leading-tight">
-                Join <span className="bg-gradient-to-r from-red-500 to-red-700 bg-clip-text text-transparent">{currentBusiness.name}</span>
+                Join <span className="text-aura">{currentBusiness.name}</span>
               </h1>
-              <p className="text-white/70 mt-1">{currentPlan.displayName} Membership</p>
+              <p className="text-ink2 mt-1">{currentPlan.displayName} Membership</p>
             </div>
           </div>
         </div>
@@ -309,17 +309,17 @@ function RegisterDetailsContent() {
         <div className="grid gap-8 lg:grid-cols-3">
           {/* Registration Form */}
           <div className="lg:col-span-2">
-            <Card className="bg-white/5 border-white/10 backdrop-blur-sm">
+            <Card className="bg-white/70 border-line backdrop-blur-sm">
               <CardHeader className="p-6 sm:p-8">
                 <CardTitle className="text-2xl text-white">Complete Your Registration</CardTitle>
-                <CardDescription className="text-white/70">
+                <CardDescription className="text-ink2">
                   Fill in your details to start your martial arts journey
                 </CardDescription>
               </CardHeader>
               <CardContent className="p-6 sm:p-8 pt-0">
                 <form onSubmit={handleSubmit} className="space-y-6">
                   {error && (
-                    <Alert className="bg-red-500/10 border-red-500/20 text-red-300">
+                    <Alert className="bg-red-500/10 border-red-500/20 text-red-700">
                       <AlertDescription>{error}</AlertDescription>
                     </Alert>
                   )}
@@ -330,31 +330,31 @@ function RegisterDetailsContent() {
                       <User className="h-5 w-5" />
                       Personal Details
                     </h3>
-                    <Alert className="bg-amber-500/10 border-amber-500/30 text-amber-200">
-                      <AlertTriangle className="h-4 w-4 text-amber-300" />
+                    <Alert className="bg-amber-500/10 border-amber-500/30 text-amber-800">
+                      <AlertTriangle className="h-4 w-4 text-amber-700" />
                       <AlertDescription className="text-amber-100">
                         Enter the <span className="font-semibold">student's</span> details here — the person who will be training. <span className="font-semibold">Parent / guardian</span> details go in <span className="font-semibold">Emergency Contact</span> below.
                       </AlertDescription>
                     </Alert>
                     <div className="grid gap-4 sm:grid-cols-2">
                       <div className="space-y-2">
-                        <Label htmlFor="firstName" className="text-white/90">First Name</Label>
+                        <Label htmlFor="firstName" className="text-ink">First Name</Label>
                         <Input
                           id="firstName"
                           value={formData.firstName}
                           onChange={(e) => handleInputChange('firstName', e.target.value)}
-                          className="bg-white/5 border-white/20 text-white placeholder:text-white/50 focus:border-white/40"
+                          className="bg-white/70 border-line text-white placeholder:text-muted focus:border-aura"
                           placeholder="Enter first name"
                           required
                         />
                       </div>
                       <div className="space-y-2">
-                        <Label htmlFor="lastName" className="text-white/90">Last Name</Label>
+                        <Label htmlFor="lastName" className="text-ink">Last Name</Label>
                         <Input
                           id="lastName"
                           value={formData.lastName}
                           onChange={(e) => handleInputChange('lastName', e.target.value)}
-                          className="bg-white/5 border-white/20 text-white placeholder:text-white/50 focus:border-white/40"
+                          className="bg-white/70 border-line text-white placeholder:text-muted focus:border-aura"
                           placeholder="Enter last name"
                           required
                         />
@@ -370,19 +370,19 @@ function RegisterDetailsContent() {
                     </h3>
                     <div className="grid gap-4 sm:grid-cols-2">
                       <div className="space-y-2">
-                        <Label htmlFor="email" className="text-white/90">Email Address</Label>
+                        <Label htmlFor="email" className="text-ink">Email Address</Label>
                         <Input
                           id="email"
                           type="email"
                           value={formData.email}
                           onChange={(e) => handleInputChange('email', e.target.value)}
-                          className="bg-white/5 border-white/20 text-white placeholder:text-white/50 focus:border-white/40"
+                          className="bg-white/70 border-line text-white placeholder:text-muted focus:border-aura"
                           placeholder="Enter email address"
                           required
                         />
                       </div>
                       <div className="space-y-2">
-                        <Label htmlFor="phone" className="text-white/90">Phone Number *</Label>
+                        <Label htmlFor="phone" className="text-ink">Phone Number *</Label>
                         <Input
                           id="phone"
                           type="tel"
@@ -390,29 +390,29 @@ function RegisterDetailsContent() {
                           autoComplete="tel"
                           value={formData.phone}
                           onChange={(e) => handleInputChange('phone', e.target.value)}
-                          className="bg-white/5 border-white/20 text-white placeholder:text-white/50 focus:border-white/40"
+                          className="bg-white/70 border-line text-white placeholder:text-muted focus:border-aura"
                           placeholder="e.g. 07911 123456"
                           required
                         />
                       </div>
                       <div className="space-y-2 sm:col-span-2">
-                        <Label htmlFor="address" className="text-white/90">Address *</Label>
+                        <Label htmlFor="address" className="text-ink">Address *</Label>
                         <Input
                           id="address"
                           value={formData.address}
                           onChange={(e) => handleInputChange('address', e.target.value)}
-                          className="bg-white/5 border-white/20 text-white placeholder:text-white/50 focus:border-white/40"
+                          className="bg-white/70 border-line text-white placeholder:text-muted focus:border-aura"
                           placeholder="House/Flat, Street, City"
                           required
                         />
                       </div>
                       <div className="space-y-2">
-                        <Label htmlFor="postcode" className="text-white/90">Post Code *</Label>
+                        <Label htmlFor="postcode" className="text-ink">Post Code *</Label>
                         <Input
                           id="postcode"
                           value={formData.postcode}
                           onChange={(e) => handleInputChange('postcode', e.target.value)}
-                          className="bg-white/5 border-white/20 text-white placeholder:text-white/50 focus:border-white/40"
+                          className="bg-white/70 border-line text-white placeholder:text-muted focus:border-aura"
                           placeholder="e.g., UB1 1AA"
                           required
                         />
@@ -428,25 +428,25 @@ function RegisterDetailsContent() {
                     </h3>
                     <div className="grid gap-4 sm:grid-cols-2">
                       <div className="space-y-2">
-                        <Label htmlFor="password" className="text-white/90">Password</Label>
+                        <Label htmlFor="password" className="text-ink">Password</Label>
                         <Input
                           id="password"
                           type="password"
                           value={formData.password}
                           onChange={(e) => handleInputChange('password', e.target.value)}
-                          className="bg-white/5 border-white/20 text-white placeholder:text-white/50 focus:border-white/40"
+                          className="bg-white/70 border-line text-white placeholder:text-muted focus:border-aura"
                           placeholder="Create password"
                           required
                         />
                       </div>
                       <div className="space-y-2">
-                        <Label htmlFor="confirmPassword" className="text-white/90">Confirm Password</Label>
+                        <Label htmlFor="confirmPassword" className="text-ink">Confirm Password</Label>
                         <Input
                           id="confirmPassword"
                           type="password"
                           value={formData.confirmPassword}
                           onChange={(e) => handleInputChange('confirmPassword', e.target.value)}
-                          className={`bg-white/5 border-white/20 text-white placeholder:text-white/50 focus:border-white/40 ${
+                          className={`bg-white/70 border-line text-white placeholder:text-muted focus:border-aura ${
                             formData.confirmPassword && formData.password !== formData.confirmPassword 
                               ? 'border-red-500/50 focus:border-red-500' 
                               : ''
@@ -455,17 +455,17 @@ function RegisterDetailsContent() {
                           required
                         />
                         {formData.confirmPassword && formData.password !== formData.confirmPassword && (
-                          <p className="text-red-400 text-xs">Passwords do not match</p>
+                          <p className="text-red-700 text-xs">Passwords do not match</p>
                         )}
                       </div>
                       <div className="space-y-2">
-                        <Label htmlFor="dateOfBirth" className="text-white/90">Date of Birth *</Label>
+                        <Label htmlFor="dateOfBirth" className="text-ink">Date of Birth *</Label>
                         <Input
                           id="dateOfBirth"
                           type="date"
                           value={formData.dateOfBirth}
                           onChange={(e) => handleInputChange('dateOfBirth', e.target.value)}
-                          className="bg-white/5 border-white/20 text-white placeholder:text-white/50 focus:border-white/40"
+                          className="bg-white/70 border-line text-white placeholder:text-muted focus:border-aura"
                           required
                         />
                       </div>
@@ -479,25 +479,25 @@ function RegisterDetailsContent() {
                     const age = today.getFullYear() - dob.getFullYear() - (today < new Date(today.getFullYear(), dob.getMonth(), dob.getDate()) ? 1 : 0)
                     return age < 18
                   })() && (
-                    <div className="space-y-4 border-t border-white/10 pt-4">
+                    <div className="space-y-4 border-t border-line pt-4">
                       <h3 className="text-lg font-semibold text-white flex items-center gap-2">
                         <Shield className="h-5 w-5" />
                         Parent/Guardian Consent (Required for under 18)
                       </h3>
                       <div className="grid gap-4 sm:grid-cols-2">
                         <div className="space-y-2">
-                          <Label htmlFor="guardianName" className="text-white/90">Guardian Name</Label>
+                          <Label htmlFor="guardianName" className="text-ink">Guardian Name</Label>
                           <Input
                             id="guardianName"
                             value={formData.guardian.name}
                             onChange={(e) => handleInputChange('guardian.name', e.target.value)}
-                            className="bg-white/5 border-white/20 text-white placeholder:text-white/50 focus:border-white/40"
+                            className="bg-white/70 border-line text-white placeholder:text-muted focus:border-aura"
                             placeholder="Full name"
                             required
                           />
                         </div>
                         <div className="space-y-2">
-                          <Label htmlFor="guardianPhone" className="text-white/90">Guardian Phone</Label>
+                          <Label htmlFor="guardianPhone" className="text-ink">Guardian Phone</Label>
                           <Input
                             id="guardianPhone"
                             type="tel"
@@ -505,7 +505,7 @@ function RegisterDetailsContent() {
                             autoComplete="tel"
                             value={formData.guardian.phone}
                             onChange={(e) => handleInputChange('guardian.phone', e.target.value)}
-                            className="bg-white/5 border-white/20 text-white placeholder:text-white/50 focus:border-white/40"
+                            className="bg-white/70 border-line text-white placeholder:text-muted focus:border-aura"
                             placeholder="e.g. 07911 123456"
                             required
                           />
@@ -532,18 +532,18 @@ function RegisterDetailsContent() {
                     </h3>
                     <div className="grid gap-4 sm:grid-cols-2">
                       <div className="space-y-2">
-                        <Label htmlFor="emergencyName" className="text-white/90">Contact Name *</Label>
+                        <Label htmlFor="emergencyName" className="text-ink">Contact Name *</Label>
                         <Input
                           id="emergencyName"
                           value={formData.emergencyContact.name}
                           onChange={(e) => handleInputChange('emergencyContact.name', e.target.value)}
-                          className="bg-white/5 border-white/20 text-white placeholder:text-white/50 focus:border-white/40"
+                          className="bg-white/70 border-line text-white placeholder:text-muted focus:border-aura"
                           placeholder="Emergency contact name"
                           required
                         />
                       </div>
                       <div className="space-y-2">
-                        <Label htmlFor="emergencyPhone" className="text-white/90">Contact Phone *</Label>
+                        <Label htmlFor="emergencyPhone" className="text-ink">Contact Phone *</Label>
                         <Input
                           id="emergencyPhone"
                           type="tel"
@@ -551,19 +551,19 @@ function RegisterDetailsContent() {
                           autoComplete="tel"
                           value={formData.emergencyContact.phone}
                           onChange={(e) => handleInputChange('emergencyContact.phone', e.target.value)}
-                          className="bg-white/5 border-white/20 text-white placeholder:text-white/50 focus:border-white/40"
+                          className="bg-white/70 border-line text-white placeholder:text-muted focus:border-aura"
                           placeholder="e.g. 07911 123456"
                           required
                         />
                       </div>
                     </div>
                     <div className="space-y-2">
-                      <Label htmlFor="emergencyRelationship" className="text-white/90">Relationship *</Label>
+                      <Label htmlFor="emergencyRelationship" className="text-ink">Relationship *</Label>
                       <Input
                         id="emergencyRelationship"
                         value={formData.emergencyContact.relationship}
                         onChange={(e) => handleInputChange('emergencyContact.relationship', e.target.value)}
-                        className="bg-white/5 border-white/20 text-white placeholder:text-white/50 focus:border-white/40"
+                        className="bg-white/70 border-line text-white placeholder:text-muted focus:border-aura"
                         placeholder="Relationship to you"
                         required
                       />
@@ -571,7 +571,7 @@ function RegisterDetailsContent() {
                   </div>
 
                   {/* Terms and Conditions */}
-                  <div className="pt-6 border-t border-white/10 space-y-4">
+                  <div className="pt-6 border-t border-line space-y-4">
                     <div className="flex items-center justify-between">
                       <div className="flex items-center space-x-3">
                         <Checkbox
@@ -589,23 +589,23 @@ function RegisterDetailsContent() {
                         onClick={() => setShowWaiverModal(true)}
                         variant="outline"
                         size="sm"
-                        className="text-xs bg-white/10 border-white/20 text-white hover:bg-white/20"
+                        className="text-xs bg-black/5 border-line text-white hover:bg-black/10"
                       >
                         Review Terms
                       </Button>
                     </div>
                     
                     {!acceptedWaiver && (
-                      <p className="text-xs text-white/60">
+                      <p className="text-xs text-muted">
                         Please review and accept the terms to continue
                       </p>
                     )}
                   </div>
 
-                  <div className="rounded-xl border border-amber-400/35 bg-amber-500/10 p-4 shadow-lg shadow-amber-900/20">
+                  <div className="rounded-3xl border border-amber-400/35 bg-amber-500/10 p-4 shadow-lg shadow-amber-900/20">
                     <div className="flex items-start gap-3">
                       <div className="mt-0.5 rounded-full bg-amber-400/20 p-1.5">
-                        <AlertTriangle className="h-4 w-4 text-amber-300" />
+                        <AlertTriangle className="h-4 w-4 text-amber-700" />
                       </div>
                       <p className="text-sm leading-relaxed text-amber-100">
                         Your first payment will be a prorated payment that calculates how much you owe for the rest of the month. For cancellations, you must give a 14-day notice.
@@ -615,7 +615,7 @@ function RegisterDetailsContent() {
 
                   <Button
                     type="submit"
-                    className="w-full bg-white text-black hover:bg-white/90 font-semibold py-6 text-base"
+                    className="w-full bg-ink text-white hover:bg-ink/90 font-semibold py-6 text-base"
                     disabled={loading || !acceptedWaiver || formData.password !== formData.confirmPassword || formData.password.length < 6}
                   >
                       {loading ? (
@@ -637,34 +637,34 @@ function RegisterDetailsContent() {
 
           {/* Plan Summary */}
           <div className="lg:col-span-1">
-            <Card className="bg-white/5 border-white/10 backdrop-blur-sm sticky top-8">
+            <Card className="bg-white/70 border-line backdrop-blur-sm sticky top-8">
               <CardHeader className="p-6">
                 <CardTitle className="text-xl text-white">Plan Summary</CardTitle>
               </CardHeader>
               <CardContent className="p-6 pt-0 space-y-6">
                 <div className="text-center space-y-2">
-                  <Badge className="bg-gradient-to-r from-red-500 to-red-700 text-white border-0">
+                  <Badge className="bg-aura text-white border-0">
                     <Crown className="h-3 w-3 mr-1" />
                     {currentPlan.displayName}
                   </Badge>
                   <div className="text-3xl font-bold text-white">
                     £{currentPlan.monthlyPrice}
-                    <span className="text-sm text-white/60 font-normal">/month</span>
+                    <span className="text-sm text-muted font-normal">/month</span>
                   </div>
-                  <p className="text-white/70 text-sm">{currentPlan.description}</p>
+                  <p className="text-ink2 text-sm">{currentPlan.description}</p>
                 </div>
 
                 <div className="space-y-3">
-                  <h4 className="font-medium text-white/90">Included Features:</h4>
+                  <h4 className="font-medium text-ink">Included Features:</h4>
                   {(Array.isArray(currentPlan.features) ? currentPlan.features : []).map((feature: string, index: number) => (
-                    <div key={index} className="flex items-start gap-2 text-sm text-white/80">
+                    <div key={index} className="flex items-start gap-2 text-sm text-ink/80">
                       <div className="w-1.5 h-1.5 bg-green-400 rounded-full flex-shrink-0 mt-2"></div>
                       <span>{feature}</span>
                     </div>
                   ))}
                 </div>
 
-                <div className="pt-4 border-t border-white/10 text-xs text-white/60">
+                <div className="pt-4 border-t border-line text-xs text-muted">
                   <p>Your membership will be prorated for the remainder of this month, then billed monthly on the 1st.</p>
                 </div>
               </CardContent>
@@ -675,26 +675,26 @@ function RegisterDetailsContent() {
 
       {/* Enhanced Terms & Conditions Modal */}
       {showWaiverModal && (
-        <div className="fixed inset-0 bg-black/80 backdrop-blur-sm flex items-center justify-center z-50 p-4">
-          <div className="bg-gradient-to-br from-gray-900 to-black border border-white/20 rounded-xl shadow-2xl max-w-5xl w-full max-h-[95vh] overflow-hidden">
+        <div className="fixed inset-0 bg-white/70 backdrop-blur-sm flex items-center justify-center z-50 p-4">
+          <div className="bg-ink border border-line rounded-3xl shadow-glass-lg max-w-5xl w-full max-h-[95vh] overflow-hidden">
             {/* Header */}
-            <div className="flex items-center justify-between p-6 border-b border-white/10 bg-gradient-to-r from-red-600/10 to-pink-600/10">
+            <div className="flex items-center justify-between p-6 border-b border-line bg-aura">
               <div>
                 <h2 className="text-2xl font-bold text-white">Terms & Conditions</h2>
-                <p className="text-sm text-white/70 mt-1">Please read all sections carefully before proceeding</p>
+                <p className="text-sm text-ink2 mt-1">Please read all sections carefully before proceeding</p>
               </div>
               <Button
                 variant="ghost"
                 size="icon"
                 onClick={() => setShowWaiverModal(false)}
-                className="text-white hover:bg-white/10 rounded-full"
+                className="text-white hover:bg-black/5 rounded-full"
               >
                 <X className="h-5 w-5" />
               </Button>
             </div>
             
             {/* Scrollable Content */}
-            <div className="overflow-y-auto max-h-[calc(95vh-140px)] p-8 space-y-8 text-white/90 custom-scrollbar">
+            <div className="overflow-y-auto max-h-[calc(95vh-140px)] p-8 space-y-8 text-ink custom-scrollbar">
 
               {/* 1. Terms & Conditions */}
               <section className="space-y-6">
@@ -704,23 +704,23 @@ function RegisterDetailsContent() {
                 </div>
                 
                 <div className="space-y-5">
-                  <div className="bg-white/5 p-4 rounded-lg border-l-4 border-red-500">
+                  <div className="bg-white/70 p-4 rounded-2xl border-l-4 border-red-500">
                     <h4 className="font-semibold text-white mb-2">1.1 Membership Agreement</h4>
                     <p className="text-sm leading-relaxed">By joining Aura MMA, you enter into a legally binding agreement to abide by all gym rules, policies, and procedures. Your membership is personal, non-transferable, and subject to all terms outlined in this agreement.</p>
                   </div>
 
-                  <div className="bg-white/5 p-4 rounded-lg border-l-4 border-orange-500">
+                  <div className="bg-white/70 p-4 rounded-2xl border-l-4 border-orange-500">
                     <h4 className="font-semibold text-white mb-2">1.2 Payment Terms & Admin Fees</h4>
                     <ul className="text-sm leading-relaxed space-y-2">
                       <li>• Monthly membership fees are due on the 1st of each month via automatic payment</li>
                       <li>• Failed or declined payments may result in immediate suspension of membership privileges</li>
-                      <li>• <strong className="text-orange-300">Repeated payment failures (3+ consecutive failures) will incur a £50 administrative fee</strong></li>
+                      <li>• <strong className="text-orange-700">Repeated payment failures (3+ consecutive failures) will incur a £50 administrative fee</strong></li>
                       <li>• All membership fees are non-refundable unless otherwise specified in writing</li>
                       <li>• Price changes require 30 days written notice</li>
                     </ul>
                   </div>
 
-                  <div className="bg-white/5 p-4 rounded-lg border-l-4 border-yellow-500">
+                  <div className="bg-white/70 p-4 rounded-2xl border-l-4 border-yellow-500">
                     <h4 className="font-semibold text-white mb-2">1.3 Facility Usage & Conduct</h4>
                     <ul className="text-sm leading-relaxed space-y-2">
                       <li>• Members must follow all posted rules and instructions from qualified staff</li>
@@ -730,7 +730,7 @@ function RegisterDetailsContent() {
                     </ul>
                   </div>
 
-                  <div className="bg-white/5 p-4 rounded-lg border-l-4 border-blue-500">
+                  <div className="bg-white/70 p-4 rounded-2xl border-l-4 border-blue-500">
                     <h4 className="font-semibold text-white mb-2">1.4 Equipment & Property Responsibility</h4>
                     <ul className="text-sm leading-relaxed space-y-2">
                       <li>• Members are financially responsible for any equipment damage caused by negligence</li>
@@ -748,8 +748,8 @@ function RegisterDetailsContent() {
                   <h3 className="text-xl font-bold text-white">Liability Waiver & Risk Acknowledgment</h3>
                 </div>
 
-                <div className="bg-red-500/10 border border-red-500/30 p-6 rounded-lg">
-                  <h4 className="font-semibold text-red-300 mb-3 flex items-center gap-2">
+                <div className="bg-red-500/10 border border-red-500/30 p-6 rounded-2xl">
+                  <h4 className="font-semibold text-red-700 mb-3 flex items-center gap-2">
                     <AlertTriangle className="h-5 w-5" />
                     IMPORTANT: Assumption of Risk
                   </h4>
@@ -789,12 +789,12 @@ function RegisterDetailsContent() {
                 </div>
 
                 <div className="space-y-4">
-                  <div className="bg-white/5 p-4 rounded-lg border-l-4 border-purple-500">
+                  <div className="bg-white/70 p-4 rounded-2xl border-l-4 border-purple-500">
                     <h4 className="font-semibold text-white mb-2">2.1 Complete Release of Liability</h4>
                     <p className="text-sm leading-relaxed">I voluntarily assume ALL risks associated with martial arts training and completely release Aura MMA, its owners, instructors, staff, affiliates, and premises from any and all liability for injuries, damages, or losses that may occur during my participation, regardless of cause.</p>
                   </div>
 
-                  <div className="bg-white/5 p-4 rounded-lg border-l-4 border-green-500">
+                  <div className="bg-white/70 p-4 rounded-2xl border-l-4 border-green-500">
                     <h4 className="font-semibold text-white mb-2">2.2 Medical Clearance & Health Responsibility</h4>
                     <ul className="text-sm leading-relaxed space-y-2">
                       <li>• I confirm I am physically capable of participating in strenuous martial arts activities</li>
@@ -803,7 +803,7 @@ function RegisterDetailsContent() {
                     </ul>
                   </div>
 
-                  <div className="bg-white/5 p-4 rounded-lg border-l-4 border-pink-500">
+                  <div className="bg-white/70 p-4 rounded-2xl border-l-4 border-pink-500">
                     <h4 className="font-semibold text-white mb-2">2.3 Indemnification Agreement</h4>
                     <p className="text-sm leading-relaxed">I agree to indemnify and hold harmless Aura MMA from any claims, demands, lawsuits, or legal actions arising from my participation in training activities, including attorney fees and court costs.</p>
                   </div>
@@ -818,29 +818,29 @@ function RegisterDetailsContent() {
                 </div>
 
                 <div className="grid md:grid-cols-2 gap-6">
-                  <div className="bg-white/5 p-4 rounded-lg border-l-4 border-emerald-500">
+                  <div className="bg-white/70 p-4 rounded-2xl border-l-4 border-emerald-500">
                     <h4 className="font-semibold text-white mb-3">Training Safety Requirements</h4>
                     <ul className="text-sm space-y-2">
                       <li className="flex items-start gap-2">
-                        <Shield className="h-4 w-4 text-emerald-400 mt-0.5 flex-shrink-0" />
+                        <Shield className="h-4 w-4 text-emerald-700 mt-0.5 flex-shrink-0" />
                         Mandatory warm-up before all training sessions
                       </li>
                       <li className="flex items-start gap-2">
-                        <Shield className="h-4 w-4 text-emerald-400 mt-0.5 flex-shrink-0" />
+                        <Shield className="h-4 w-4 text-emerald-700 mt-0.5 flex-shrink-0" />
                         Follow all instructor guidance and protocols
                       </li>
                       <li className="flex items-start gap-2">
-                        <Shield className="h-4 w-4 text-emerald-400 mt-0.5 flex-shrink-0" />
+                        <Shield className="h-4 w-4 text-emerald-700 mt-0.5 flex-shrink-0" />
                         Report injuries immediately to staff
                       </li>
                       <li className="flex items-start gap-2">
-                        <Shield className="h-4 w-4 text-emerald-400 mt-0.5 flex-shrink-0" />
+                        <Shield className="h-4 w-4 text-emerald-700 mt-0.5 flex-shrink-0" />
                         Respect training partner boundaries
                       </li>
                     </ul>
                   </div>
 
-                  <div className="bg-white/5 p-4 rounded-lg border-l-4 border-cyan-500">
+                  <div className="bg-white/70 p-4 rounded-2xl border-l-4 border-cyan-500">
                     <h4 className="font-semibold text-white mb-3">Facility Policies</h4>
                     <ul className="text-sm space-y-2">
                       <li className="flex items-start gap-2">
@@ -872,8 +872,8 @@ function RegisterDetailsContent() {
                 </div>
 
                 {/* Payment Authorization & Mandate */}
-                <div className="bg-purple-500/10 border border-purple-500/30 p-6 rounded-lg">
-                  <h4 className="font-semibold text-purple-300 mb-3">Payment Authorization & Mandate</h4>
+                <div className="bg-purple-500/10 border border-purple-500/30 p-6 rounded-2xl">
+                  <h4 className="font-semibold text-purple-700 mb-3">Payment Authorization & Mandate</h4>
                   <ul className="text-sm leading-relaxed space-y-2 list-disc pl-5">
                     <li>
                       By submitting this form and completing payment setup, I authorize Aura MMA ("the Gym") to charge the payment method I provide for the membership selected, including recurring monthly charges on or after the 1st of each month, and any prorated or adjusted amounts disclosed during sign‑up.
@@ -896,8 +896,8 @@ function RegisterDetailsContent() {
                   </ul>
                 </div>
 
-                <div className="bg-amber-500/10 border border-amber-500/30 p-6 rounded-lg">
-                  <h4 className="font-semibold text-amber-300 mb-3 flex items-center gap-2">
+                <div className="bg-amber-500/10 border border-amber-500/30 p-6 rounded-2xl">
+                  <h4 className="font-semibold text-amber-700 mb-3 flex items-center gap-2">
                     <Scale className="h-5 w-5" />
                     Binding Agreement
                   </h4>
@@ -922,8 +922,8 @@ function RegisterDetailsContent() {
 export default function RegisterDetailsPage() {
   return (
     <Suspense fallback={
-      <div className="min-h-screen bg-black flex items-center justify-center">
-        <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-white"></div>
+      <div className="min-h-screen bg-canvas flex items-center justify-center">
+        <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-ink"></div>
       </div>
     }>
       <RegisterDetailsContent />

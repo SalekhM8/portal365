@@ -38,19 +38,19 @@ function SelectTrigger({
       data-size={size}
       className={cn(
         // Base styling with much better visibility
-        "flex w-full items-center justify-between gap-2 rounded-lg border-2 border-gray-300 bg-white px-4 py-3 text-sm font-medium shadow-sm transition-all duration-200",
+        "flex w-full items-center justify-between gap-2 rounded-2xl border border-black/10 bg-white/70 px-4 py-3 text-sm font-medium transition-all duration-180 ease-apple",
         // Focus states with much better visibility
-        "focus:border-blue-500 focus:ring-2 focus:ring-blue-200 focus:outline-none",
+        "focus:border-aura focus:ring-[3px] focus:ring-aura/20 focus:outline-none focus:bg-white",
         // Hover states
-        "hover:border-gray-400 hover:shadow-md",
+        "hover:bg-white hover:border-black/20",
         // Placeholder styling
-        "data-[placeholder]:text-gray-500",
+        "data-[placeholder]:text-muted",
         // Disabled states
-        "disabled:cursor-not-allowed disabled:opacity-50 disabled:bg-gray-50",
+        "disabled:cursor-not-allowed disabled:opacity-50",
         // Size variants
-        "data-[size=default]:h-12 data-[size=sm]:h-10",
+        "data-[size=default]:h-11 data-[size=sm]:h-9",
         // Text and icon styling
-        "text-gray-900 [&_svg:not([class*='text-'])]:text-gray-600",
+        "text-ink [&_svg:not([class*='text-'])]:text-muted",
         className
       )}
       {...props}
@@ -75,9 +75,9 @@ function SelectContent({
         data-slot="select-content"
         className={cn(
           // Base content styling with much better visibility
-          "relative z-50 max-h-96 min-w-[12rem] origin-[var(--radix-select-content-transform-origin)] overflow-hidden rounded-lg border-2 border-gray-200 bg-white shadow-xl",
+          "glass-pop relative z-50 max-h-96 min-w-[12rem] origin-[var(--radix-select-content-transform-origin)] overflow-hidden rounded-2xl text-ink",
           // Animation states
-          "data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95",
+          "data-[state=open]:animate-rise data-[state=closed]:animate-sink",
           // Slide animations
           "data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2",
           // Position adjustments
@@ -111,7 +111,7 @@ function SelectLabel({
   return (
     <SelectPrimitive.Label
       data-slot="select-label"
-      className={cn("px-3 py-2 text-xs font-semibold text-gray-600 uppercase tracking-wide", className)}
+      className={cn("px-3 py-2 text-xs font-semibold text-muted uppercase tracking-wide", className)}
       {...props}
     />
   )
@@ -127,15 +127,15 @@ function SelectItem({
       data-slot="select-item"
       className={cn(
         // Base item styling with much better visibility
-        "relative flex w-full cursor-pointer items-center gap-3 rounded-md px-3 py-3 text-sm font-medium text-gray-900 outline-none transition-colors duration-150",
+        "relative flex w-full cursor-pointer items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium text-ink outline-none transition-colors duration-150",
         // Hover and focus states
-        "hover:bg-blue-50 hover:text-blue-900 focus:bg-blue-50 focus:text-blue-900",
+        "hover:bg-black/5 focus:bg-black/5",
         // Selected state
-        "data-[state=checked]:bg-blue-100 data-[state=checked]:text-blue-900 data-[state=checked]:font-semibold",
+        "data-[state=checked]:bg-aura/10 data-[state=checked]:text-ink data-[state=checked]:font-semibold",
         // Disabled state
         "data-[disabled]:cursor-not-allowed data-[disabled]:opacity-50 data-[disabled]:hover:bg-transparent",
         // Icon styling
-        "[&_svg:not([class*='text-'])]:text-gray-500 hover:[&_svg:not([class*='text-'])]:text-blue-600",
+        "[&_svg:not([class*='text-'])]:text-muted",
         className
       )}
       {...props}
@@ -143,7 +143,7 @@ function SelectItem({
       <SelectPrimitive.ItemText className="flex-1">{children}</SelectPrimitive.ItemText>
       <span className="flex size-4 items-center justify-center">
         <SelectPrimitive.ItemIndicator>
-          <CheckIcon className="size-4 text-blue-600 font-bold" />
+          <CheckIcon className="size-4 text-aura" />
         </SelectPrimitive.ItemIndicator>
       </span>
     </SelectPrimitive.Item>
@@ -171,7 +171,7 @@ function SelectScrollUpButton({
     <SelectPrimitive.ScrollUpButton
       data-slot="select-scroll-up-button"
       className={cn(
-        "flex cursor-pointer items-center justify-center py-2 text-gray-600 hover:text-gray-900 hover:bg-gray-50 transition-colors",
+        "flex cursor-pointer items-center justify-center py-2 text-muted hover:text-ink hover:bg-black/5 transition-colors",
         className
       )}
       {...props}
@@ -189,7 +189,7 @@ function SelectScrollDownButton({
     <SelectPrimitive.ScrollDownButton
       data-slot="select-scroll-down-button"
       className={cn(
-        "flex cursor-pointer items-center justify-center py-2 text-gray-600 hover:text-gray-900 hover:bg-gray-50 transition-colors",
+        "flex cursor-pointer items-center justify-center py-2 text-muted hover:text-ink hover:bg-black/5 transition-colors",
         className
       )}
       {...props}

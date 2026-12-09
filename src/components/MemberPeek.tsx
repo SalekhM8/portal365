@@ -58,10 +58,10 @@ export default function MemberPeek({ userId, onClose }: { userId: string; onClos
   }
 
   return (
-    <div className="fixed inset-0 z-[70] bg-black/60 flex items-center justify-center p-4" onClick={onClose}>
-      <div className="bg-white rounded-2xl shadow-2xl w-full max-w-sm p-6 text-zinc-900" onClick={e => e.stopPropagation()}>
+    <div className="fixed inset-0 z-[70] bg-white/70 flex items-center justify-center p-4" onClick={onClose}>
+      <div className="bg-white rounded-2xl shadow-glass-lg w-full max-w-sm p-6 text-zinc-900" onClick={e => e.stopPropagation()}>
         {err && <p className="text-sm text-red-700">{err}</p>}
-        {!m && !err && <p className="text-sm text-zinc-400 py-8 text-center">Loading…</p>}
+        {!m && !err && <p className="text-sm text-muted py-8 text-center">Loading…</p>}
         {m && (
           <>
             <div className="flex items-center gap-4">
@@ -79,7 +79,7 @@ export default function MemberPeek({ userId, onClose }: { userId: string; onClos
               {m.photo && <button onClick={deletePhoto} className="text-xs font-medium text-red-500 hover:text-red-700 underline">Delete photo</button>}
             </div>
             {m.attendance && (
-              <div className={`rounded-xl px-4 py-3 mb-3 text-sm ${m.attendance.offPlanVisits30 ? 'bg-red-50 border border-red-200 text-red-900' : 'bg-zinc-50 border border-zinc-100 text-zinc-700'}`}>
+              <div className={`rounded-3xl px-4 py-3 mb-3 text-sm ${m.attendance.offPlanVisits30 ? 'bg-red-50 border border-red-200 text-red-900' : 'bg-zinc-50 border border-line text-zinc-700'}`}>
                 <div className="flex items-baseline justify-between">
                   <span className="font-semibold">{m.attendance.visits30} visit{m.attendance.visits30 === 1 ? '' : 's'} in the last 30 days</span>
                   <span className="text-xs opacity-70">{m.attendance.visits90} in 90 days · {m.attendance.visitsTotal} total</span>
@@ -100,17 +100,17 @@ export default function MemberPeek({ userId, onClose }: { userId: string; onClos
                 ['Emergency', m.emergency ? `${m.emergency.name}${m.emergency.relationship ? ` (${m.emergency.relationship})` : ''}${m.emergency.phone ? ` · ${m.emergency.phone}` : ''}` : null],
               ].map(([label, value]) => (
                 <div key={label as string} className="flex py-2 gap-3">
-                  <span className="w-28 shrink-0 text-zinc-400">{label}</span>
+                  <span className="w-28 shrink-0 text-muted">{label}</span>
                   <span className="text-zinc-800 break-words min-w-0">{value || '—'}</span>
                 </div>
               ))}
             </div>
-            <div className="mt-4 pt-3 border-t border-zinc-100">
+            <div className="mt-4 pt-3 border-t border-line">
               <p className="text-xs font-semibold text-zinc-500 uppercase tracking-wide mb-2">Desk notes</p>
-              {(m.notes || []).length === 0 && <p className="text-xs text-zinc-400 mb-2">No notes yet.</p>}
+              {(m.notes || []).length === 0 && <p className="text-xs text-muted mb-2">No notes yet.</p>}
               <div className="space-y-2 max-h-40 overflow-y-auto">
                 {(m.notes || []).map(n => (
-                  <div key={n.id} className="rounded-lg bg-yellow-50 border border-yellow-200 px-3 py-2">
+                  <div key={n.id} className="rounded-2xl bg-yellow-50 border border-yellow-200 px-3 py-2">
                     <p className="text-sm text-yellow-900 leading-snug">{n.text}</p>
                     <p className="text-[11px] text-yellow-800/70 mt-0.5 flex justify-between">
                       <span>{n.authorName} · {new Date(n.createdAt).toLocaleString('en-GB', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit', timeZone: 'Europe/London' })}</span>
@@ -121,12 +121,12 @@ export default function MemberPeek({ userId, onClose }: { userId: string; onClos
               </div>
               <div className="flex gap-2 mt-2">
                 <input value={noteText} onChange={e => setNoteText(e.target.value)} onKeyDown={e => { if (e.key === 'Enter') addNote() }} maxLength={500}
-                  placeholder="Add a note for the desk…" className="flex-1 h-10 px-3 rounded-lg border border-zinc-200 text-sm outline-none focus:border-zinc-900" />
-                <button onClick={addNote} disabled={noteBusy || !noteText.trim()} className="h-10 px-3 rounded-lg bg-zinc-900 text-white text-sm font-medium disabled:opacity-40">{noteBusy ? '…' : 'Add'}</button>
+                  placeholder="Add a note for the desk…" className="flex-1 h-10 px-3 rounded-2xl border border-line text-sm outline-none focus:border-zinc-900" />
+                <button onClick={addNote} disabled={noteBusy || !noteText.trim()} className="h-10 px-3 rounded-2xl bg-ink text-white text-sm font-medium disabled:opacity-40">{noteBusy ? '…' : 'Add'}</button>
               </div>
               {noteErr && <p className="text-xs text-red-700 mt-1">{noteErr}</p>}
             </div>
-            <button onClick={onClose} className="mt-4 w-full h-10 rounded-xl border border-zinc-200 text-sm font-medium text-zinc-600 hover:bg-zinc-50">Close</button>
+            <button onClick={onClose} className="mt-4 w-full h-10 rounded-3xl border border-line text-sm font-medium text-zinc-600 hover:bg-zinc-50">Close</button>
           </>
         )}
       </div>
