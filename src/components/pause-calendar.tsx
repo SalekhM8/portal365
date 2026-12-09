@@ -376,7 +376,7 @@ export function PauseCalendar({
           disabled={isPast || isPaused}
           className={cn(
             "aspect-square flex items-center justify-center text-sm font-medium rounded-2xl transition-all duration-150 relative",
-            isPast && "text-white/20 cursor-not-allowed",
+            isPast && "text-ink/20 cursor-not-allowed",
             isToday && !isSelected && !isPaused && "ring-2 ring-red-500/50",
             isPaused && "bg-amber-500/20 text-amber-700 cursor-not-allowed",
             // Selection styling
@@ -515,7 +515,7 @@ export function PauseCalendar({
               {/* Header with dates */}
               <div className="flex items-start justify-between gap-4">
                 <div>
-                  <h4 className="font-semibold text-white mb-1">
+                  <h4 className="font-semibold text-ink mb-1">
                     📅 {formatShortDate(pauseBreakdown.startDate)} → {formatShortDate(pauseBreakdown.endDate)}
                   </h4>
                   <p className="text-sm text-muted">
@@ -531,7 +531,7 @@ export function PauseCalendar({
                     <CheckCircle className="w-4 h-4" />
                     Billing Skipped (No Charge)
                   </div>
-                  <p className="text-white text-sm">
+                  <p className="text-ink text-sm">
                     {pauseBreakdown.fullMonthsSkipped.join(', ')}
                   </p>
                 </div>
@@ -568,7 +568,7 @@ export function PauseCalendar({
                 placeholder="Reason for pause (optional)"
                 value={reason}
                 onChange={(e) => setReason(e.target.value)}
-                className="w-full px-3 py-2 bg-white/70 border border-line rounded-2xl text-sm text-white placeholder-white/30 focus:outline-none focus:ring-2 focus:ring-red-500/50"
+                className="w-full px-3 py-2 bg-white/70 border border-line rounded-2xl text-sm text-ink placeholder-white/30 focus:outline-none focus:ring-2 focus:ring-red-500/50"
               />
 
               {/* Action buttons */}
@@ -614,7 +614,7 @@ export function PauseCalendar({
                           {pw.status === 'CREDIT_APPLIED' && <CheckCircle className="w-4 h-4 text-green-700" />}
                         </div>
                         <div>
-                          <div className="text-sm font-medium text-white">
+                          <div className="text-sm font-medium text-ink">
                             {formatShortDate(parseDate(pw.startDate.split('T')[0]))} → {formatShortDate(parseDate(pw.endDate.split('T')[0]))}
                           </div>
                           <div className="text-xs text-muted">

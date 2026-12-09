@@ -75,11 +75,9 @@ function RegisterContent() {
   // Show business selection if no business selected
   if (!selectedBusiness) {
     return (
-      <div className="min-h-screen bg-canvas text-white">
+      <div className="min-h-screen bg-canvas text-ink">
         {/* Background Elements */}
         <div className="absolute inset-0">
-          <div className="absolute top-20 left-10 w-72 h-72 bg-red-500/10 rounded-full blur-3xl"></div>
-          <div className="absolute bottom-20 right-10 w-96 h-96 bg-pink-500/10 rounded-full blur-3xl"></div>
         </div>
         
         <div className="relative container mx-auto px-4 sm:px-6 py-12 max-w-4xl">
@@ -107,11 +105,11 @@ function RegisterContent() {
                 >
                   <CardHeader className="p-6 sm:p-8">
                     <div className="flex items-center gap-4">
-                      <div className={`p-4 rounded-3xl ${business.color} text-white shadow-lg`}>
+                      <div className={`p-4 rounded-3xl ${business.color} text-ink shadow-lg`}>
                         <IconComponent className="h-7 w-7" />
                       </div>
                       <div>
-                        <CardTitle className="text-xl sm:text-2xl text-white font-bold">{business.name}</CardTitle>
+                        <CardTitle className="text-xl sm:text-2xl text-ink font-bold">{business.name}</CardTitle>
                         <CardDescription className="text-ink2 text-base">{business.description}</CardDescription>
                       </div>
                     </div>
@@ -132,11 +130,9 @@ function RegisterContent() {
   }
 
   return (
-    <div className="min-h-screen bg-canvas text-white">
+    <div className="min-h-screen bg-canvas text-ink">
       {/* Background Elements */}
       <div className="absolute inset-0">
-        <div className="absolute top-20 left-10 w-72 h-72 bg-red-500/10 rounded-full blur-3xl"></div>
-        <div className="absolute bottom-20 right-10 w-96 h-96 bg-pink-500/10 rounded-full blur-3xl"></div>
       </div>
 
       <div className="relative container mx-auto px-4 sm:px-6 py-12 max-w-6xl space-y-12">
@@ -148,7 +144,7 @@ function RegisterContent() {
           <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4">
             {currentBusiness && (
               <>
-                <div className={`p-3 rounded-3xl ${currentBusiness.color} text-white shadow-lg`}>
+                <div className={`p-3 rounded-3xl ${currentBusiness.color} text-ink shadow-lg`}>
                   <currentBusiness.icon className="h-6 w-6" />
                 </div>
                 <div>
@@ -165,7 +161,7 @@ function RegisterContent() {
         {/* Membership Selection */}
         <div className="space-y-8">
           <div className="text-center space-y-4">
-            <h2 className="text-2xl sm:text-3xl font-bold text-white">Select Your Membership</h2>
+            <h2 className="text-2xl sm:text-3xl font-bold text-ink">Select Your Membership</h2>
             <p className="text-ink2 text-lg">Choose the plan that fits your training goals</p>
           </div>
           
@@ -190,11 +186,11 @@ function RegisterContent() {
                     
                     <CardHeader className="text-center space-y-4 p-6 sm:p-8">
                       <div className="space-y-2">
-                        <CardTitle className="text-xl sm:text-2xl text-white font-bold">{plan.displayName}</CardTitle>
+                        <CardTitle className="text-xl sm:text-2xl text-ink font-bold">{plan.displayName}</CardTitle>
                         <CardDescription className="text-ink2 text-base">{plan.description}</CardDescription>
                       </div>
                       <div className="space-y-1">
-                        <div className="text-4xl sm:text-5xl font-bold text-white">
+                        <div className="text-4xl sm:text-5xl font-bold text-ink">
                           £{plan.monthlyPrice}
                         </div>
                         <div className="text-sm text-muted">/month</div>

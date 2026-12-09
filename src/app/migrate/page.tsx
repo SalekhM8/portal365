@@ -31,12 +31,9 @@ export default function MigratePage() {
   }, [])
 
   return (
-    <div className="min-h-screen bg-canvas text-white">
+    <div className="min-h-screen bg-canvas text-ink">
       {/* Background Elements */}
       <div className="absolute inset-0 overflow-hidden">
-        <div className="absolute top-20 left-10 w-72 h-72 bg-red-500/10 rounded-full blur-3xl"></div>
-        <div className="absolute bottom-20 right-10 w-96 h-96 bg-orange-500/10 rounded-full blur-3xl"></div>
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-red-600/5 rounded-full blur-3xl"></div>
       </div>
 
       <div className="relative container mx-auto px-4 sm:px-6 py-12 max-w-6xl">
@@ -59,7 +56,7 @@ export default function MigratePage() {
           </h1>
           
           <p className="text-lg text-ink2 max-w-2xl mx-auto">
-            Moving from GoCardless/Direct Debit to our new system. Select your membership below - <strong className="text-white">no payment today</strong>, your first charge will be on the <strong className="text-white">1st of next month</strong>.
+            Moving from GoCardless/Direct Debit to our new system. Select your membership below - <strong className="text-ink">no payment today</strong>, your first charge will be on the <strong className="text-ink">1st of next month</strong>.
           </p>
 
           <div className="flex items-center justify-center gap-2 text-green-700">
@@ -77,7 +74,7 @@ export default function MigratePage() {
           <div className="space-y-12">
             {/* Aura MMA Plans */}
             <div>
-              <h2 className="text-2xl font-bold text-white mb-6 flex items-center gap-3">
+              <h2 className="text-2xl font-bold text-ink mb-6 flex items-center gap-3">
                 <span className="text-aura">Aura MMA</span>
                 <Badge variant="outline" className="text-orange-700 border-orange-400/30">Mixed Martial Arts</Badge>
               </h2>
@@ -90,7 +87,7 @@ export default function MigratePage() {
 
             {/* Women's Striking Plans */}
             <div>
-              <h2 className="text-2xl font-bold text-white mb-6 flex items-center gap-3">
+              <h2 className="text-2xl font-bold text-ink mb-6 flex items-center gap-3">
                 <span className="text-aura">Women's Striking Classes</span>
                 <Badge variant="outline" className="text-pink-700 border-pink-400/30">Ladies Only</Badge>
               </h2>
@@ -135,11 +132,11 @@ function PlanCard({ plan, business, accentColor = 'orange' }: { plan: any; busin
             <Dumbbell className="h-6 w-6" />
           </div>
           <div className="space-y-2">
-            <CardTitle className="text-xl text-white font-bold">{plan.displayName || plan.name}</CardTitle>
+            <CardTitle className="text-xl text-ink font-bold">{plan.displayName || plan.name}</CardTitle>
             <CardDescription className="text-muted">{plan.description}</CardDescription>
           </div>
           <div className="space-y-1">
-            <div className="text-4xl font-bold text-white">£{plan.monthlyPrice}</div>
+            <div className="text-4xl font-bold text-ink">£{plan.monthlyPrice}</div>
             <div className="text-sm text-muted">/month</div>
           </div>
         </CardHeader>

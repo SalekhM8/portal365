@@ -41,7 +41,7 @@ def fix_text_white(src):
     def repl(m):
         q, body = m.group(1), m.group(2)
         if 'text-white' not in body or COLORED_BG.search(body): return m.group(0)
-        return f'{q}{re.sub(r"\\btext-white\\b", "text-ink", body)}{q}'
+        return f'{q}{re.sub(r"\btext-white\b", "text-ink", body)}{q}'
     return STR.sub(repl, src)
 for f in sys.argv[1:]:
     s = open(f).read()
