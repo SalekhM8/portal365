@@ -57,11 +57,11 @@ export default function PhotoCapture({ userId, name, onClose, onSaved }: {
   }
 
   return (
-    <div className="fixed inset-0 z-50 bg-black/70 flex items-center justify-center p-4">
-      <div className="bg-white rounded-2xl shadow-xl w-full max-w-sm p-6 text-zinc-900">
+    <div className="fixed inset-0 z-50 bg-white/70 flex items-center justify-center p-4">
+      <div className="bg-white rounded-2xl shadow-glass w-full max-w-sm p-6 text-zinc-900">
         <h3 className="font-semibold text-lg">Photo — {name}</h3>
         <p className="text-sm text-zinc-500 mb-4">Look at the camera, then Capture.</p>
-        <div className="relative aspect-square rounded-xl overflow-hidden bg-zinc-100 mb-4">
+        <div className="relative aspect-square rounded-3xl overflow-hidden bg-zinc-100 mb-4">
           {!snap && <video ref={videoRef} muted playsInline className="absolute inset-0 h-full w-full object-cover" />}
           {snap && <img src={snap} alt="preview" className="absolute inset-0 h-full w-full object-cover" />}
           {saved && (
@@ -74,13 +74,13 @@ export default function PhotoCapture({ userId, name, onClose, onSaved }: {
         </div>
         {err && <p className="text-sm text-red-700 mb-3">{err}</p>}
         <div className="flex gap-2">
-          <button onClick={onClose} className="h-11 px-4 rounded-xl border border-zinc-300 text-sm font-medium text-zinc-600 hover:bg-zinc-50">Cancel</button>
+          <button onClick={onClose} className="h-11 px-4 rounded-3xl border border-zinc-300 text-sm font-medium text-zinc-600 hover:bg-zinc-50">Cancel</button>
           {!snap ? (
-            <button onClick={capture} className="h-11 flex-1 rounded-xl bg-zinc-900 text-white font-medium hover:bg-zinc-800">Capture</button>
+            <button onClick={capture} className="h-11 flex-1 rounded-3xl bg-ink text-white font-medium hover:bg-zinc-800">Capture</button>
           ) : (
             <>
-              <button onClick={() => setSnap(null)} className="h-11 px-4 rounded-xl border border-zinc-300 text-sm font-medium text-zinc-600 hover:bg-zinc-50">Retake</button>
-              <button onClick={save} disabled={busy} className="h-11 flex-1 rounded-xl bg-zinc-900 text-white font-medium hover:bg-zinc-800 disabled:opacity-60">{busy ? 'Saving…' : 'Save photo'}</button>
+              <button onClick={() => setSnap(null)} className="h-11 px-4 rounded-3xl border border-zinc-300 text-sm font-medium text-zinc-600 hover:bg-zinc-50">Retake</button>
+              <button onClick={save} disabled={busy} className="h-11 flex-1 rounded-3xl bg-ink text-white font-medium hover:bg-zinc-800 disabled:opacity-60">{busy ? 'Saving…' : 'Save photo'}</button>
             </>
           )}
         </div>

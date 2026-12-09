@@ -89,26 +89,26 @@ export default function MembershipPage() {
         </CardHeader>
         <CardContent>
           {currentMembership && (
-            <div className="bg-blue-500/10 border border-blue-500/20 p-6 rounded-lg">
+            <div className="bg-blue-500/10 border border-blue-500/20 p-6 rounded-2xl">
               <div className="flex items-center gap-3 mb-4">
-                <CheckCircle2 className="h-4 w-4 text-blue-400" />
-                <h3 className="font-semibold text-blue-300">Current Plan Benefits</h3>
+                <CheckCircle2 className="h-4 w-4 text-blue-700" />
+                <h3 className="font-semibold text-blue-700">Current Plan Benefits</h3>
               </div>
               <div className="space-y-4">
                 <div>
-                  <div className="text-white/60 text-xs uppercase mb-2">Features</div>
+                  <div className="text-muted text-xs uppercase mb-2">Features</div>
                   {currentMembership.type && MEMBERSHIP_PLANS[currentMembership.type as keyof typeof MEMBERSHIP_PLANS]?.features?.map((feature: string, index: number) => (
-                    <div key={index} className="flex items-center gap-2 text-sm text-white/80">
-                      <CheckCircle2 className="h-4 w-4 text-green-400 flex-shrink-0" />
+                    <div key={index} className="flex items-center gap-2 text-sm text-ink/80">
+                      <CheckCircle2 className="h-4 w-4 text-green-700 flex-shrink-0" />
                       <span>{feature}</span>
                     </div>
                   )) || (
-                    <p className="text-white/60 text-sm">No features available for this membership type.</p>
+                    <p className="text-muted text-sm">No features available for this membership type.</p>
                   )}
                 </div>
                 <div>
-                  <div className="text-white/60 text-xs uppercase mb-2">Your Access</div>
-                  <p className="text-sm text-white/80">{planAccessDays(currentMembership.type)}</p>
+                  <div className="text-muted text-xs uppercase mb-2">Your Access</div>
+                  <p className="text-sm text-ink/80">{planAccessDays(currentMembership.type)}</p>
                 </div>
               </div>
             </div>

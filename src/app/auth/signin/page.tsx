@@ -3,12 +3,12 @@
 import { useState } from 'react'
 import { signIn } from 'next-auth/react'
 import { useRouter } from 'next/navigation'
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
+import Image from 'next/image'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { Alert, AlertDescription } from '@/components/ui/alert'
-import { Loader2, Shield, ArrowLeft, Lock, Mail } from 'lucide-react'
+import { Loader2, ArrowLeft } from 'lucide-react'
 import Link from 'next/link'
 
 export default function SignInPage() {
@@ -66,112 +66,83 @@ export default function SignInPage() {
   }
 
   return (
-    <div className="min-h-screen bg-black text-white">
-      {/* Background Elements */}
-      <div className="absolute inset-0">
-        <div className="absolute top-20 left-10 w-72 h-72 bg-red-500/10 rounded-full blur-3xl"></div>
-        <div className="absolute bottom-20 right-10 w-96 h-96 bg-pink-500/10 rounded-full blur-3xl"></div>
-      </div>
+    <div className="min-h-screen bg-canvas text-ink lg:grid lg:grid-cols-2">
+      {/* Left: black poster panel */}
+      <aside className="relative hidden overflow-hidden bg-ink p-10 text-white lg:flex lg:flex-col lg:justify-between">
+        <div aria-hidden="true" className="absolute right-[-10%] top-[-8%] h-[60%] w-[40%] -skew-x-[20deg] bg-aura" />
+        <Link href="/" className="relative flex items-center gap-2.5 font-display text-lg font-extrabold tracking-tight">
+          <Image src="/images/auralogo.png" alt="Aura MMA" width={36} height={36} className="h-9 w-9 rounded-full object-cover" />
+          AURA MMA
+        </Link>
+        <p className="relative font-display text-7xl font-extrabold uppercase leading-[.9] tracking-[-.045em] xl:text-8xl">
+          Show up.<br /><span className="text-aura">Every time.</span>
+        </p>
+        <p className="relative max-w-sm text-sm text-white/70">Members, parents and staff all sign in here. Staff can use their username without the email part.</p>
+      </aside>
 
-      <div className="relative min-h-screen flex items-center justify-center p-4 sm:p-6">
-        <div className="w-full max-w-md space-y-8">
-          {/* Header */}
-          <div className="text-center space-y-4">
-            <Link href="/" className="inline-flex items-center gap-3 text-2xl font-bold hover:opacity-80 transition-opacity">
-              <div className="w-10 h-10 bg-white rounded-lg flex items-center justify-center">
-                <span className="text-black font-bold text-sm">P</span>
-              </div>
-              <span className="text-white">Portal365</span>
+      {/* Right: glass form */}
+      <main className="flex min-h-screen items-center justify-center p-5 sm:p-10">
+        <div className="w-full max-w-[440px]">
+          <Link href="/" className="mb-8 flex items-center gap-2.5 font-display text-lg font-extrabold tracking-tight lg:hidden">
+            <Image src="/images/auralogo.png" alt="Aura MMA" width={36} height={36} className="h-9 w-9 rounded-full object-cover" />
+            AURA MMA
+          </Link>
+          <form onSubmit={handleSubmit} className="glass animate-rise flex flex-col gap-5 rounded-[1.75rem] p-7 sm:p-10">
+            <div>
+              <h1 className="font-display text-3xl font-extrabold tracking-[-.035em] sm:text-4xl">Welcome back</h1>
+              <p className="mt-1.5 text-[15px] text-ink2">Sign in to your account.</p>
+            </div>
+
+            {error && (
+              <Alert className="rounded-2xl border-aura/20 bg-aura/10 text-aura-dark">
+                <AlertDescription>{error}</AlertDescription>
+              </Alert>
+            )}
+
+            <div className="space-y-1.5">
+              <Label htmlFor="email" className="text-[13px] font-semibold text-ink2">Email or username</Label>
+              <Input
+                id="email"
+                type="text"
+                autoComplete="username"
+                value={formData.email}
+                onChange={(e) => setFormData(prev => ({ ...prev, email: e.target.value }))}
+                placeholder="you@example.com"
+                className="h-12"
+                required
+                disabled={loading}
+              />
+            </div>
+
+            <div className="space-y-1.5">
+              <Label htmlFor="password" className="text-[13px] font-semibold text-ink2">Password</Label>
+              <Input
+                id="password"
+                type="password"
+                autoComplete="current-password"
+                value={formData.password}
+                onChange={(e) => setFormData(prev => ({ ...prev, password: e.target.value }))}
+                placeholder="••••••••"
+                className="h-12"
+                required
+                disabled={loading}
+              />
+            </div>
+
+            <Button type="submit" size="lg" className="mt-1 w-full" disabled={loading}>
+              {loading ? (<><Loader2 className="h-5 w-5 animate-spin" />Signing in…</>) : 'Sign in'}
+            </Button>
+
+            <div className="flex items-center gap-3 text-xs text-muted"><span className="h-px flex-1 bg-black/10" />or<span className="h-px flex-1 bg-black/10" /></div>
+
+            <Button asChild variant="outline" size="lg" className="w-full"><Link href="/register">New here? Join Aura MMA</Link></Button>
+
+            <Link href="/" className="mx-auto mt-1 inline-flex items-center gap-2 text-sm text-muted hover:text-ink">
+              <ArrowLeft className="h-4 w-4" /> Back to site
             </Link>
-            <p className="text-white/70 text-lg">Sign in to your account</p>
-          </div>
-
-          {/* Sign In Form */}
-          <Card className="bg-white/5 border-white/10 backdrop-blur-sm">
-            <CardHeader className="space-y-4 text-center p-6 sm:p-8">
-              <div className="mx-auto w-16 h-16 bg-white/10 rounded-full flex items-center justify-center">
-                <Shield className="h-8 w-8 text-white" />
-              </div>
-              <div className="space-y-2">
-                <CardTitle className="text-2xl sm:text-3xl text-white font-bold">Welcome Back</CardTitle>
-                <CardDescription className="text-white/70 text-base">
-                  Enter your credentials to access your account
-                </CardDescription>
-              </div>
-            </CardHeader>
-            <CardContent className="p-6 sm:p-8 pt-0">
-              <form onSubmit={handleSubmit} className="space-y-6">
-                {error && (
-                  <Alert className="bg-red-500/10 border-red-500/20 text-red-300">
-                    <AlertDescription>{error}</AlertDescription>
-                  </Alert>
-                )}
-
-                <div className="space-y-4">
-                  <div className="space-y-2">
-                    <Label htmlFor="email" className="text-white/90 flex items-center gap-2 text-sm font-medium">
-                      <Mail className="h-4 w-4" />
-                      Email Address
-                    </Label>
-                    <Input
-                      id="email"
-                      type="text"
-                      value={formData.email}
-                      onChange={(e) => setFormData(prev => ({ ...prev, email: e.target.value }))}
-                      className="bg-white/5 border-white/20 text-white placeholder:text-white/50 focus:border-white/40 h-12"
-                      placeholder="admin@portal365.com"
-                      required
-                      disabled={loading}
-                    />
-                  </div>
-
-                  <div className="space-y-2">
-                    <Label htmlFor="password" className="text-white/90 flex items-center gap-2 text-sm font-medium">
-                      <Lock className="h-4 w-4" />
-                      Password
-                    </Label>
-                    <Input
-                      id="password"
-                      type="password"
-                      value={formData.password}
-                      onChange={(e) => setFormData(prev => ({ ...prev, password: e.target.value }))}
-                      className="bg-white/5 border-white/20 text-white placeholder:text-white/50 focus:border-white/40 h-12"
-                      placeholder="Enter your password"
-                      required
-                      disabled={loading}
-                    />
-                  </div>
-                </div>
-
-                <Button 
-                  type="submit" 
-                  className="w-full bg-white text-black hover:bg-white/90 font-semibold text-base py-6 rounded-xl transition-all duration-300" 
-                  disabled={loading}
-                >
-                  {loading ? (
-                    <>
-                      <Loader2 className="h-5 w-5 mr-2 animate-spin" />
-                      Signing in...
-                    </>
-                  ) : (
-                    'Sign In to Portal365'
-                  )}
-                </Button>
-              </form>
-
-              <div className="mt-8 text-center">
-                <Link 
-                  href="/" 
-                  className="inline-flex items-center gap-2 text-sm text-white/60 hover:text-white transition-colors"
-                >
-                  <ArrowLeft className="h-4 w-4" />
-                  Back to Portal365
-                </Link>
-              </div>
-            </CardContent>
-          </Card>
+          </form>
         </div>
-      </div>
+      </main>
     </div>
   )
-} 
+}

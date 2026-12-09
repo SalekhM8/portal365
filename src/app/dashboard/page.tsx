@@ -74,10 +74,10 @@ function DashboardContent() {
 
   if (loading) {
     return (
-      <div className="flex items-center justify-center min-h-screen bg-black">
+      <div className="flex items-center justify-center min-h-screen bg-canvas">
         <div className="text-center space-y-4">
           <Loader2 className="h-8 w-8 animate-spin mx-auto text-red-500" />
-          <p className="text-white/60">Loading your dashboard...</p>
+          <p className="text-muted">Loading your dashboard...</p>
         </div>
       </div>
     )
@@ -111,11 +111,11 @@ function DashboardContent() {
     <div className="container mx-auto p-4 lg:p-6 space-y-6 lg:space-y-8">
       {/* Pending payment CTA */}
       {membershipData?.status === 'PENDING_PAYMENT' && (
-        <div className="border border-yellow-500/30 bg-yellow-500/10 rounded-lg p-4">
+        <div className="border border-yellow-500/30 bg-yellow-500/10 rounded-2xl p-4">
           <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
             <div>
-              <p className="font-semibold text-yellow-200">Payment required to activate your membership</p>
-              <p className="text-yellow-200/80 text-sm">Complete your initial payment to unlock access. You won’t be charged again until the 1st of next month.</p>
+              <p className="font-semibold text-yellow-800">Payment required to activate your membership</p>
+              <p className="text-yellow-800/80 text-sm">Complete your initial payment to unlock access. You won’t be charged again until the 1st of next month.</p>
             </div>
             <Button
               onClick={async () => {
@@ -145,11 +145,11 @@ function DashboardContent() {
         </div>
       )}
       {membershipData?.status === 'SUSPENDED' && (
-        <div className="border border-red-500/30 bg-red-500/10 rounded-lg p-4">
+        <div className="border border-red-500/30 bg-red-500/10 rounded-2xl p-4">
           <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
             <div>
-              <p className="font-semibold text-red-200">Membership suspended due to failed payments</p>
-              <p className="text-red-200/80 text-sm">Update your payment method to restore access. Once the overdue invoice is paid, your membership will automatically become active.</p>
+              <p className="font-semibold text-red-800">Membership suspended due to failed payments</p>
+              <p className="text-red-800/80 text-sm">Update your payment method to restore access. Once the overdue invoice is paid, your membership will automatically become active.</p>
             </div>
             <Button
               onClick={() => router.push('/dashboard/payment-methods')}
@@ -161,8 +161,8 @@ function DashboardContent() {
       )}
       {/* Door PIN intro modal */}
       {userData?.pin && userData?.pinAcknowledged === false && !pinDismissed && (
-        <div className="fixed inset-0 z-50 bg-black/70 flex items-center justify-center p-4">
-          <div className="bg-background border rounded-2xl max-w-sm w-full p-6 text-center shadow-2xl">
+        <div className="fixed inset-0 z-50 bg-white/70 flex items-center justify-center p-4">
+          <div className="bg-background border rounded-2xl max-w-sm w-full p-6 text-center shadow-glass-lg">
             <h2 className="text-xl font-bold">Your door check-in PIN</h2>
             <p className="text-sm text-muted-foreground mt-1">Tell reception this PIN when you arrive at the gym.</p>
             <div className="my-5 space-y-3">
@@ -331,7 +331,7 @@ function DashboardContent() {
                 {upcomingClasses.map((classItem) => (
                   <div
                     key={classItem.id}
-                    className="flex items-center justify-between p-4 border rounded-lg hover:shadow-md transition-shadow"
+                    className="flex items-center justify-between p-4 border rounded-2xl hover:shadow-md transition-shadow"
                   >
                     <div className="space-y-1">
                       <h4 className="font-semibold">{classItem.name}</h4>
@@ -371,7 +371,7 @@ function DashboardContent() {
                 <button
                   key={m.id}
                   onClick={() => setSelectedMemberId(m.id)}
-                  className={`px-3 py-1 rounded-full border ${selectedMemberId === m.id ? 'bg-white text-black' : 'border-white/20 text-white'}`}
+                  className={`px-3 py-1 rounded-full border ${selectedMemberId === m.id ? 'bg-ink text-white' : 'border-line text-ink'}`}
                 >
                   {m.name}
                 </button>
@@ -401,7 +401,7 @@ function DashboardContent() {
                   .map((payment) => (
                   <div
                     key={payment.id}
-                    className="flex items-center justify-between p-4 border rounded-lg"
+                    className="flex items-center justify-between p-4 border rounded-2xl"
                   >
                     <div className="space-y-1">
                       <p className="font-medium">{payment.description}</p>
@@ -442,8 +442,8 @@ function DashboardContent() {
             </CardHeader>
             <CardContent>
               <p className="text-2xl font-semibold">{planAccessDays(membershipData?.type)}</p>
-              <p className="text-sm text-white/60 mt-2">{membershipData ? getMembershipDisplayName(membershipData.type) : ''}</p>
-              <p className="text-sm text-white/60 mt-4">Class times are on the gym timetable — ask at the desk if you're unsure.</p>
+              <p className="text-sm text-muted mt-2">{membershipData ? getMembershipDisplayName(membershipData.type) : ''}</p>
+              <p className="text-sm text-muted mt-4">Class times are on the gym timetable — ask at the desk if you're unsure.</p>
             </CardContent>
           </Card>
 

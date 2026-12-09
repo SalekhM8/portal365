@@ -53,7 +53,7 @@ export default function PlanMembersPage() {
         </Button>
         <h1 className="text-2xl lg:text-3xl font-bold tracking-tight flex items-center gap-2">
           <Users className="h-5 w-5" /> {planName}
-          <span className="text-sm font-normal text-white/60">({members.length})</span>
+          <span className="text-sm font-normal text-muted">({members.length})</span>
         </h1>
         <p className="text-sm text-muted-foreground">Members on this package</p>
       </div>
@@ -77,41 +77,41 @@ export default function PlanMembersPage() {
 
       <Card>
         <CardHeader>
-          <CardTitle className="text-white text-base">Member list</CardTitle>
-          <CardDescription className="text-white/70">Total: {members.length}</CardDescription>
+          <CardTitle className="text-ink text-base">Member list</CardTitle>
+          <CardDescription className="text-ink2">Total: {members.length}</CardDescription>
         </CardHeader>
         <CardContent className="p-0">
           {loading ? (
-            <div className="p-6 text-white/70">Loading…</div>
+            <div className="p-6 text-ink2">Loading…</div>
           ) : error ? (
-            <div className="p-6 text-red-300">{error}</div>
+            <div className="p-6 text-red-700">{error}</div>
           ) : filtered.length === 0 ? (
-            <div className="p-6 text-white/70">No members found</div>
+            <div className="p-6 text-ink2">No members found</div>
           ) : (
             <div className="overflow-x-auto">
               <table className="w-full">
-                <thead className="bg-white/5 border-b border-white/10">
+                <thead className="bg-white/70 border-b border-line">
                   <tr>
-                    <th className="text-left p-4 font-medium text-white border-r border-white/10">Name</th>
-                    <th className="text-left p-4 font-medium text-white border-r border-white/10">Email</th>
-                    <th className="text-left p-4 font-medium text-white border-r border-white/10">Status</th>
-                    <th className="text-left p-4 font-medium text-white border-r border-white/10">Joined</th>
-                    <th className="text-left p-4 font-medium text-white border-r border-white/10">Next Billing</th>
-                    <th className="text-left p-4 font-medium text-white border-r border-white/10">Last Paid</th>
-                    <th className="text-left p-4 font-medium text-white border-r border-white/10">Total Paid</th>
-                    <th className="text-left p-4 font-medium text-white">Last Payment</th>
+                    <th className="text-left p-4 font-medium text-ink border-r border-line">Name</th>
+                    <th className="text-left p-4 font-medium text-ink border-r border-line">Email</th>
+                    <th className="text-left p-4 font-medium text-ink border-r border-line">Status</th>
+                    <th className="text-left p-4 font-medium text-ink border-r border-line">Joined</th>
+                    <th className="text-left p-4 font-medium text-ink border-r border-line">Next Billing</th>
+                    <th className="text-left p-4 font-medium text-ink border-r border-line">Last Paid</th>
+                    <th className="text-left p-4 font-medium text-ink border-r border-line">Total Paid</th>
+                    <th className="text-left p-4 font-medium text-ink">Last Payment</th>
                   </tr>
                 </thead>
                 <tbody>
                   {filtered.map(m => (
-                    <tr key={m.id} className="border-b border-white/10">
-                      <td className="p-4 border-r border-white/5">{m.name}</td>
-                      <td className="p-4 border-r border-white/5">{m.email}</td>
-                      <td className="p-4 border-r border-white/5">{m.status}</td>
-                      <td className="p-4 border-r border-white/5">{new Date(m.joinedAt).toLocaleDateString()}</td>
-                      <td className="p-4 border-r border-white/5">{m.nextBilling ? new Date(m.nextBilling).toLocaleDateString() : 'N/A'}</td>
-                      <td className="p-4 border-r border-white/5">{m.lastPaidAt ? new Date(m.lastPaidAt).toLocaleDateString() : 'N/A'}</td>
-                      <td className="p-4 border-r border-white/5">£{(m.totalPaid||0).toLocaleString()}</td>
+                    <tr key={m.id} className="border-b border-line">
+                      <td className="p-4 border-r border-line">{m.name}</td>
+                      <td className="p-4 border-r border-line">{m.email}</td>
+                      <td className="p-4 border-r border-line">{m.status}</td>
+                      <td className="p-4 border-r border-line">{new Date(m.joinedAt).toLocaleDateString()}</td>
+                      <td className="p-4 border-r border-line">{m.nextBilling ? new Date(m.nextBilling).toLocaleDateString() : 'N/A'}</td>
+                      <td className="p-4 border-r border-line">{m.lastPaidAt ? new Date(m.lastPaidAt).toLocaleDateString() : 'N/A'}</td>
+                      <td className="p-4 border-r border-line">£{(m.totalPaid||0).toLocaleString()}</td>
                       <td className="p-4">£{(m.lastPayment||0).toLocaleString()}</td>
                     </tr>
                   ))}

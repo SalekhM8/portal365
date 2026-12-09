@@ -6,7 +6,7 @@ function Skeleton({
 }: React.HTMLAttributes<HTMLDivElement>) {
   return (
     <div
-      className={cn("animate-pulse rounded-md bg-white/10", className)}
+      className={cn("animate-pulse rounded-xl bg-black/5", className)}
       {...props}
     />
   )
@@ -14,7 +14,7 @@ function Skeleton({
 
 function CardSkeleton() {
   return (
-    <div className="rounded-lg border border-white/10 bg-white/5 p-6 space-y-4">
+    <div className="rounded-2xl border border-line bg-white/70 p-6 space-y-4">
       <Skeleton className="h-4 w-1/3" />
       <Skeleton className="h-8 w-1/2" />
       <div className="space-y-2">
@@ -27,7 +27,7 @@ function CardSkeleton() {
 
 function TableRowSkeleton() {
   return (
-    <div className="flex items-center space-x-4 py-3 border-b border-white/10">
+    <div className="flex items-center space-x-4 py-3 border-b border-line">
       <Skeleton className="h-10 w-10 rounded-full" />
       <div className="flex-1 space-y-2">
         <Skeleton className="h-4 w-1/3" />
@@ -40,7 +40,7 @@ function TableRowSkeleton() {
 
 function DashboardSkeleton() {
   return (
-    <div className="min-h-screen bg-black p-6 space-y-6">
+    <div className="min-h-screen bg-canvas p-6 space-y-6">
       {/* Header skeleton */}
       <div className="flex justify-between items-center">
         <Skeleton className="h-8 w-48" />

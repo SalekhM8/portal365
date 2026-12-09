@@ -4,34 +4,27 @@ import { cva, type VariantProps } from "class-variance-authority"
 
 import { cn } from "@/lib/utils"
 
+// Pill buttons. One motion rule everywhere: 180ms Apple ease, 1px lift on hover, 0.98 on press.
 const buttonVariants = cva(
-  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-lg text-sm font-semibold transition-all duration-300 cursor-pointer disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-4 shrink-0 [&_svg]:shrink-0 outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-white/50",
+  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full text-sm font-semibold cursor-pointer select-none transition-all duration-180 ease-apple hover:-translate-y-[1px] active:translate-y-0 active:scale-[.98] disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-4 shrink-0 [&_svg]:shrink-0 outline-none focus-visible:ring-[3px] focus-visible:ring-aura/30",
   {
     variants: {
       variant: {
-        default:
-          "bg-white text-black shadow-lg hover:bg-gray-100 hover:shadow-xl active:bg-gray-200 border border-white/20",
-        destructive:
-          "bg-red-600 text-white shadow-lg hover:bg-red-700 hover:shadow-xl active:bg-red-800 border border-red-600",
-        outline:
-          "border-2 border-white/20 bg-transparent text-white shadow-sm hover:bg-white hover:text-black hover:border-white hover:shadow-lg active:bg-gray-100",
-        secondary:
-          "bg-white/10 text-white shadow-sm hover:bg-white/20 hover:shadow-md active:bg-white/30 border border-white/10",
-        ghost:
-          "hover:bg-white/10 hover:text-white active:bg-white/20 text-white/80",
-        link: "text-white underline-offset-4 hover:underline font-medium hover:text-white/80",
+        default: "bg-ink text-white hover:bg-ink/90 hover:shadow-lift",
+        destructive: "bg-aura text-white hover:bg-aura-dark hover:shadow-lift",
+        outline: "bg-white text-ink shadow-[0_0_0_1px_rgba(0,0,0,.12)] hover:bg-canvas hover:shadow-[0_0_0_1px_rgba(0,0,0,.18),0_10px_24px_rgba(0,0,0,.08)]",
+        secondary: "bg-black/5 text-ink hover:bg-black/10",
+        ghost: "text-ink2 hover:bg-black/5 hover:text-ink",
+        link: "text-ink underline-offset-4 hover:underline font-medium hover:text-aura hover:translate-y-0",
       },
       size: {
-        default: "h-11 px-6 py-2.5",
-        sm: "h-9 rounded-lg px-4 py-2 text-sm",
-        lg: "h-14 rounded-xl px-8 py-4 text-base font-semibold",
+        default: "h-11 px-6",
+        sm: "h-9 px-4 text-sm",
+        lg: "h-[52px] px-8 text-base",
         icon: "h-11 w-11",
       },
     },
-    defaultVariants: {
-      variant: "default",
-      size: "default",
-    },
+    defaultVariants: { variant: "default", size: "default" },
   }
 )
 
@@ -41,19 +34,9 @@ function Button({
   size,
   asChild = false,
   ...props
-}: React.ComponentProps<"button"> &
-  VariantProps<typeof buttonVariants> & {
-    asChild?: boolean
-  }) {
+}: React.ComponentProps<"button"> & VariantProps<typeof buttonVariants> & { asChild?: boolean }) {
   const Comp = asChild ? Slot : "button"
-
-  return (
-    <Comp
-      data-slot="button"
-      className={cn(buttonVariants({ variant, size, className }))}
-      {...props}
-    />
-  )
+  return <Comp data-slot="button" className={cn(buttonVariants({ variant, size, className }))} {...props} />
 }
 
 export { Button, buttonVariants }

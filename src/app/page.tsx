@@ -1,22 +1,10 @@
-'use client'
+"use client"
 
-import Image from "next/image";
-import Link from "next/link";
-import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
-import { 
-  Dumbbell, 
-  Heart, 
-  ArrowRight,
-  Users,
-  Star,
-  CheckCircle2,
-  Menu,
-  X
-} from "lucide-react";
-import { MEMBERSHIP_PLANS } from "@/config/memberships";
-import { useState } from "react";
+import Image from "next/image"
+import Link from "next/link"
+import { useState } from "react"
+import { ArrowRight, Menu, X } from "lucide-react"
+import { Button } from "@/components/ui/button"
 import {
   AlertDialog,
   AlertDialogContent,
@@ -25,314 +13,172 @@ import {
   AlertDialogDescription,
   AlertDialogTrigger,
   AlertDialogCancel,
-} from "@/components/ui/alert-dialog";
-import { useClasses, usePlansByBusiness } from "@/hooks/use-dashboard-data";
+} from "@/components/ui/alert-dialog"
+import { useClasses, usePlansByBusiness } from "@/hooks/use-dashboard-data"
 
 const businesses = [
   {
     id: 'aura_mma',
     name: 'Aura MMA',
-    description: 'Premier martial arts training facility',
-    icon: Dumbbell,
-    color: 'bg-gradient-to-br from-red-500 to-red-600',
+    kicker: 'Adults & kids',
+    headline: 'BJJ · MMA · Striking · Wrestling',
+    description: 'Professional fighters and coaches, a national-champion wrestling coach, and a world-class strength and conditioning floor.',
     offerings: ['World class grappling', 'Elite level striking coaching', 'Professional MMA fighters and coaches', 'National Champions Wrestling coach', 'World class Strength and Conditioning Facility'],
-    membershipTypes: []
   },
   {
     id: 'aura_womens',
     name: "Women's Striking Classes",
-    description: 'Women-only striking classes led by a qualified female instructor',
-    icon: Heart,
-    color: 'bg-gradient-to-br from-pink-500 to-pink-600',
+    kicker: 'Women only',
+    headline: 'Women-only Muay Thai',
+    description: 'Technique-focused classes led by a qualified female instructor, in a women-only space.',
     offerings: ['Muay Thai Only', 'Women-Only Classes', 'Qualified Female Instructor', 'Technique-Focused Training'],
-    membershipTypes: []
-  }
-];
+  },
+]
 
 export default function Home() {
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [timetableOpen, setTimetableOpen] = useState(false);
-  
-  // SWR hooks for cached data fetching - no more refetch on tab switch!
-  const { classes: classesData, isLoading: loadingClasses } = useClasses();
-  const { plans: auraPlans } = usePlansByBusiness('aura_mma');
-  const { plans: womensPlans } = usePlansByBusiness('aura_womens');
-  
-  // Use fetched classes or fallback
-  const classes = classesData.length > 0 ? classesData : getFallbackTimetable();
-  
-  // Combine plans by business
-  const plansByBusiness: Record<string, any[]> = {
-    'aura_mma': auraPlans,
-    'aura_womens': womensPlans
-  };
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
+  const [timetableOpen, setTimetableOpen] = useState(false)
+  const { classes: classesData, isLoading: loadingClasses } = useClasses()
+  const { plans: auraPlans } = usePlansByBusiness('aura_mma')
+  const { plans: womensPlans } = usePlansByBusiness('aura_womens')
+  const classes = classesData.length > 0 ? classesData : getFallbackTimetable()
+  const plansByBusiness: Record<string, any[]> = { aura_mma: auraPlans, aura_womens: womensPlans }
+  const allPlans = [...auraPlans, ...womensPlans]
+  const fromPrice = allPlans.length ? Math.min(...allPlans.map((p: any) => Number(p.monthlyPrice) || Infinity)) : 25
 
   return (
-    <div className="min-h-screen bg-black text-white">
-      {/* Navigation - Mobile Optimized */}
-      <nav className="border-b border-white/10 bg-black/95 backdrop-blur-md sticky top-0 z-50">
-        <div className="container mx-auto px-4 sm:px-6">
-          <div className="flex items-center justify-between h-16">
-            {/* Logo */}
-            <div className="flex items-center gap-3">
-              <div className="w-8 h-8 bg-white rounded-lg flex items-center justify-center">
-                <span className="text-black font-bold text-sm">P</span>
-              </div>
-              <span className="text-xl font-bold text-white">Portal365</span>
-            </div>
-            
-            {/* Desktop Navigation */}
-            <div className="hidden sm:flex items-center gap-3">
-              <Link href="/auth/signin">
-                <Button variant="outline" size="sm" className="border-white/20 bg-transparent text-white hover:bg-white hover:text-black transition-all duration-300">
-                  Customer Login
-                </Button>
-              </Link>
-              <Link href="/auth/signin">
-                <Button variant="outline" size="sm" className="border-white/20 bg-transparent text-white hover:bg-white hover:text-black transition-all duration-300">
-                  Admin Login
-                </Button>
-              </Link>
-            </div>
-
-            {/* Mobile Menu Button */}
-            <div className="sm:hidden">
-              <Button 
-                variant="ghost" 
-                size="icon" 
-                className="text-white hover:bg-white/10"
-                onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              >
-                {mobileMenuOpen ? (
-                  <X className="h-5 w-5" />
-                ) : (
-                  <Menu className="h-5 w-5" />
-                )}
-              </Button>
-            </div>
+    <div className="min-h-screen bg-white text-ink">
+      {/* Floating glass nav */}
+      <header className="sticky top-3 z-50 px-3 sm:px-6">
+        <nav className="glass mx-auto flex h-14 max-w-6xl items-center justify-between rounded-full pl-3 pr-2 sm:h-16 sm:pl-5">
+          <Link href="/" className="flex items-center gap-2.5 font-display text-lg font-extrabold tracking-tight">
+            <Image src="/images/auralogo.png" alt="Aura MMA" width={36} height={36} className="h-9 w-9 rounded-full object-cover" priority />
+            <span>AURA MMA</span>
+          </Link>
+          <div className="hidden items-center gap-7 text-sm font-medium text-ink2 md:flex">
+            <a href="#programmes" className="hover:text-ink">Programmes</a>
+            <a href="#plans" className="hover:text-ink">Memberships</a>
+            <button type="button" onClick={() => setTimetableOpen(true)} className="hover:text-ink">Timetable</button>
           </div>
-          
-          {/* Mobile Navigation Menu - Collapsible */}
-          {mobileMenuOpen && (
-            <div className="sm:hidden pb-4 space-y-2 animate-in slide-in-from-top-2 duration-200">
-              <Link href="/auth/signin" className="block" onClick={() => setMobileMenuOpen(false)}>
-                <Button variant="outline" size="sm" className="w-full border-white/20 bg-transparent text-white hover:bg-white hover:text-black transition-all duration-300">
-                  Customer Login
-                </Button>
-              </Link>
-              <Link href="/auth/signin" className="block" onClick={() => setMobileMenuOpen(false)}>
-                <Button variant="outline" size="sm" className="w-full border-white/20 bg-transparent text-white hover:bg-white hover:text-black transition-all duration-300">
-                  Admin Login
-                </Button>
-              </Link>
-            </div>
-          )}
-        </div>
-      </nav>
-
-      {/* Hero Section */}
-      <section className="relative overflow-hidden">
-        {/* Background Elements */}
-        <div className="absolute inset-0">
-          <div className="absolute top-20 left-10 w-72 h-72 bg-red-500/10 rounded-full blur-3xl"></div>
-          <div className="absolute bottom-20 right-10 w-96 h-96 bg-pink-500/10 rounded-full blur-3xl"></div>
-        </div>
-        
-        <div className="relative container mx-auto px-4 sm:px-6 py-16 sm:py-24 text-center space-y-8">
-          <Badge className="mx-auto bg-white/10 text-white border-white/20 hover:bg-white/20 transition-all duration-300">
-            <Star className="h-3 w-3 mr-1" />
-            Multi-Business Platform
-          </Badge>
-          
-          <div className="space-y-6 max-w-4xl mx-auto">
-            <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold tracking-tight leading-tight">
-              Welcome to <span className="bg-gradient-to-r from-red-500 to-red-700 bg-clip-text text-transparent">Aura MMA</span>
-            </h1>
-            <p className="text-lg sm:text-xl text-white/70 max-w-2xl mx-auto leading-relaxed">
-              A collaboration by friends to spread the martial arts lifestyle in the community
-            </p>
+          <div className="hidden items-center gap-2 sm:flex">
+            <Button asChild variant="secondary" size="sm" className="h-10 px-4"><Link href="/auth/signin">Log in</Link></Button>
+            <Button asChild size="sm" className="h-10 px-5"><a href="#plans">Join</a></Button>
           </div>
-
-          {/* Aura Logo */}
-          <div className="pt-8 pb-4">
-            <div className="flex justify-center">
-              <div className="relative p-8 rounded-2xl bg-gradient-to-br from-white/15 via-white/10 to-white/5 backdrop-blur-sm border border-white/10 shadow-2xl">
-                {/* Subtle inner glow effect */}
-                <div className="absolute inset-0 rounded-2xl bg-gradient-to-br from-white/5 to-transparent"></div>
-                <div className="relative">
-                  <Image
-                    src="/images/auralogo.png"
-                    alt="Aura MMA Logo"
-                    width={200}
-                    height={200}
-                    className="w-48 h-48 sm:w-56 sm:h-56 md:w-64 md:h-64 object-contain drop-shadow-xl"
-                    priority
-                  />
-                </div>
-              </div>
-            </div>
+          <Button variant="ghost" size="icon" className="sm:hidden" aria-label="Menu" onClick={() => setMobileMenuOpen(v => !v)}>
+            {mobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+          </Button>
+        </nav>
+        {mobileMenuOpen && (
+          <div className="glass mx-auto mt-2 flex max-w-6xl animate-rise flex-col gap-1 rounded-3xl p-2 sm:hidden">
+            <a href="#programmes" onClick={() => setMobileMenuOpen(false)} className="rounded-2xl px-4 py-3 text-sm font-medium hover:bg-black/5">Programmes</a>
+            <a href="#plans" onClick={() => setMobileMenuOpen(false)} className="rounded-2xl px-4 py-3 text-sm font-medium hover:bg-black/5">Memberships</a>
+            <button type="button" onClick={() => { setMobileMenuOpen(false); setTimetableOpen(true) }} className="rounded-2xl px-4 py-3 text-left text-sm font-medium hover:bg-black/5">Timetable</button>
+            <Link href="/auth/signin" className="rounded-2xl px-4 py-3 text-sm font-medium hover:bg-black/5">Log in</Link>
           </div>
+        )}
+      </header>
 
-          {/* Tagline */}
-          <div className="pt-4">
-            <p className="text-base sm:text-lg font-medium text-white/90">
-              One of the UK's top martial arts facilities
-            </p>
-          </div>
-
-          {/* View Timetable Button */}
-          <div className="pt-2">
-            <AlertDialog open={timetableOpen} onOpenChange={setTimetableOpen}>
-              <AlertDialogTrigger asChild>
-                <Button className="bg-red-600 hover:bg-red-700 text-white px-6 py-6 rounded-xl font-semibold shadow-lg shadow-red-900/20">
-                  View Timetable
-                </Button>
-              </AlertDialogTrigger>
-              <AlertDialogContent className="bg-black/90 text-white border-white/10 max-w-6xl">
-                <AlertDialogHeader>
-                  <div className="flex items-center justify-between">
-                    <AlertDialogTitle>Class Timetable</AlertDialogTitle>
-                    <AlertDialogCancel className="border-white/20 text-white hover:bg-white/10">Close</AlertDialogCancel>
-                  </div>
-                  <AlertDialogDescription className="text-white/70">
-                    Drop-in classes available with your membership. No booking required.
-                  </AlertDialogDescription>
-                </AlertDialogHeader>
-                <div className="max-h-[75vh] overflow-y-auto pr-1">
-                  {loadingClasses ? (
-                    <div className="py-10 text-center text-white/70">Loading timetable…</div>
-                  ) : (
-                    <TimetableAccordion classes={classes} />
-                  )}
-                </div>
-              </AlertDialogContent>
-            </AlertDialog>
+      {/* Hero — inverted Nike: white page, black type at poster scale, one red word */}
+      <section className="mx-auto max-w-6xl px-5 pb-16 pt-20 sm:px-6 sm:pt-28">
+        <p className="mb-5 text-xs font-semibold uppercase tracking-[.18em] text-aura">Birmingham · BJJ · MMA · Striking · Wrestling</p>
+        <h1 className="font-display text-[15vw] font-extrabold uppercase leading-[.9] tracking-[-.045em] sm:text-[9rem]">
+          Train like<br />you <span className="text-aura">mean it.</span>
+        </h1>
+        <div className="mt-10 flex flex-wrap items-end justify-between gap-6">
+          <p className="max-w-lg text-lg leading-relaxed text-ink2 sm:text-xl">
+            World-class grappling, elite striking coaching, and a strength facility built for fighters. Memberships from £{fromPrice} a month.
+          </p>
+          <div className="flex flex-wrap gap-2.5">
+            <Button asChild variant="destructive" size="lg"><a href="#plans">Start today</a></Button>
+            <Button variant="outline" size="lg" onClick={() => setTimetableOpen(true)}>See timetable</Button>
           </div>
         </div>
       </section>
 
-      {/* Business Selection */}
-      <section className="relative py-16 sm:py-24">
-        <div className="container mx-auto px-4 sm:px-6 space-y-12">
-          <div className="text-center space-y-6">
-            <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold leading-tight">
-              Choose Your <span className="bg-gradient-to-r from-red-500 to-red-700 bg-clip-text text-transparent">Combat Journey</span>
-            </h2>
-            <p className="text-lg sm:text-xl text-white/70 max-w-3xl mx-auto leading-relaxed">
-              Each membership plan is designed to bring you closer to your combat sport goals
-            </p>
-          </div>
-
-          <div className="grid gap-8 lg:grid-cols-2 max-w-6xl mx-auto">
-            {businesses.map((business) => {
-              const IconComponent = business.icon;
-              return (
-                <Card key={business.id} className="bg-white/5 border-white/10 backdrop-blur-sm">
-                  <CardHeader className="space-y-6 p-6 sm:p-8">
-                    <div className="flex items-start gap-4">
-                      <div className={`p-4 rounded-xl ${business.color} text-white shadow-lg`}>
-                        <IconComponent className="h-7 w-7" />
-                      </div>
-                      <div className="flex-1">
-                        <CardTitle className="text-xl sm:text-2xl text-white font-bold mb-2">{business.name}</CardTitle>
-                        <CardDescription className="text-base text-white/70">
-                          {business.description}
-                        </CardDescription>
-                      </div>
-                    </div>
-                  </CardHeader>
-                
-                  <CardContent className="space-y-8 p-6 sm:p-8 pt-0">
-                    {/* Offerings */}
-                    <div className="space-y-4">
-                      <h4 className="font-semibold text-white/90 text-sm uppercase tracking-wider">What's Included:</h4>
-                      <div className="grid gap-3">
-                        {business.offerings.map((offering, index) => (
-                          <div key={index} className="flex items-start gap-3 text-sm text-white/80">
-                            <CheckCircle2 className="h-4 w-4 text-green-400 flex-shrink-0 mt-0.5" />
-                            <span className="leading-relaxed">{offering}</span>
-                          </div>
-                        ))}
-                      </div>
-                    </div>
-
-                    {/* Membership Options */}
-                    <div className="space-y-4">
-                      <h4 className="font-semibold text-white/90 text-sm uppercase tracking-wider">Membership Options:</h4>
-                      <div className="space-y-3">
-                        {(plansByBusiness[business.id] || []).map((p: any, index: number) => (
-                          <Link key={index} href={`/register/details?business=${business.id}&plan=${p.key}`}>
-                            <div className="flex items-center justify-between p-3 bg-white/5 rounded-lg border border-white/10 hover:bg-white/10 hover:border-white/20 transition-all duration-300 cursor-pointer group">
-                              <span className="flex items-center gap-2 text-white">
-                                {p.displayName}
-                                {false && (
-                                  <Badge className="bg-gradient-to-r from-red-500 to-pink-500 text-white text-xs border-0">Popular</Badge>
-                                )}
-                              </span>
-                              <div className="flex items-center gap-2">
-                                <span className="font-bold text-white">£{p.monthlyPrice}<span className="text-sm text-white/60">/mo</span></span>
-                                <ArrowRight className="h-4 w-4 text-white/60 group-hover:text-white group-hover:translate-x-1 transition-all duration-300" />
-                              </div>
-                            </div>
-                          </Link>
-                        ))}
-                      </div>
-                    </div>
-
-                    {/* CTA Button - Fallback for users who want to see all options */}
-                    <Link href={`/register?business=${business.id}`}>
-                      <Button className="w-full bg-white text-black hover:bg-white/90 font-semibold text-base py-6 rounded-xl transition-all duration-300 hover:shadow-lg hover:shadow-white/20">
-                        View All {business.name} Options
-                        <ArrowRight className="h-5 w-5 ml-2 hover:translate-x-1 transition-transform duration-300" />
-                      </Button>
-                    </Link>
-                  </CardContent>
-                </Card>
-              );
-            })}
-          </div>
-
-          <div className="text-center pt-12">
-            <p className="text-white/70 mb-6 text-base">
-              Not sure which business is right for you?
-            </p>
-            <Button variant="outline" size="lg" className="border-white/20 bg-transparent text-white hover:bg-white hover:text-black transition-all duration-300 px-8">
-              Compare All Options
-            </Button>
+      {/* Black poster block — the inverted panel. No photo needed, type does the work. */}
+      <section className="px-3 sm:px-6">
+        <div className="relative mx-auto max-w-[1392px] overflow-hidden rounded-[2rem] bg-ink px-6 py-20 text-white sm:px-14 sm:py-28">
+          <div aria-hidden="true" className="absolute right-[-6%] top-[-10%] h-[70%] w-[38%] -skew-x-[20deg] bg-aura" />
+          <p className="font-display text-[22vw] font-extrabold uppercase leading-[.85] tracking-[-.05em] text-white sm:text-[12rem]">Aura</p>
+          <p className="mt-2 max-w-md text-base text-white/80 sm:text-lg">A collaboration by friends to spread the martial arts lifestyle in the community. One of the UK's top martial arts facilities.</p>
+          <div className="glass mt-10 inline-flex flex-wrap gap-8 rounded-3xl px-6 py-5 text-ink">
+            <div><div className="font-display text-4xl font-extrabold tracking-tight">900+</div><div className="mt-1 text-xs text-ink2">active members</div></div>
+            <div><div className="font-display text-4xl font-extrabold tracking-tight">7 days</div><div className="mt-1 text-xs text-ink2">classes every week</div></div>
+            <div><div className="font-display text-4xl font-extrabold tracking-tight">Ages 4+</div><div className="mt-1 text-xs text-ink2">kids to masters</div></div>
           </div>
         </div>
       </section>
 
-      {/* Footer */}
-      <footer className="border-t border-white/10 bg-black/50 backdrop-blur-md">
-        <div className="container mx-auto px-4 sm:px-6 py-8">
-          <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
-            <div className="flex items-center gap-3">
-              <div className="w-6 h-6 bg-white rounded flex items-center justify-center">
-                <span className="text-black font-bold text-xs">P</span>
+      {/* Programmes + live plans */}
+      <section id="programmes" className="mx-auto max-w-6xl scroll-mt-24 px-5 pt-24 sm:px-6 sm:pt-32">
+        <h2 className="font-display text-4xl font-extrabold leading-none tracking-[-.04em] sm:text-6xl">Two programmes.<br /><span className="text-muted">One standard.</span></h2>
+        <div className="mt-10 grid gap-5 lg:grid-cols-2">
+          {businesses.map(b => (
+            <article key={b.id} className="glass lift flex flex-col gap-5 rounded-[1.75rem] p-7 sm:p-8">
+              <span className="text-xs font-semibold uppercase tracking-[.14em] text-aura">{b.kicker}</span>
+              <h3 className="font-display text-2xl font-bold tracking-tight sm:text-3xl">{b.headline}</h3>
+              <p className="text-ink2">{b.description}</p>
+              <ul className="grid gap-2 text-sm text-ink2">
+                {b.offerings.map(o => (
+                  <li key={o} className="flex items-start gap-2.5"><span className="mt-[7px] h-1.5 w-1.5 shrink-0 rounded-full bg-aura" />{o}</li>
+                ))}
+              </ul>
+              <div id={b.id === 'aura_mma' ? 'plans' : undefined} className="mt-2 space-y-2 scroll-mt-28">
+                <h4 className="text-xs font-semibold uppercase tracking-[.14em] text-muted">Memberships</h4>
+                {(plansByBusiness[b.id] || []).map((p: any) => (
+                  <Link key={p.key} href={`/register/details?business=${b.id}&plan=${p.key}`} className="group flex items-center justify-between rounded-2xl bg-white px-4 py-3.5 shadow-[0_0_0_1px_rgba(0,0,0,.06)] transition-all duration-180 ease-apple hover:-translate-y-[1px] hover:shadow-lift">
+                    <span className="font-medium">{p.displayName}</span>
+                    <span className="flex items-center gap-2 font-display text-lg font-extrabold tracking-tight">
+                      £{p.monthlyPrice}<span className="text-sm font-medium text-muted">/mo</span>
+                      <ArrowRight className="h-4 w-4 text-muted transition-transform duration-180 ease-apple group-hover:translate-x-1 group-hover:text-aura" />
+                    </span>
+                  </Link>
+                ))}
+                {(plansByBusiness[b.id] || []).length === 0 && <div className="rounded-2xl bg-white/70 px-4 py-3 text-sm text-muted">Loading plans…</div>}
               </div>
-              <span className="font-semibold text-white">Portal365</span>
-            </div>
-            <div className="text-sm text-white/60">
-              Multi-business fitness platform
-            </div>
-            {/* Migration portal link */}
-            <div className="flex items-center">
-              <Link href="/migrate">
-                  <button
-                  aria-label="Migration Portal"
-                    className="h-8 w-8 rounded-full border border-white/20 text-white/70 hover:text-white hover:border-white/40 hover:bg-white/10 transition"
-                  title="Migration Portal for Existing Members"
-                  >
-                    •
-                  </button>
-                      </Link>
-            </div>
-          </div>
+              <Button asChild className="mt-1 h-12 w-full text-[15px]"><Link href={`/register?business=${b.id}`}>Join {b.name}<ArrowRight className="h-4 w-4" /></Link></Button>
+            </article>
+          ))}
         </div>
+        <p className="mt-6 text-sm text-ink2">Billed on the 1st. Join mid-month and you pay only for the days left. Cancel any time, no refunds for part months.</p>
+      </section>
+
+      {/* Timetable */}
+      <section className="mx-auto max-w-6xl px-5 pt-24 sm:px-6 sm:pt-32">
+        <div className="glass flex flex-wrap items-center justify-between gap-6 rounded-[1.75rem] p-7 sm:p-10">
+          <div className="max-w-xl">
+            <h2 className="font-display text-3xl font-extrabold leading-none tracking-[-.04em] sm:text-5xl">This week on the mats</h2>
+            <p className="mt-3 text-ink2">Morning, evening and weekend sessions across BJJ, MMA, striking, wrestling and kids. Drop in with your membership, no booking needed.</p>
+          </div>
+          <AlertDialog open={timetableOpen} onOpenChange={setTimetableOpen}>
+            <AlertDialogTrigger asChild><Button size="lg">Open full timetable</Button></AlertDialogTrigger>
+            <AlertDialogContent className="max-w-5xl">
+              <AlertDialogHeader>
+                <div className="flex items-center justify-between gap-4">
+                  <AlertDialogTitle className="font-display text-2xl font-extrabold tracking-tight">Class timetable</AlertDialogTitle>
+                  <AlertDialogCancel className="h-9 px-4">Close</AlertDialogCancel>
+                </div>
+                <AlertDialogDescription>Drop-in classes available with your membership. No booking required.</AlertDialogDescription>
+              </AlertDialogHeader>
+              <div className="custom-scrollbar max-h-[72vh] overflow-y-auto pr-1">
+                {loadingClasses ? <div className="py-10 text-center text-muted">Loading timetable…</div> : <TimetableAccordion classes={classes} />}
+              </div>
+            </AlertDialogContent>
+          </AlertDialog>
+        </div>
+      </section>
+
+      <footer className="mx-auto mt-24 flex max-w-6xl flex-wrap items-center justify-between gap-4 border-t border-line px-5 py-10 text-sm text-muted sm:px-6">
+        <span className="font-display text-base font-extrabold tracking-tight text-ink">AURA MMA</span>
+        <div className="flex items-center gap-6">
+          <Link href="/auth/signin" className="hover:text-ink">Customer login</Link>
+          <Link href="/auth/signin" className="hover:text-ink">Admin login</Link>
+          <Link href="/migrate" className="hover:text-ink" title="Migration portal for existing members">Existing member?</Link>
+        </div>
+        <span>Powered by Portal365</span>
       </footer>
     </div>
-  );
+  )
 }
 
 function getDayName(dayOfWeek: number): string {
@@ -382,31 +228,31 @@ function TimetableAccordion({ classes }: { classes: any[] }) {
   return (
     <div className="space-y-3">
       {byDay.map(col => (
-        <details key={col.day} className="group border border-white/10 rounded-lg bg-white/5">
-          <summary className="list-none cursor-pointer select-none flex items-center justify-between gap-3 px-3 py-2 hover:bg-white/10 transition-colors">
+        <details key={col.day} className="group rounded-2xl bg-white shadow-[0_0_0_1px_rgba(0,0,0,.06)]">
+          <summary className="list-none cursor-pointer select-none flex items-center justify-between gap-3 rounded-2xl px-3 py-2.5 hover:bg-black/[.03] transition-colors">
             <div className="flex items-center gap-2">
-              <span className="bg-red-600 text-white text-xs font-semibold px-2 py-1 rounded-md">{col.label}</span>
-              <span className="text-xs text-white/60">{col.items.length} classes</span>
+              <span className="bg-ink text-white text-xs font-semibold px-2.5 py-1 rounded-full">{col.label}</span>
+              <span className="text-xs text-muted">{col.items.length} classes</span>
             </div>
-            <span className="text-white/60 text-xs group-open:rotate-180 transition-transform">▾</span>
+            <span className="text-muted text-xs group-open:rotate-180 transition-transform duration-180">▾</span>
           </summary>
           <div className="px-3 pb-3 pt-1 space-y-2">
             {col.items.length === 0 ? (
-              <div className="text-sm text-white/60 py-2">No classes</div>
+              <div className="text-sm text-muted py-2">No classes</div>
             ) : (
               col.items.map((c: any) => (
-                <div key={c.id} className="rounded-md border border-white/10 bg-black/40 p-3 hover:bg-white/10 transition-colors">
+                <div key={c.id} className="rounded-2xl bg-canvas p-3 hover:bg-black/5 transition-colors">
                   <div className="flex items-start justify-between gap-3">
                     <div className="min-w-0">
-                      <div className="text-white font-semibold leading-tight truncate">{c.name}</div>
-                      <div className="text-xs text-white/70 mt-1 truncate">{c.location} • {c.instructorName}</div>
+                      <div className="font-semibold leading-tight truncate">{c.name}</div>
+                      <div className="text-xs text-ink2 mt-1 truncate">{c.location} • {c.instructorName}</div>
                     </div>
-                    <span className="bg-red-600 text-white text-[11px] px-2 py-0.5 rounded-full whitespace-nowrap">{c.startTime}–{c.endTime}</span>
+                    <span className="bg-aura text-white text-[11px] px-2 py-0.5 rounded-full whitespace-nowrap">{c.startTime}–{c.endTime}</span>
                   </div>
                   {parseTags(c).length > 0 && (
                     <div className="mt-2 flex flex-wrap gap-1.5">
                       {parseTags(c).map((t: any) => (
-                        <span key={t.key} className={`text-[10px] px-2 py-0.5 rounded-full ${t.variant === 'red' ? 'bg-red-600 text-white' : 'bg-white/10 text-white/80 border border-white/15'}`}>{t.label}</span>
+                        <span key={t.key} className={`text-[10px] px-2 py-0.5 rounded-full ${t.variant === 'red' ? 'bg-aura text-white' : 'bg-black/5 text-ink2'}`}>{t.label}</span>
                       ))}
                     </div>
                   )}
@@ -423,11 +269,11 @@ function TimetableAccordion({ classes }: { classes: any[] }) {
 
 function DayColumn({ label, items, className }: { label: string; items: any[]; className?: string }) {
   return (
-    <div className={`border border-white/10 rounded-xl bg-white/5 overflow-hidden ${className || ''}`}>
-      <div className="bg-red-600 text-white px-3 py-2 font-semibold text-sm sticky top-0 z-10">{label}</div>
-      <div className="divide-y divide-white/10">
+    <div className={`rounded-2xl bg-white shadow-[0_0_0_1px_rgba(0,0,0,.06)] overflow-hidden ${className || ''}`}>
+      <div className="bg-ink text-white px-3 py-2 font-semibold text-sm sticky top-0 z-10">{label}</div>
+      <div className="divide-y divide-line">
         {items.length === 0 ? (
-          <div className="p-4 text-sm text-white/60">No classes</div>
+          <div className="p-4 text-sm text-muted">No classes</div>
         ) : (
           items.map((c: any) => <ClassCard key={c.id} c={c} />)
         )}
@@ -439,12 +285,12 @@ function DayColumn({ label, items, className }: { label: string; items: any[]; c
 function ClassCard({ c }: { c: any }) {
   const tags = parseTags(c);
   return (
-    <div className="p-3 hover:bg-white/10 transition-colors">
+    <div className="p-3 hover:bg-black/[.03] transition-colors">
       <div className="flex items-center justify-between gap-3">
         <div className="font-medium leading-tight truncate">{c.name}</div>
-        <span className="bg-red-600/90 text-white text-[10px] px-2 py-0.5 rounded-full whitespace-nowrap">{c.startTime}–{c.endTime}</span>
+        <span className="bg-aura text-white text-[10px] px-2 py-0.5 rounded-full whitespace-nowrap">{c.startTime}–{c.endTime}</span>
       </div>
-      <div className="text-xs text-white/70 mt-1 flex items-center gap-1">
+      <div className="text-xs text-ink2 mt-1 flex items-center gap-1">
         <span className="truncate">{c.location}</span>
         <span>•</span>
         <span className="truncate">{c.instructorName}</span>
@@ -452,7 +298,7 @@ function ClassCard({ c }: { c: any }) {
       {tags.length > 0 && (
         <div className="mt-2 flex flex-wrap gap-1.5">
           {tags.map((t: any) => (
-            <span key={t.key} className={`text-[10px] px-2 py-0.5 rounded-full ${t.variant === 'red' ? 'bg-red-600/90 text-white' : 'bg-white/10 text-white/80 border border-white/15'}`}>{t.label}</span>
+            <span key={t.key} className={`text-[10px] px-2 py-0.5 rounded-full ${t.variant === 'red' ? 'bg-aura text-white' : 'bg-black/5 text-ink2'}`}>{t.label}</span>
           ))}
         </div>
       )}
@@ -470,11 +316,11 @@ function LegendBar() {
     { label: 'All levels', desc: 'All levels welcome', variant: 'neutral' },
   ]
   return (
-    <div className="col-span-full mt-4 border border-white/10 rounded-lg bg-white/5 p-3">
+    <div className="col-span-full mt-4 rounded-2xl bg-canvas p-3">
       <div className="flex flex-wrap gap-2 items-center">
         {items.map(i => (
-          <div key={i.label} className="flex items-center gap-2 text-xs text-white/70">
-            <span className={`text-[10px] px-2 py-0.5 rounded-full ${i.variant === 'red' ? 'bg-red-600/90 text-white' : 'bg-white/10 text-white/80 border border-white/15'}`}>{i.label}</span>
+          <div key={i.label} className="flex items-center gap-2 text-xs text-ink2">
+            <span className={`text-[10px] px-2 py-0.5 rounded-full ${i.variant === 'red' ? 'bg-aura text-white' : 'bg-black/5 text-ink2'}`}>{i.label}</span>
             <span className="hidden sm:inline">{i.desc}</span>
           </div>
         ))}

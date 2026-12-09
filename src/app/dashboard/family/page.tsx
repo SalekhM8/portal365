@@ -211,7 +211,7 @@ export default function FamilyPage() {
         </CardHeader>
         <CardContent>
           {addOpen && (
-            <div className="border p-4 rounded-lg mb-6 space-y-4">
+            <div className="border p-4 rounded-2xl mb-6 space-y-4">
               <div className="grid gap-4 sm:grid-cols-2">
                 <div>
                   <Label>First Name</Label>
@@ -251,7 +251,7 @@ export default function FamilyPage() {
               <p className="text-muted-foreground">No dependents yet.</p>
             ) : (
               children.map((c) => (
-                <div key={c.childId} className="p-3 border rounded-lg space-y-3">
+                <div key={c.childId} className="p-3 border rounded-2xl space-y-3">
                   <div className="flex items-center justify-between">
                     <div>
                       <p className="font-semibold">{c.childName}</p>
@@ -303,7 +303,7 @@ export default function FamilyPage() {
                     {c.status !== 'CANCELLED' && !(c as any).packageEnd && (
                       <>
                         <Button variant="outline" onClick={() => cancelChild(c.childId, 'end_of_period')}>Cancel at Period End</Button>
-                        <Button variant="outline" onClick={() => cancelChild(c.childId, 'immediate')} className="border-red-500/20 text-red-400 hover:bg-red-500/10">Cancel Now</Button>
+                        <Button variant="outline" onClick={() => cancelChild(c.childId, 'immediate')} className="border-red-500/20 text-red-700 hover:bg-red-500/10">Cancel Now</Button>
                       </>
                     )}
                   </div>
@@ -316,8 +316,8 @@ export default function FamilyPage() {
 
       {/* Success modal */}
       {showSuccess && (
-        <div className="fixed inset-0 bg-black/60 flex items-center justify-center z-50">
-          <div className="bg-background border p-6 rounded-lg w-full max-w-sm text-center">
+        <div className="fixed inset-0 bg-white/70 flex items-center justify-center z-50">
+          <div className="bg-background border p-6 rounded-2xl w-full max-w-sm text-center">
             <CheckCircle2 className="h-10 w-10 mx-auto text-green-500 mb-2" />
             <p className="font-semibold mb-1">Activated {showSuccess.name}</p>
             <p className="text-sm text-muted-foreground">Redirecting to your dashboard…</p>
