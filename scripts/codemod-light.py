@@ -35,7 +35,7 @@ ordered = [
  (r'\brounded-xl\b', 'rounded-3xl'), (r'\brounded-lg\b', 'rounded-2xl'), (r'\brounded-md\b', 'rounded-xl'),
  (r'\bbackdrop-blur-md\b', 'backdrop-blur-xl'),
 ]
-COLORED_BG = re.compile(r'\bbg-(?:ink|aura|black|red|green|blue|amber|emerald|zinc-900|gray-900|neutral-900|orange|purple|pink|rose|yellow)\b|\bbg-(?:red|green|blue|amber|emerald|orange|purple|pink|rose|yellow)-\d')
+COLORED_BG = re.compile(r'(?<![:\w-])bg-(?:ink|aura|black|red|green|blue|amber|emerald|zinc-900|gray-900|neutral-900|orange|purple|pink|rose|yellow)\b(?!/(?:5|10|\[))|(?<![:\w-])bg-(?:red|green|blue|amber|emerald|orange|purple|pink|rose|yellow)-\d00\b(?!/(?:5|10|20|30))')
 STR = re.compile(r'(["\'`])([^"\'`\n]*)\1')
 def fix_text_white(src):
     def repl(m):

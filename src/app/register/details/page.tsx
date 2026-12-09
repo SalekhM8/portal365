@@ -587,7 +587,7 @@ function RegisterDetailsContent() {
                         onClick={() => setShowWaiverModal(true)}
                         variant="outline"
                         size="sm"
-                        className="text-xs bg-black/5 border-line text-white hover:bg-black/10"
+                        className="text-xs bg-black/5 border-line text-ink hover:bg-black/10"
                       >
                         Review Terms
                       </Button>
@@ -685,7 +685,7 @@ function RegisterDetailsContent() {
                 variant="ghost"
                 size="icon"
                 onClick={() => setShowWaiverModal(false)}
-                className="text-white hover:bg-black/5 rounded-full"
+                className="text-ink hover:bg-black/5 rounded-full"
               >
                 <X className="h-5 w-5" />
               </Button>

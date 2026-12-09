@@ -223,9 +223,9 @@ function PackagesContent() {
               <div className="flex items-center justify-between">
                 <CardTitle className="text-ink">{plan.displayName}</CardTitle>
                 <div className="flex items-center gap-2 flex-wrap">
-                  <Badge className={`border-line ${plan.active ? 'bg-green-500/20 text-green-800' : 'bg-black/5 text-white'}`}>{plan.active ? 'Active' : 'Archived'}</Badge>
+                  <Badge className={`border-line ${plan.active ? 'bg-green-500/20 text-green-800' : 'bg-black/5 text-ink'}`}>{plan.active ? 'Active' : 'Archived'}</Badge>
                   {plan.migrationOnly && <Badge className="bg-orange-500/20 text-orange-800 border-orange-500/30">Migration Only</Badge>}
-                  <Badge className="bg-black/5 text-white border-line">£{plan.monthlyPrice}/mo</Badge>
+                  <Badge className="bg-black/5 text-ink border-line">£{plan.monthlyPrice}/mo</Badge>
                 </div>
               </div>
               <CardDescription className="text-ink2">{plan.description}</CardDescription>
