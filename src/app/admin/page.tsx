@@ -800,8 +800,18 @@ function AdminDashboardContent() {
     alert('Payment setup failed: ' + error)
   }
 
+  const retryInFlight = useRef<Set<string>>(new Set())
   const handleRetryLatestInvoice = async (customerId: string) => {
+    if (retryRunning || retryInFlight.current.has(customerId)) { alert('A retry for this member is already running — wait for it to finish.'); return }
     if (!confirm('Retry the latest open invoice for this customer?')) return
+    retryInFlight.current.add(customerId)
+    try {
+      await retryLatestInvoiceOnce(customerId)
+    } finally {
+      retryInFlight.current.delete(customerId)
+    }
+  }
+  const retryLatestInvoiceOnce = async (customerId: string) => {
     const resp = await fetch(`/api/admin/customers/${customerId}/retry-invoice`, { method: 'POST' })
     const json = await resp.json()
     if (resp.ok) alert('Invoice retry requested. Status: ' + json.invoice?.status)
@@ -1685,7 +1695,7 @@ function AdminDashboardContent() {
                                   </DropdownMenuTrigger>
                                   <DropdownMenuContent className="bg-black border-white/20">
                                     {p.status !== 'INCOMPLETE_SIGNUP' && (
-                                      <DropdownMenuItem onClick={() => handleRetryLatestInvoice(p.customerId)}>Retry</DropdownMenuItem>
+                                      <DropdownMenuItem disabled={retryRunning} onClick={() => handleRetryLatestInvoice(p.customerId)}>{retryRunning ? 'Retry (batch running…)' : 'Retry'}</DropdownMenuItem>
                                     )}
                                     <DropdownMenuItem onClick={() => openCustomerModal(p.customerId)}>Contact</DropdownMenuItem>
                                 {p.status === 'INCOMPLETE_SIGNUP' ? (
@@ -1857,7 +1867,7 @@ function AdminDashboardContent() {
                               </DropdownMenuTrigger>
                               <DropdownMenuContent className="bg-black border-white/20">
                                 {p.status !== 'INCOMPLETE_SIGNUP' && (
-                                  <DropdownMenuItem onClick={() => handleRetryLatestInvoice(p.customerId)}>Retry</DropdownMenuItem>
+                                  <DropdownMenuItem disabled={retryRunning} onClick={() => handleRetryLatestInvoice(p.customerId)}>{retryRunning ? 'Retry (batch running…)' : 'Retry'}</DropdownMenuItem>
                                 )}
                                 <DropdownMenuItem onClick={() => openCustomerModal(p.customerId)}>Contact</DropdownMenuItem>
                                 {p.status === 'INCOMPLETE_SIGNUP' ? (

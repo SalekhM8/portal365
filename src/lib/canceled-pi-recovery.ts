@@ -65,7 +65,87 @@ function pickPaymentMethodId(
   return newest?.id ?? null
 }
 
+// ─── Per-invoice lock ────────────────────────────────────────────────────────
+// Two copies of the same retry a few seconds apart (a browser resending a dropped
+// POST, a second tab, a double-click) BOTH passed the "invoice still open" check
+// before Stripe had marked the first charge paid, and both charged the card
+// (Yushua Ahmed, 2 Dec 2026, £75 twice). The check and the charge were never
+// atomic. Now: one recovery per invoice at a time. A second caller waits for the
+// first and returns ITS result instead of charging again.
+const LOCK_TTL_MS = 120_000
+const WAIT_FOR_RESULT_MS = 25_000
+const lockKey = (invoiceId: string) => `recovery:lock:${invoiceId}`
+const resultKey = (invoiceId: string) => `recovery:result:${invoiceId}`
+
+async function acquireRecoveryLock(invoiceId: string, trigger: string): Promise<boolean> {
+  const data = { key: lockKey(invoiceId), value: JSON.stringify({ at: Date.now(), trigger }), category: 'locks', description: 'in-flight invoice recovery' }
+  for (let attempt = 0; attempt < 2; attempt++) {
+    try {
+      await prisma.systemSetting.create({ data })
+      return true
+    } catch (e: any) {
+      if (e?.code !== 'P2002') throw e
+      // Someone holds it. Stale (crashed holder)? Then take it over once.
+      const existing = await prisma.systemSetting.findUnique({ where: { key: lockKey(invoiceId) } })
+      let at = 0
+      try { at = JSON.parse(existing?.value || '{}').at || 0 } catch {}
+      if (existing && Date.now() - at > LOCK_TTL_MS) {
+        await prisma.systemSetting.deleteMany({ where: { key: lockKey(invoiceId), value: existing.value } })
+        continue
+      }
+      return false
+    }
+  }
+  return false
+}
+
+async function releaseRecoveryLock(invoiceId: string, result: RecoveryResult): Promise<void> {
+  try {
+    await prisma.systemSetting.upsert({
+      where: { key: resultKey(invoiceId) },
+      create: { key: resultKey(invoiceId), value: JSON.stringify({ at: Date.now(), result }), category: 'locks', description: 'last invoice recovery result' },
+      update: { value: JSON.stringify({ at: Date.now(), result }) }
+    })
+  } catch (e: any) { console.error('recovery result write failed', e?.message) }
+  try { await prisma.systemSetting.deleteMany({ where: { key: lockKey(invoiceId) } }) } catch (e: any) { console.error('recovery lock release failed', e?.message) }
+}
+
+/** Wait for the in-flight recovery of this invoice to finish and hand back its result. */
+async function waitForOtherRecovery(invoiceId: string): Promise<RecoveryResult> {
+  const deadline = Date.now() + WAIT_FOR_RESULT_MS
+  while (Date.now() < deadline) {
+    await new Promise(r => setTimeout(r, 1000))
+    const lock = await prisma.systemSetting.findUnique({ where: { key: lockKey(invoiceId) } })
+    if (lock) continue
+    const res = await prisma.systemSetting.findUnique({ where: { key: resultKey(invoiceId) } })
+    try {
+      const parsed = JSON.parse(res?.value || '{}')
+      if (parsed?.result && Date.now() - (parsed.at || 0) < 10 * 60_000) return parsed.result as RecoveryResult
+    } catch {}
+    break
+  }
+  return { kind: 'error', message: 'Another retry for this invoice is already running. Wait a moment and refresh — do not retry again.' }
+}
+
 export async function recoverCanceledPiInvoice(opts: RecoveryOptions): Promise<RecoveryResult> {
+  const got = await acquireRecoveryLock(opts.invoiceId, opts.trigger)
+  if (!got) {
+    console.log(`⏳ recovery for ${opts.invoiceId} already in flight (${opts.trigger}) — waiting for its result instead of charging again`)
+    return waitForOtherRecovery(opts.invoiceId)
+  }
+  let result: RecoveryResult = { kind: 'error', message: 'recovery did not complete' }
+  try {
+    result = await recoverCanceledPiInvoiceUnlocked(opts)
+    return result
+  } catch (e: any) {
+    result = { kind: 'error', message: e?.message || String(e) }
+    throw e
+  } finally {
+    await releaseRecoveryLock(opts.invoiceId, result)
+  }
+}
+
+async function recoverCanceledPiInvoiceUnlocked(opts: RecoveryOptions): Promise<RecoveryResult> {
   const { stripe, account, invoiceId, trigger } = opts
 
   // 1) Pull invoice + customer state
