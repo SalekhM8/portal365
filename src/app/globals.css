@@ -80,9 +80,6 @@
   .gradient-text { @apply text-aura; }
   .btn-premium { @apply transition-all duration-180 ease-apple hover:-translate-y-[1px] hover:shadow-lift active:scale-[.98]; }
   .focus-premium { @apply focus:outline-none focus-visible:ring-[3px] focus-visible:ring-aura/30; }
-  .animate-fade-in { @apply animate-fade-in; }
-  .animate-slide-up { @apply animate-rise; }
-  .animate-scale-in { @apply animate-rise; }
   .custom-scrollbar { scrollbar-width: thin; scrollbar-color: rgba(0,0,0,.25) transparent; }
   .custom-scrollbar::-webkit-scrollbar { width: 8px; }
   .custom-scrollbar::-webkit-scrollbar-track { background: rgba(0, 0, 0, 0.04); border-radius: 4px; }
