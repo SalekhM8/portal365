@@ -224,9 +224,9 @@ function SuccessContent() {
         <CardContent className="space-y-6">
           <div className="text-center space-y-4">
             <div className="bg-green-500/10 border border-green-500/20 p-4 rounded-2xl">
-              <CreditCard className="h-8 w-8 text-green-700 mx-auto mb-2" />
-              <h3 className="font-semibold text-green-700">Subscription Active</h3>
-              <p className="text-sm text-green-800">
+              <CreditCard className="h-8 w-8 text-green-400 mx-auto mb-2" />
+              <h3 className="font-semibold text-green-400">Subscription Active</h3>
+              <p className="text-sm text-green-400">
                 Your membership is now active and ready to use.
               </p>
             </div>

@@ -17,9 +17,9 @@ type Note = { id: string; text: string; authorName: string; createdAt: string }
 const fmtDay = (iso: string | null) => iso ? new Date(iso).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'Europe/London' }) : '—'
 const planLabel = (p: string | null) => (p || '—').replace(/^MIG_/, '').replace(/_/g, ' ').toLowerCase().replace(/\b\w/g, c => c.toUpperCase())
 const pillCls = (s: string) =>
-  s === 'ACTIVE' || s === 'TRIALING' ? 'bg-green-100 text-green-800'
-  : s === 'PAST_DUE' ? 'bg-amber-100 text-amber-800'
-  : s === 'PAUSED' ? 'bg-zinc-200 text-zinc-700' : 'bg-red-100 text-red-800'
+  s === 'ACTIVE' || s === 'TRIALING' ? 'bg-green-500/15 text-green-400'
+  : s === 'PAST_DUE' ? 'bg-amber-500/15 text-amber-400'
+  : s === 'PAUSED' ? 'bg-white/15 text-ink2' : 'bg-red-500/15 text-red-400'
 
 /** Click-through member panel for check-in lists (reception Today + wall screen). */
 export default function MemberPeek({ userId, onClose }: { userId: string; onClose: () => void }) {
@@ -58,28 +58,28 @@ export default function MemberPeek({ userId, onClose }: { userId: string; onClos
   }
 
   return (
-    <div className="fixed inset-0 z-[70] bg-white/70 flex items-center justify-center p-4" onClick={onClose}>
-      <div className="bg-white rounded-2xl shadow-glass-lg w-full max-w-sm p-6 text-zinc-900" onClick={e => e.stopPropagation()}>
-        {err && <p className="text-sm text-red-700">{err}</p>}
+    <div className="fixed inset-0 z-[70] bg-white/[.06] flex items-center justify-center p-4" onClick={onClose}>
+      <div className="bg-surface rounded-2xl shadow-glass-lg w-full max-w-sm p-6 text-ink" onClick={e => e.stopPropagation()}>
+        {err && <p className="text-sm text-red-400">{err}</p>}
         {!m && !err && <p className="text-sm text-muted py-8 text-center">Loading…</p>}
         {m && (
           <>
             <div className="flex items-center gap-4">
-              <div className="h-16 w-16 rounded-full bg-zinc-100 grid place-items-center text-lg font-semibold text-zinc-500 overflow-hidden shrink-0">
+              <div className="h-16 w-16 rounded-full bg-white/10 grid place-items-center text-lg font-semibold text-muted overflow-hidden shrink-0">
                 {m.photo ? <img src={m.photo} alt="" className="h-full w-full object-cover" /> : m.name.split(' ').filter(Boolean).map(w => w[0]).slice(0, 2).join('').toUpperCase()}
               </div>
               <div className="min-w-0 flex-1">
                 <h3 className="text-lg font-semibold tracking-tight truncate">{m.name}</h3>
-                <p className="text-sm text-zinc-500">{planLabel(m.plan)}{m.packageEnd ? ` · ends ${m.packageEnd}` : ''}{m.allowedDays ? ` · ${m.allowedDays}` : ''}</p>
+                <p className="text-sm text-muted">{planLabel(m.plan)}{m.packageEnd ? ` · ends ${m.packageEnd}` : ''}{m.allowedDays ? ` · ${m.allowedDays}` : ''}</p>
               </div>
               <span className={`text-xs font-medium px-2.5 py-1 rounded-full ${pillCls(m.status)}`}>{m.status.replace('_', ' ')}</span>
             </div>
             <div className="flex gap-3 mt-3 mb-4">
-              <button onClick={() => setCamera(true)} className="text-xs font-medium text-zinc-600 hover:text-zinc-900 underline">{m.photo ? 'Retake photo' : 'Add photo'}</button>
-              {m.photo && <button onClick={deletePhoto} className="text-xs font-medium text-red-500 hover:text-red-700 underline">Delete photo</button>}
+              <button onClick={() => setCamera(true)} className="text-xs font-medium text-muted hover:text-ink underline">{m.photo ? 'Retake photo' : 'Add photo'}</button>
+              {m.photo && <button onClick={deletePhoto} className="text-xs font-medium text-red-500 hover:text-red-400 underline">Delete photo</button>}
             </div>
             {m.attendance && (
-              <div className={`rounded-3xl px-4 py-3 mb-3 text-sm ${m.attendance.offPlanVisits30 ? 'bg-red-50 border border-red-200 text-red-900' : 'bg-zinc-50 border border-line text-zinc-700'}`}>
+              <div className={`rounded-3xl px-4 py-3 mb-3 text-sm ${m.attendance.offPlanVisits30 ? 'bg-red-500/15 border border-red-500/30 text-red-900' : 'bg-white/10 border border-line text-ink2'}`}>
                 <div className="flex items-baseline justify-between">
                   <span className="font-semibold">{m.attendance.visits30} visit{m.attendance.visits30 === 1 ? '' : 's'} in the last 30 days</span>
                   <span className="text-xs opacity-70">{m.attendance.visits90} in 90 days · {m.attendance.visitsTotal} total</span>
@@ -101,32 +101,32 @@ export default function MemberPeek({ userId, onClose }: { userId: string; onClos
               ].map(([label, value]) => (
                 <div key={label as string} className="flex py-2 gap-3">
                   <span className="w-28 shrink-0 text-muted">{label}</span>
-                  <span className="text-zinc-800 break-words min-w-0">{value || '—'}</span>
+                  <span className="text-ink2 break-words min-w-0">{value || '—'}</span>
                 </div>
               ))}
             </div>
             <div className="mt-4 pt-3 border-t border-line">
-              <p className="text-xs font-semibold text-zinc-500 uppercase tracking-wide mb-2">Desk notes</p>
+              <p className="text-xs font-semibold text-muted uppercase tracking-wide mb-2">Desk notes</p>
               {(m.notes || []).length === 0 && <p className="text-xs text-muted mb-2">No notes yet.</p>}
               <div className="space-y-2 max-h-40 overflow-y-auto">
                 {(m.notes || []).map(n => (
-                  <div key={n.id} className="rounded-2xl bg-yellow-50 border border-yellow-200 px-3 py-2">
+                  <div key={n.id} className="rounded-2xl bg-yellow-500/15 border border-yellow-500/30 px-3 py-2">
                     <p className="text-sm text-yellow-900 leading-snug">{n.text}</p>
-                    <p className="text-[11px] text-yellow-800/70 mt-0.5 flex justify-between">
+                    <p className="text-[11px] text-yellow-400/70 mt-0.5 flex justify-between">
                       <span>{n.authorName} · {new Date(n.createdAt).toLocaleString('en-GB', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit', timeZone: 'Europe/London' })}</span>
-                      <button onClick={() => deleteNote(n.id)} className="underline hover:text-red-700">delete</button>
+                      <button onClick={() => deleteNote(n.id)} className="underline hover:text-red-400">delete</button>
                     </p>
                   </div>
                 ))}
               </div>
               <div className="flex gap-2 mt-2">
                 <input value={noteText} onChange={e => setNoteText(e.target.value)} onKeyDown={e => { if (e.key === 'Enter') addNote() }} maxLength={500}
-                  placeholder="Add a note for the desk…" className="flex-1 h-10 px-3 rounded-2xl border border-line text-sm outline-none focus:border-zinc-900" />
-                <button onClick={addNote} disabled={noteBusy || !noteText.trim()} className="h-10 px-3 rounded-2xl bg-ink text-white text-sm font-medium disabled:opacity-40">{noteBusy ? '…' : 'Add'}</button>
+                  placeholder="Add a note for the desk…" className="flex-1 h-10 px-3 rounded-2xl border border-line text-sm outline-none focus:border-aura" />
+                <button onClick={addNote} disabled={noteBusy || !noteText.trim()} className="h-10 px-3 rounded-2xl bg-ink text-onink text-sm font-medium disabled:opacity-40">{noteBusy ? '…' : 'Add'}</button>
               </div>
-              {noteErr && <p className="text-xs text-red-700 mt-1">{noteErr}</p>}
+              {noteErr && <p className="text-xs text-red-400 mt-1">{noteErr}</p>}
             </div>
-            <button onClick={onClose} className="mt-4 w-full h-10 rounded-3xl border border-line text-sm font-medium text-zinc-600 hover:bg-zinc-50">Close</button>
+            <button onClick={onClose} className="mt-4 w-full h-10 rounded-3xl border border-line text-sm font-medium text-muted hover:bg-white/10">Close</button>
           </>
         )}
       </div>

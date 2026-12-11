@@ -100,7 +100,7 @@ function RegisterContent() {
               return (
                 <Card 
                   key={key}
-                  className="group bg-white/70 border-line hover:bg-black/5 hover:border-line transition-all duration-500 cursor-pointer backdrop-blur-sm"
+                  className="group bg-white/[.06] border-line hover:bg-white/10 hover:border-line transition-all duration-500 cursor-pointer backdrop-blur-sm"
                   onClick={() => setSelectedBusiness(key)}
                 >
                   <CardHeader className="p-6 sm:p-8">
@@ -115,7 +115,7 @@ function RegisterContent() {
                     </div>
                   </CardHeader>
                   <CardContent className="p-6 sm:p-8 pt-0">
-                    <Button className="w-full bg-ink text-white hover:bg-ink/90 font-semibold text-base py-6 rounded-3xl transition-all duration-300 group-hover:shadow-lg group-hover:shadow-white/20">
+                    <Button className="w-full bg-ink text-onink hover:bg-ink/90 font-semibold text-base py-6 rounded-3xl transition-all duration-300 group-hover:shadow-lg group-hover:shadow-white/20">
                       Join {business.name}
                       <ArrowRight className="h-5 w-5 ml-2 group-hover:translate-x-1 transition-transform duration-300" />
                     </Button>
@@ -171,7 +171,7 @@ function RegisterContent() {
               return (
                 <Link key={index} href={`/register/details?business=${selectedBusiness}&plan=${plan.key}`}>
                   <Card 
-                    className={`group bg-white/70 border-line hover:bg-black/5 hover:border-line transition-all duration-500 cursor-pointer backdrop-blur-sm h-full ${
+                    className={`group bg-white/[.06] border-line hover:bg-white/10 hover:border-line transition-all duration-500 cursor-pointer backdrop-blur-sm h-full ${
                       (plan as any).popular ? 'ring-2 ring-red-500/50 relative' : ''
                     }`}
                   >
@@ -200,14 +200,14 @@ function RegisterContent() {
                     <CardContent className="space-y-4 p-6 sm:p-8 pt-0">
                       {plan.features.map((feature: string, featureIndex: number) => (
                         <div key={featureIndex} className="flex items-start gap-3 text-sm text-ink/80">
-                          <CheckCircle2 className="h-4 w-4 text-green-700 flex-shrink-0 mt-0.5" />
+                          <CheckCircle2 className="h-4 w-4 text-green-400 flex-shrink-0 mt-0.5" />
                           <span className="leading-relaxed">{feature}</span>
                         </div>
                       ))}
                     </CardContent>
                     
                     <CardFooter className="p-6 sm:p-8 pt-0">
-                      <Button className="w-full bg-ink text-white hover:bg-ink/90 font-semibold text-base py-6 rounded-3xl transition-all duration-300 group-hover:shadow-lg group-hover:shadow-white/20">
+                      <Button className="w-full bg-ink text-onink hover:bg-ink/90 font-semibold text-base py-6 rounded-3xl transition-all duration-300 group-hover:shadow-lg group-hover:shadow-white/20">
                         Choose {plan.displayName}
                         <ArrowRight className="h-5 w-5 ml-2 group-hover:translate-x-1 transition-transform duration-300" />
                       </Button>

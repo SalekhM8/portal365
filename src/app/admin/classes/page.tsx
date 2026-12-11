@@ -270,13 +270,13 @@ export default function AdminClassesPage() {
 
       {success && (
         <Alert className="border-green-500/20 bg-green-500/10">
-          <AlertDescription className="text-green-700">{success}</AlertDescription>
+          <AlertDescription className="text-green-400">{success}</AlertDescription>
         </Alert>
       )}
 
       {/* Add/Edit Form */}
       {(showAddForm || editing) && (
-        <Card className="border-blue-200">
+        <Card className="border-blue-500/30">
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
               <Calendar className="h-5 w-5" />
@@ -625,8 +625,8 @@ function ExportMenu({ endpoint }: { endpoint: string }) {
       <Button type="button" variant="outline" onClick={() => setOpen(!open)}>Export</Button>
       {open && (
         <div className="absolute right-0 mt-2 w-40 border rounded-xl bg-background z-10">
-          <button className="w-full text-left px-3 py-2 hover:bg-black/5" onClick={() => download('xlsx')}>Excel (.xlsx)</button>
-          <button className="w-full text-left px-3 py-2 hover:bg-black/5" onClick={() => download('csv')}>CSV (.csv)</button>
+          <button className="w-full text-left px-3 py-2 hover:bg-white/10" onClick={() => download('xlsx')}>Excel (.xlsx)</button>
+          <button className="w-full text-left px-3 py-2 hover:bg-white/10" onClick={() => download('csv')}>CSV (.csv)</button>
         </div>
       )}
     </div>

@@ -10,11 +10,13 @@ module.exports = {
       },
       colors: {
         // Brand (from the Aura MMA logo): black, red, white.
-        ink: { DEFAULT: '#0a0a0a', 2: '#3a3a3c' },
-        ink2: '#3a3a3c',
-        muted: '#6e6e73',
-        canvas: '#f5f5f7',
-        line: 'rgba(0,0,0,0.08)',
+        ink: { DEFAULT: '#f5f5f7', 2: '#c7c7cc' },
+        onink: '#0a0a0a',
+        ink2: '#c7c7cc',
+        muted: '#8e8e93',
+        canvas: '#000000',
+        surface: '#111113',
+        line: 'rgba(255,255,255,0.10)',
         aura: { DEFAULT: '#d62222', dark: '#b91c1c', soft: 'rgba(214,34,34,0.10)' },
         // shadcn semantic tokens → plain CSS vars (the old hsl(var()) wrapping
         // never resolved because the vars were hex/rgba)
@@ -33,9 +35,9 @@ module.exports = {
       },
       borderRadius: { lg: 'var(--radius)', md: 'calc(var(--radius) - 4px)', sm: 'calc(var(--radius) - 8px)', '4xl': '2rem' },
       boxShadow: {
-        glass: 'inset 0 1px 0 rgba(255,255,255,.9), 0 8px 32px rgba(0,0,0,.06), 0 0 0 1px rgba(0,0,0,.05)',
-        'glass-lg': 'inset 0 1px 0 rgba(255,255,255,.9), 0 18px 48px rgba(0,0,0,.10), 0 0 0 1px rgba(0,0,0,.05)',
-        lift: '0 10px 24px rgba(0,0,0,.12)',
+        glass: 'inset 0 1px 0 rgba(255,255,255,.10), 0 8px 32px rgba(0,0,0,.45), 0 0 0 1px rgba(255,255,255,.08)',
+        'glass-lg': 'inset 0 1px 0 rgba(255,255,255,.12), 0 18px 48px rgba(0,0,0,.6), 0 0 0 1px rgba(255,255,255,.10)',
+        lift: '0 10px 24px rgba(0,0,0,.5)',
       },
       transitionTimingFunction: { apple: 'cubic-bezier(.2,.8,.2,1)' },
       transitionDuration: { 180: '180ms', 220: '220ms' },
