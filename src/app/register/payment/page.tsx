@@ -45,8 +45,8 @@ function PaymentPageContent() {
           {/* Payment Explanation */}
           <div className="bg-blue-500/10 border border-blue-500/20 p-4 rounded-2xl mb-6">
             <div className="flex items-center gap-2 mb-2">
-              <CreditCard className="h-4 w-4 text-blue-700" />
-              <h3 className="font-semibold text-blue-700">Secure Payment</h3>
+              <CreditCard className="h-4 w-4 text-blue-400" />
+              <h3 className="font-semibold text-blue-400">Secure Payment</h3>
             </div>
             <p className="text-sm text-ink/80">
               Your payment information is encrypted and secure. We use industry-standard security measures.

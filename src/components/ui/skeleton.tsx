@@ -6,7 +6,7 @@ function Skeleton({
 }: React.HTMLAttributes<HTMLDivElement>) {
   return (
     <div
-      className={cn("animate-pulse rounded-xl bg-black/5", className)}
+      className={cn("animate-pulse rounded-xl bg-white/10", className)}
       {...props}
     />
   )
@@ -14,7 +14,7 @@ function Skeleton({
 
 function CardSkeleton() {
   return (
-    <div className="rounded-2xl border border-line bg-white/70 p-6 space-y-4">
+    <div className="rounded-2xl border border-line bg-white/[.06] p-6 space-y-4">
       <Skeleton className="h-4 w-1/3" />
       <Skeleton className="h-8 w-1/2" />
       <div className="space-y-2">

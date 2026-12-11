@@ -10,13 +10,13 @@ const badgeVariants = cva(
     variants: {
       variant: {
         default:
-          "border-transparent bg-ink text-white [a&]:hover:bg-ink/90",
+          "border-transparent bg-ink text-onink [a&]:hover:bg-ink/90",
         secondary:
-          "border-transparent bg-black/[.06] text-ink2 [a&]:hover:bg-black/10",
+          "border-transparent bg-white/10 text-ink2 [a&]:hover:bg-white/15",
         destructive:
           "border-transparent bg-aura text-white [a&]:hover:bg-aura-dark",
         outline:
-          "border-line bg-white/60 text-ink2 [a&]:hover:bg-black/5",
+          "border-line bg-white/[.06] text-ink2 [a&]:hover:bg-white/10",
       },
     },
     defaultVariants: {

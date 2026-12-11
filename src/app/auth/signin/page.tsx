@@ -68,7 +68,7 @@ export default function SignInPage() {
   return (
     <div className="min-h-screen bg-canvas text-ink lg:grid lg:grid-cols-2">
       {/* Left: black poster panel */}
-      <aside className="relative hidden overflow-hidden bg-ink p-10 text-white lg:flex lg:flex-col lg:justify-between">
+      <aside className="relative hidden overflow-hidden bg-ink p-10 text-onink lg:flex lg:flex-col lg:justify-between">
         <div aria-hidden="true" className="absolute right-[-10%] top-[-8%] h-[60%] w-[40%] -skew-x-[20deg] bg-aura" />
         <Link href="/" className="relative flex items-center gap-2.5 font-display text-lg font-extrabold tracking-tight">
           <Image src="/images/auralogo.png" alt="Aura MMA" width={36} height={36} className="h-9 w-9 rounded-full object-cover" />
@@ -94,7 +94,7 @@ export default function SignInPage() {
             </div>
 
             {error && (
-              <Alert className="rounded-2xl border-aura/20 bg-aura/10 text-aura-dark">
+              <Alert className="rounded-2xl border-aura/20 bg-aura/10 text-red-400">
                 <AlertDescription>{error}</AlertDescription>
               </Alert>
             )}
@@ -133,7 +133,7 @@ export default function SignInPage() {
               {loading ? (<><Loader2 className="h-5 w-5 animate-spin" />Signing in…</>) : 'Sign in'}
             </Button>
 
-            <div className="flex items-center gap-3 text-xs text-muted"><span className="h-px flex-1 bg-black/10" />or<span className="h-px flex-1 bg-black/10" /></div>
+            <div className="flex items-center gap-3 text-xs text-muted"><span className="h-px flex-1 bg-white/15" />or<span className="h-px flex-1 bg-white/15" /></div>
 
             <Button asChild variant="outline" size="lg" className="w-full"><Link href="/register">New here? Join Aura MMA</Link></Button>
 

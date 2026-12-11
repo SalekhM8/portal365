@@ -84,13 +84,13 @@ export default function PlanMembersPage() {
           {loading ? (
             <div className="p-6 text-ink2">Loading…</div>
           ) : error ? (
-            <div className="p-6 text-red-700">{error}</div>
+            <div className="p-6 text-red-400">{error}</div>
           ) : filtered.length === 0 ? (
             <div className="p-6 text-ink2">No members found</div>
           ) : (
             <div className="overflow-x-auto">
               <table className="w-full">
-                <thead className="bg-white/70 border-b border-line">
+                <thead className="bg-white/[.06] border-b border-line">
                   <tr>
                     <th className="text-left p-4 font-medium text-ink border-r border-line">Name</th>
                     <th className="text-left p-4 font-medium text-ink border-r border-line">Email</th>

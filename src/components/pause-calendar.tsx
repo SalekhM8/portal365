@@ -378,18 +378,18 @@ export function PauseCalendar({
             "aspect-square flex items-center justify-center text-sm font-medium rounded-2xl transition-all duration-150 relative",
             isPast && "text-ink/20 cursor-not-allowed",
             isToday && !isSelected && !isPaused && "ring-2 ring-red-500/50",
-            isPaused && "bg-amber-500/20 text-amber-700 cursor-not-allowed",
+            isPaused && "bg-amber-500/20 text-amber-400 cursor-not-allowed",
             // Selection styling
             isStart && "bg-red-500 text-white rounded-l-lg rounded-r-none",
             isEnd && "bg-red-500 text-white rounded-r-lg rounded-l-none",
             isStart && isEnd && "rounded-2xl", // Single day selection
             isMid && "bg-red-500/30 text-white rounded-none",
-            !isPast && !isPaused && !isSelected && "hover:bg-black/5 text-ink cursor-pointer"
+            !isPast && !isPaused && !isSelected && "hover:bg-white/10 text-ink cursor-pointer"
           )}
         >
           {day}
           {isPaused && (
-            <Pause className="absolute w-2.5 h-2.5 text-amber-700/60 top-0.5 right-0.5" />
+            <Pause className="absolute w-2.5 h-2.5 text-amber-400/60 top-0.5 right-0.5" />
           )}
         </button>
       )
@@ -418,8 +418,8 @@ export function PauseCalendar({
           <div className={cn(
             "p-3 rounded-2xl border text-sm",
             selectingEnd 
-              ? "bg-red-500/10 border-red-500/30 text-red-700" 
-              : "bg-white/70 border-line text-ink2"
+              ? "bg-red-500/10 border-red-500/30 text-red-400" 
+              : "bg-white/[.06] border-line text-ink2"
           )}>
             {selectingEnd ? (
               <span className="flex items-center gap-2">
@@ -435,27 +435,27 @@ export function PauseCalendar({
 
           {/* Error/Success messages */}
           {error && (
-            <div className="flex items-center gap-2 p-3 bg-red-500/10 border border-red-500/20 rounded-2xl text-red-700 text-sm">
+            <div className="flex items-center gap-2 p-3 bg-red-500/10 border border-red-500/20 rounded-2xl text-red-400 text-sm">
               <AlertCircle className="w-4 h-4 shrink-0" />
               {error}
             </div>
           )}
           {success && (
-            <div className="flex items-center gap-2 p-3 bg-green-500/10 border border-green-500/20 rounded-2xl text-green-700 text-sm">
+            <div className="flex items-center gap-2 p-3 bg-green-500/10 border border-green-500/20 rounded-2xl text-green-400 text-sm">
               <CheckCircle className="w-4 h-4 shrink-0" />
               {success}
             </div>
           )}
 
           {/* Calendar */}
-          <div className="bg-white/70 rounded-3xl p-4 border border-line">
+          <div className="bg-white/[.06] rounded-3xl p-4 border border-line">
             {/* Month navigation */}
             <div className="flex items-center justify-between mb-4">
               <Button
                 variant="ghost"
                 size="icon"
                 onClick={prevMonth}
-                className="hover:bg-black/5 h-9 w-9"
+                className="hover:bg-white/10 h-9 w-9"
               >
                 <ChevronLeft className="w-5 h-5" />
               </Button>
@@ -466,7 +466,7 @@ export function PauseCalendar({
                 variant="ghost"
                 size="icon"
                 onClick={nextMonth}
-                className="hover:bg-black/5 h-9 w-9"
+                className="hover:bg-white/10 h-9 w-9"
               >
                 <ChevronRight className="w-5 h-5" />
               </Button>
@@ -527,7 +527,7 @@ export function PauseCalendar({
               {/* Full months - NO CHARGE */}
               {pauseBreakdown.fullMonthsSkipped.length > 0 && (
                 <div className="bg-green-500/10 border border-green-500/20 rounded-2xl p-3">
-                  <div className="flex items-center gap-2 text-green-700 font-medium text-sm mb-1">
+                  <div className="flex items-center gap-2 text-green-400 font-medium text-sm mb-1">
                     <CheckCircle className="w-4 h-4" />
                     Billing Skipped (No Charge)
                   </div>
@@ -539,7 +539,7 @@ export function PauseCalendar({
 
               {/* Partial months - left as billed */}
               {pauseBreakdown.partialMonths.length > 0 && (
-                <div className="bg-white/70 border border-line rounded-2xl p-3">
+                <div className="bg-white/[.06] border border-line rounded-2xl p-3">
                   <div className="flex items-center gap-2 text-ink/80 font-medium text-sm mb-2">
                     <AlertCircle className="w-4 h-4" />
                     Part months — unchanged
@@ -568,7 +568,7 @@ export function PauseCalendar({
                 placeholder="Reason for pause (optional)"
                 value={reason}
                 onChange={(e) => setReason(e.target.value)}
-                className="w-full px-3 py-2 bg-white/70 border border-line rounded-2xl text-sm text-ink placeholder-white/30 focus:outline-none focus:ring-2 focus:ring-red-500/50"
+                className="w-full px-3 py-2 bg-white/[.06] border border-line rounded-2xl text-sm text-ink placeholder-white/30 focus:outline-none focus:ring-2 focus:ring-red-500/50"
               />
 
               {/* Action buttons */}
@@ -576,7 +576,7 @@ export function PauseCalendar({
                 <Button
                   variant="ghost"
                   onClick={clearSelection}
-                  className="flex-1 text-ink2 hover:bg-black/5"
+                  className="flex-1 text-ink2 hover:bg-white/10"
                 >
                   <X className="w-4 h-4 mr-1" />
                   Clear
@@ -584,7 +584,7 @@ export function PauseCalendar({
                 <Button
                   onClick={handleCreatePause}
                   disabled={saving}
-                  className="flex-1 bg-red-500 hover:bg-red-600 text-white"
+                  className="flex-1 bg-red-500 hover:bg-red-500 text-white"
                 >
                   {saving ? 'Saving...' : 'Apply Pause'}
                 </Button>
@@ -602,7 +602,7 @@ export function PauseCalendar({
                   .map(pw => (
                     <div
                       key={pw.id}
-                      className="flex items-center justify-between p-3 bg-white/70 rounded-2xl border border-line"
+                      className="flex items-center justify-between p-3 bg-white/[.06] rounded-2xl border border-line"
                     >
                       <div className="flex items-center gap-3">
                         <div className={cn(
@@ -610,8 +610,8 @@ export function PauseCalendar({
                           pw.status === 'SCHEDULED' && "bg-amber-500/20",
                           pw.status === 'CREDIT_APPLIED' && "bg-green-500/20"
                         )}>
-                          {pw.status === 'SCHEDULED' && <Pause className="w-4 h-4 text-amber-700" />}
-                          {pw.status === 'CREDIT_APPLIED' && <CheckCircle className="w-4 h-4 text-green-700" />}
+                          {pw.status === 'SCHEDULED' && <Pause className="w-4 h-4 text-amber-400" />}
+                          {pw.status === 'CREDIT_APPLIED' && <CheckCircle className="w-4 h-4 text-green-400" />}
                         </div>
                         <div>
                           <div className="text-sm font-medium text-ink">
@@ -628,7 +628,7 @@ export function PauseCalendar({
                           variant="ghost"
                           size="icon"
                           onClick={() => handleCancelPause(pw.id)}
-                          className="text-red-700 hover:text-red-700 hover:bg-red-500/10 h-8 w-8"
+                          className="text-red-400 hover:text-red-400 hover:bg-red-500/10 h-8 w-8"
                         >
                           <Trash2 className="w-4 h-4" />
                         </Button>
@@ -641,14 +641,14 @@ export function PauseCalendar({
         </div>
 
         {/* Footer */}
-        <div className="p-4 border-t border-line bg-white/70">
+        <div className="p-4 border-t border-line bg-white/[.06]">
           <Button
             variant="ghost"
             onClick={() => {
               clearSelection()
               onClose()
             }}
-            className="w-full text-ink2 hover:bg-black/5"
+            className="w-full text-ink2 hover:bg-white/10"
           >
             Close
           </Button>

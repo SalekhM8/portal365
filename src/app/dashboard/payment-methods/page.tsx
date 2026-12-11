@@ -228,7 +228,7 @@ function PaymentMethodsInner() {
         </CardHeader>
         <CardContent>
           {currentPaymentMethod ? (
-            <div className="bg-white/70 border border-line p-4 rounded-2xl">
+            <div className="bg-white/[.06] border border-line p-4 rounded-2xl">
               <div className="flex items-center justify-between">
                 <div>
                   <p className="font-medium text-ink">
@@ -238,7 +238,7 @@ function PaymentMethodsInner() {
                     {currentPaymentMethod.brand?.toUpperCase()} • Expires {currentPaymentMethod.exp_month}/{currentPaymentMethod.exp_year}
                   </p>
                 </div>
-                <CheckCircle className="h-5 w-5 text-green-700" />
+                <CheckCircle className="h-5 w-5 text-green-400" />
               </div>
             </div>
           ) : (

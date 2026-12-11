@@ -10,11 +10,11 @@ const buttonVariants = cva(
   {
     variants: {
       variant: {
-        default: "bg-ink text-white hover:bg-ink/90 hover:shadow-lift",
+        default: "bg-ink text-onink hover:bg-ink/90 hover:shadow-lift",
         destructive: "bg-aura text-white hover:bg-aura-dark hover:shadow-lift",
-        outline: "bg-white text-ink shadow-[0_0_0_1px_rgba(0,0,0,.12)] hover:bg-canvas hover:shadow-[0_0_0_1px_rgba(0,0,0,.18),0_10px_24px_rgba(0,0,0,.08)]",
-        secondary: "bg-black/5 text-ink hover:bg-black/10",
-        ghost: "text-ink2 hover:bg-black/5 hover:text-ink",
+        outline: "bg-surface text-ink shadow-[0_0_0_1px_rgba(255,255,255,.14)] hover:bg-white/10 hover:shadow-[0_0_0_1px_rgba(255,255,255,.22),0_10px_24px_rgba(0,0,0,.5)]",
+        secondary: "bg-white/10 text-ink hover:bg-white/15",
+        ghost: "text-ink2 hover:bg-white/10 hover:text-ink",
         link: "text-ink underline-offset-4 hover:underline font-medium hover:text-aura hover:translate-y-0",
       },
       size: {
