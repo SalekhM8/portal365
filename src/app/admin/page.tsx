@@ -336,7 +336,7 @@ function AdminDashboardContent() {
     } finally { setEditBusy(false) }
   }
   const Pencil = ({ onClick }: { onClick: () => void }) => (
-    <button onClick={onClick} title="Edit" className="inline-flex items-center align-middle ml-2 p-1 rounded-xl text-ink/55 hover:text-ink hover:bg-black/5 transition">
+    <button onClick={onClick} title="Edit" className="inline-flex items-center align-middle ml-2 p-1 rounded-xl text-ink/55 hover:text-ink hover:bg-white/10 transition">
       <PencilIcon className="h-3.5 w-3.5" />
     </button>
   )
@@ -1612,7 +1612,7 @@ function AdminDashboardContent() {
             <TabsTrigger value="families" className="text-xs lg:text-sm px-6">Families</TabsTrigger>
             <TabsTrigger value="payments" className="text-xs lg:text-sm px-6">Payments</TabsTrigger>
             <TabsTrigger value="analytics" className="text-xs lg:text-sm px-6">Analytics</TabsTrigger>
-            <button type="button" onClick={() => { window.location.href = '/admin/attendance' }} className="inline-flex items-center justify-center whitespace-nowrap rounded-xl px-6 py-2 text-xs lg:text-sm font-semibold text-gray-600 transition-all hover:bg-black/[.04] hover:text-gray-900">Attendance</button>
+            <button type="button" onClick={() => { window.location.href = '/admin/attendance' }} className="inline-flex items-center justify-center whitespace-nowrap rounded-xl px-6 py-2 text-xs lg:text-sm font-semibold text-gray-600 transition-all hover:bg-white/10 hover:text-gray-900">Attendance</button>
           </TabsList>
         </div>
 
@@ -1654,18 +1654,18 @@ function AdminDashboardContent() {
                             </label>
                             <div className="flex gap-2">
                               {selectedTodoIds.length > 0 && (
-                                <Button size="sm" onClick={() => runBatchRetry(failed.filter(p => selectedTodoIds.includes(p.id)))} disabled={retryRunning} className="bg-ink text-white hover:bg-ink/90 text-xs">
+                                <Button size="sm" onClick={() => runBatchRetry(failed.filter(p => selectedTodoIds.includes(p.id)))} disabled={retryRunning} className="bg-ink text-onink hover:bg-ink/90 text-xs">
                                   {retryRunning ? 'Retrying…' : `Retry selected (${selectedTodoIds.length})`}
                                 </Button>
                               )}
-                              <Button size="sm" variant="outline" onClick={() => runBatchRetry(allFailed)} disabled={retryRunning} className="border-line text-ink hover:bg-black/5 text-xs">
+                              <Button size="sm" variant="outline" onClick={() => runBatchRetry(allFailed)} disabled={retryRunning} className="border-line text-ink hover:bg-white/10 text-xs">
                                 {retryRunning ? 'Retrying…' : 'Retry all failed'}
                               </Button>
                             </div>
                           </div>
                           {retrySummary && <p className="text-xs text-ink2 pb-1">{retrySummary}</p>}
                           {failed.map((p, idx) => (
-                          <div key={p.id} className="border border-line rounded p-3 bg-white/70">
+                          <div key={p.id} className="border border-line rounded p-3 bg-white/[.06]">
                             <div className="flex items-start justify-between gap-3">
                               <div className="flex items-start gap-3">
                                 <input type="checkbox" className="accent-white h-4 w-4 mt-0.5"
@@ -1681,7 +1681,7 @@ function AdminDashboardContent() {
                                       {p.status === 'INCOMPLETE_SIGNUP' ? 'NO PAYMENT METHOD ATTACHED' : 'FAILED'}
                                     </Badge>
                                     {retryProgress[p.id] && (
-                                      <span className={`text-xs ${retryProgress[p.id].state === 'ok' ? 'text-green-700' : retryProgress[p.id].state === 'warn' ? 'text-amber-700' : retryProgress[p.id].state === 'running' ? 'text-muted animate-pulse' : 'text-red-700'}`}>
+                                      <span className={`text-xs ${retryProgress[p.id].state === 'ok' ? 'text-green-400' : retryProgress[p.id].state === 'warn' ? 'text-amber-400' : retryProgress[p.id].state === 'running' ? 'text-muted animate-pulse' : 'text-red-400'}`}>
                                         {retryProgress[p.id].state === 'running' ? 'Retrying…' : retryProgress[p.id].state === 'ok' ? '✓ Paid' : retryProgress[p.id].msg}
                                       </span>
                                     )}
@@ -1691,7 +1691,7 @@ function AdminDashboardContent() {
                               <div className="flex flex-col gap-2 shrink-0">
                                 <DropdownMenu>
                                   <DropdownMenuTrigger asChild>
-                                    <Button variant="outline" className="border-line text-ink hover:bg-black/5">Actions ▾</Button>
+                                    <Button variant="outline" className="border-line text-ink hover:bg-white/10">Actions ▾</Button>
                                   </DropdownMenuTrigger>
                                   <DropdownMenuContent className="glass-pop">
                                     {p.status !== 'INCOMPLETE_SIGNUP' && (
@@ -1714,7 +1714,7 @@ function AdminDashboardContent() {
                           ))}
                           {failed.length >= todoLimitMobile && (
                             <div className="flex justify-center">
-                              <Button variant="outline" className="border-line text-ink hover:bg-black/5" onClick={() => setTodoLimitMobile(l => l + 10)}>Show more</Button>
+                              <Button variant="outline" className="border-line text-ink hover:bg-white/10" onClick={() => setTodoLimitMobile(l => l + 10)}>Show more</Button>
                             </div>
                           )}
                           </>
@@ -1726,11 +1726,11 @@ function AdminDashboardContent() {
                     <div className="space-y-3">
                       {packagesTodo.length === 0 && <p className="text-muted text-sm py-6 text-center">No packages ending in the next 30 days.</p>}
                       {packagesTodo.map((pk: any) => (
-                        <div key={pk.customerId} className="flex items-center justify-between gap-3 p-3 rounded-2xl border border-line bg-white/70">
+                        <div key={pk.customerId} className="flex items-center justify-between gap-3 p-3 rounded-2xl border border-line bg-white/[.06]">
                           <div className="min-w-0">
                             <p className="text-ink font-medium truncate">{pk.customerName}</p>
                             <p className="text-xs text-muted">{pk.packageName} · PIN {pk.pin || '—'}</p>
-                            <p className={`text-xs mt-0.5 ${pk.expired ? 'text-red-700' : 'text-amber-700'}`}>
+                            <p className={`text-xs mt-0.5 ${pk.expired ? 'text-red-400' : 'text-amber-400'}`}>
                               {pk.expired ? `Expired ${pk.endDate}` : `Ends ${pk.endDate} (${pk.daysLeft}d left)`}
                             </p>
                           </div>
@@ -1746,7 +1746,7 @@ function AdminDashboardContent() {
                             }}>
                             Renew
                           </Button>
-                          <Button size="sm" variant="outline" className="border-red-500/20 text-red-700 hover:bg-red-500/10"
+                          <Button size="sm" variant="outline" className="border-red-500/20 text-red-400 hover:bg-red-500/10"
                             onClick={async () => {
                               if (!confirm(`End ${pk.customerName}'s package now? They'll show as expired immediately and the door will block them.`)) return
                               const resp = await fetch(`/api/admin/customers/${pk.customerId}/end-package`, { method: 'POST' })
@@ -1825,18 +1825,18 @@ function AdminDashboardContent() {
                       </label>
                       <div className="flex gap-2">
                         {selectedTodoIds.length > 0 && (
-                          <Button size="sm" onClick={() => runBatchRetry(failed.filter(p => selectedTodoIds.includes(p.id)))} disabled={retryRunning} className="bg-ink text-white hover:bg-ink/90">
+                          <Button size="sm" onClick={() => runBatchRetry(failed.filter(p => selectedTodoIds.includes(p.id)))} disabled={retryRunning} className="bg-ink text-onink hover:bg-ink/90">
                             {retryRunning ? 'Retrying…' : `Retry selected (${selectedTodoIds.length})`}
                           </Button>
                         )}
-                        <Button size="sm" variant="outline" onClick={() => runBatchRetry(allFailed)} disabled={retryRunning} className="border-line text-ink hover:bg-black/5">
+                        <Button size="sm" variant="outline" onClick={() => runBatchRetry(allFailed)} disabled={retryRunning} className="border-line text-ink hover:bg-white/10">
                           {retryRunning ? 'Retrying…' : 'Retry all failed'}
                         </Button>
                       </div>
                     </div>
                     {retrySummary && <p className="text-xs text-ink2 pb-1">{retrySummary}</p>}
                     {failed.map((p, idx) => (
-                      <div key={p.id} className="border border-line rounded p-3 bg-white/70">
+                      <div key={p.id} className="border border-line rounded p-3 bg-white/[.06]">
                         <div className="flex items-start justify-between gap-3">
                           <div className="flex items-start gap-3">
                             <input type="checkbox" className="accent-white h-4 w-4 mt-0.5"
@@ -1853,7 +1853,7 @@ function AdminDashboardContent() {
                                 {p.status === 'INCOMPLETE_SIGNUP' ? 'NO PAYMENT METHOD ATTACHED' : 'FAILED'}
                               </Badge>
                               {retryProgress[p.id] && (
-                                <span className={`text-xs ${retryProgress[p.id].state === 'ok' ? 'text-green-700' : retryProgress[p.id].state === 'warn' ? 'text-amber-700' : retryProgress[p.id].state === 'running' ? 'text-muted animate-pulse' : 'text-red-700'}`}>
+                                <span className={`text-xs ${retryProgress[p.id].state === 'ok' ? 'text-green-400' : retryProgress[p.id].state === 'warn' ? 'text-amber-400' : retryProgress[p.id].state === 'running' ? 'text-muted animate-pulse' : 'text-red-400'}`}>
                                   {retryProgress[p.id].state === 'running' ? 'Retrying…' : retryProgress[p.id].state === 'ok' ? '✓ Paid' : retryProgress[p.id].msg}
                                 </span>
                               )}
@@ -1863,7 +1863,7 @@ function AdminDashboardContent() {
                           <div className="flex flex-col sm:flex-row gap-2 shrink-0">
                             <DropdownMenu>
                               <DropdownMenuTrigger asChild>
-                                <Button variant="outline" className="border-line text-ink hover:bg-black/5">Actions ▾</Button>
+                                <Button variant="outline" className="border-line text-ink hover:bg-white/10">Actions ▾</Button>
                               </DropdownMenuTrigger>
                               <DropdownMenuContent className="glass-pop">
                                 {p.status !== 'INCOMPLETE_SIGNUP' && (
@@ -1886,7 +1886,7 @@ function AdminDashboardContent() {
                   ))}
                   {failed.length >= todoLimitDesktop && (
                     <div className="flex justify-center">
-                      <Button variant="outline" className="border-line text-ink hover:bg-black/5" onClick={() => setTodoLimitDesktop(l => l + 10)}>Show more</Button>
+                      <Button variant="outline" className="border-line text-ink hover:bg-white/10" onClick={() => setTodoLimitDesktop(l => l + 10)}>Show more</Button>
                     </div>
                   )}
                   </>
@@ -1898,11 +1898,11 @@ function AdminDashboardContent() {
                 <div className="space-y-3 max-h-[560px] overflow-y-auto pr-1">
                   {packagesTodo.length === 0 && <p className="text-muted text-sm py-6 text-center">No packages ending in the next 30 days.</p>}
                   {packagesTodo.map((pk: any) => (
-                    <div key={pk.customerId} className="flex items-center justify-between gap-3 p-3 rounded-2xl border border-line bg-white/70">
+                    <div key={pk.customerId} className="flex items-center justify-between gap-3 p-3 rounded-2xl border border-line bg-white/[.06]">
                       <div className="min-w-0 cursor-pointer" onClick={() => openCustomerModal(pk.customerId)}>
                         <p className="text-ink font-medium truncate">{pk.customerName}</p>
                         <p className="text-xs text-muted">{pk.packageName} · PIN {pk.pin || '—'}</p>
-                        <p className={`text-xs mt-0.5 ${pk.expired ? 'text-red-700 font-semibold' : 'text-amber-700'}`}>
+                        <p className={`text-xs mt-0.5 ${pk.expired ? 'text-red-400 font-semibold' : 'text-amber-400'}`}>
                           {pk.expired ? `EXPIRED ${new Date(pk.endDate).toLocaleDateString()}` : `Ends ${new Date(pk.endDate).toLocaleDateString()} (${pk.daysLeft}d left)`}
                         </p>
                       </div>
@@ -1918,7 +1918,7 @@ function AdminDashboardContent() {
                         }}>
                         Renew
                       </Button>
-                      <Button size="sm" variant="outline" className="border-red-500/20 text-red-700 hover:bg-red-500/10"
+                      <Button size="sm" variant="outline" className="border-red-500/20 text-red-400 hover:bg-red-500/10"
                         onClick={async () => {
                           if (!confirm(`End ${pk.customerName}'s package now? They'll show as expired immediately and the door will block them.`)) return
                           const resp = await fetch(`/api/admin/customers/${pk.customerId}/end-package`, { method: 'POST' })
@@ -2064,7 +2064,7 @@ function AdminDashboardContent() {
             <CardContent className="p-0">
               <div className="overflow-x-auto">
                 <table className="w-full">
-                  <thead className="border-b border-black/[.06]">
+                  <thead className="border-b border-white/15">
                     <tr>
                       <th className="text-left px-4 py-3 text-xs font-semibold uppercase tracking-[.08em] text-muted">Customer</th>
                       <th className="text-left px-4 py-3 text-xs font-semibold uppercase tracking-[.08em] text-muted">Membership</th>
@@ -2076,13 +2076,13 @@ function AdminDashboardContent() {
                   </thead>
                   <tbody>
                     {filteredCustomers.map((customer) => (
-                      <tr key={customer.id} className="border-b border-black/[.05] last:border-0 hover:bg-black/[.03] cursor-pointer transition-colors duration-150" onClick={() => { setCustomerPayments([]); setSelectedCustomer(customer); fetchCustomerPayments(customer.id) }}>
+                      <tr key={customer.id} className="border-b border-white/15 last:border-0 hover:bg-white/10 cursor-pointer transition-colors duration-150" onClick={() => { setCustomerPayments([]); setSelectedCustomer(customer); fetchCustomerPayments(customer.id) }}>
                         <td className="px-4 py-4 align-top">
                           <div>
                             <p className="font-medium text-ink flex items-center gap-2">
                               {customer.name}
                               {customer.pauseScheduleLabel ? (
-                                <span className="text-[11px] px-2 py-0.5 rounded-full bg-green-700/40 text-green-800 border border-green-600/40">
+                                <span className="text-[11px] px-2 py-0.5 rounded-full bg-green-700/40 text-green-400 border border-green-600/40">
                                   pause scheduled: {customer.pauseScheduleLabel}
                                 </span>
                               ) : null}
@@ -2125,7 +2125,7 @@ function AdminDashboardContent() {
                               <Badge variant="destructive" className="text-xs">Unpaid this month</Badge>
                             )}
                             {(customer as any).pendingPackage ? (
-                              <Badge variant="outline" className="text-xs border-green-500/40 text-green-700">
+                              <Badge variant="outline" className="text-xs border-green-500/40 text-green-400">
                                 → {(customer as any).pendingPackage.name}
                               </Badge>
                             ) : customer.cancelAtPeriodEnd && ['ACTIVE', 'PAUSED', 'PAST_DUE', 'SUSPENDED', 'TRIALING'].includes(customer.status) && (
@@ -2160,7 +2160,7 @@ function AdminDashboardContent() {
                   <div
                     key={family.familyId}
                     id={`family-${family.familyId}`}
-                    className={`border rounded-2xl p-4 bg-white/70 transition-all duration-500 ${
+                    className={`border rounded-2xl p-4 bg-white/[.06] transition-all duration-500 ${
                       highlightedFamilyId === family.familyId
                         ? 'border-amber-400 ring-2 ring-amber-400/60'
                         : 'border-line'
@@ -2181,7 +2181,7 @@ function AdminDashboardContent() {
 
                     <div className="overflow-x-auto">
                       <table className="w-full text-sm">
-                        <thead className="text-xs font-semibold uppercase tracking-[.08em] text-muted border-b border-black/[.06]">
+                        <thead className="text-xs font-semibold uppercase tracking-[.08em] text-muted border-b border-white/15">
                           <tr>
                             <th className="text-left p-2">Member</th>
                             <th className="text-left p-2">Role</th>
@@ -2194,7 +2194,7 @@ function AdminDashboardContent() {
                           {family.members.map((member) => (
                             <tr
                               key={member.id}
-                              className="border-b border-black/[.05] last:border-0 hover:bg-black/[.03] cursor-pointer transition-colors duration-150"
+                              className="border-b border-white/15 last:border-0 hover:bg-white/10 cursor-pointer transition-colors duration-150"
                               onClick={() => openCustomerModal(member.id)}
                             >
                               <td className="p-2">
@@ -2282,7 +2282,7 @@ function AdminDashboardContent() {
             <CardContent className="p-0">
               <div className="overflow-x-auto">
                 <table className="w-full">
-                  <thead className="border-b border-black/[.06]">
+                  <thead className="border-b border-white/15">
                     <tr>
                       <th className="text-left px-4 py-3 text-xs font-semibold uppercase tracking-[.08em] text-muted">Customer & Payment</th>
                       <th className="text-left px-4 py-3 text-xs font-semibold uppercase tracking-[.08em] text-muted">Amount & Type</th>
@@ -2295,7 +2295,7 @@ function AdminDashboardContent() {
                     {filteredPayments.map((payment) => (
                       <tr
                         key={payment.id}
-                        className="border-b border-black/[.05] last:border-0 hover:bg-black/[.03] cursor-pointer transition-colors duration-150"
+                        className="border-b border-white/15 last:border-0 hover:bg-white/10 cursor-pointer transition-colors duration-150"
                         onClick={async () => {
                           const cust = customers.find(c => c.id === payment.customerId)
                           if (cust) {
@@ -2335,7 +2335,7 @@ function AdminDashboardContent() {
                             <div className="text-xs text-muted">
                               <p>Processed in {payment.processingTime}s</p>
                               {payment.retryCount > 0 && (
-                                <p className="text-red-700">Retries: {payment.retryCount}</p>
+                                <p className="text-red-400">Retries: {payment.retryCount}</p>
                               )}
                             </div>
                           </div>
@@ -2397,11 +2397,11 @@ function AdminDashboardContent() {
                 <div className="text-sm text-muted">
                   Showing {filteredPayments.length} of {paymentsTotalCount || payments.length} payments
                   {paymentsCustomerFilter && (
-                    <span className="ml-2 text-blue-700">
+                    <span className="ml-2 text-blue-400">
                       (Filtered to: {searchTerm})
                       <button 
                         onClick={clearPaymentsCustomerFilter}
-                        className="ml-2 text-red-700 hover:text-red-700 underline"
+                        className="ml-2 text-red-400 hover:text-red-400 underline"
                       >
                         Clear filter
                       </button>
@@ -2438,7 +2438,7 @@ function AdminDashboardContent() {
               <div className="flex items-center gap-2">
                 <span className="text-sm text-ink2">Account</span>
                 <select
-                  className="bg-white/70 border border-line rounded px-2 py-1 text-sm text-ink focus:outline-none focus:ring-2 focus:ring-black/5"
+                  className="bg-white/[.06] border border-line rounded px-2 py-1 text-sm text-ink focus:outline-none focus:ring-2 focus:ring-black/5"
                   value={revenueAccount}
                   onChange={(e) => setRevenueAccount(e.target.value as any)}
                 >
@@ -2470,10 +2470,10 @@ function AdminDashboardContent() {
             <div className="p-6 space-y-3">
               {Array.from({ length: 6 }).map((_, idx) => (
                 <div key={idx} className="flex items-center justify-between gap-4 animate-pulse">
-                  <span className="h-4 w-20 rounded bg-black/5" />
-                  <span className="h-4 w-24 rounded bg-black/5" />
-                  <span className="h-4 w-24 rounded bg-black/5" />
-                  <span className="h-4 w-24 rounded bg-black/5" />
+                  <span className="h-4 w-20 rounded bg-white/10" />
+                  <span className="h-4 w-24 rounded bg-white/10" />
+                  <span className="h-4 w-24 rounded bg-white/10" />
+                  <span className="h-4 w-24 rounded bg-white/10" />
                 </div>
               ))}
             </div>
@@ -2500,7 +2500,7 @@ function AdminDashboardContent() {
                     return (
                       <React.Fragment key={m.month}>
                         <tr
-                          className="border-t border-line hover:bg-black/5/[0.03] transition-colors cursor-pointer"
+                          className="border-t border-line hover:bg-white/10/[0.03] transition-colors cursor-pointer"
                           onClick={() => {
                             if (isExpanded) {
                               setExpandedMonth(null)
@@ -2518,10 +2518,10 @@ function AdminDashboardContent() {
                             )}
                           </td>
                           <td className="py-3 px-4 font-medium text-ink">{m.month}</td>
-                          <td className="py-3 px-4 font-bold text-emerald-700 text-base">{formatMoney(m.payouts || 0)}</td>
+                          <td className="py-3 px-4 font-bold text-emerald-400 text-base">{formatMoney(m.payouts || 0)}</td>
                           <td className="py-3 px-4 text-muted">{formatMoney(m.stripeFees || 0)}</td>
                           <td className="py-3 px-4 text-ink2">{formatMoney(m.charges || 0)}</td>
-                          <td className="py-3 px-4 text-red-700">{formatMoney(m.refunds || 0)}</td>
+                          <td className="py-3 px-4 text-red-400">{formatMoney(m.refunds || 0)}</td>
                         </tr>
                         {isExpanded && (
                           <tr>
@@ -2548,10 +2548,10 @@ function AdminDashboardContent() {
                                       {details.map((po) => (
                                         <tr key={po.id} className="border-t border-line">
                                           <td className="py-1.5 px-2 text-ink2">{po.date}</td>
-                                          <td className="py-1.5 px-2 font-medium text-emerald-700">{formatMoney(po.amount)}</td>
+                                          <td className="py-1.5 px-2 font-medium text-emerald-400">{formatMoney(po.amount)}</td>
                                           {revenueAccount === 'ALL' && <td className="py-1.5 px-2 text-muted">{po.account}</td>}
                                           <td className="py-1.5 px-2">
-                                            <span className={`px-1.5 py-0.5 rounded text-[10px] ${po.status === 'paid' ? 'bg-emerald-500/20 text-emerald-700' : 'bg-yellow-500/20 text-yellow-700'}`}>
+                                            <span className={`px-1.5 py-0.5 rounded text-[10px] ${po.status === 'paid' ? 'bg-emerald-500/20 text-emerald-400' : 'bg-yellow-500/20 text-yellow-400'}`}>
                                               {po.status}
                                             </span>
                                           </td>
@@ -2580,7 +2580,7 @@ function AdminDashboardContent() {
 
       {/* Customer Details Modal */}
       {selectedCustomer && (
-        <div className="fixed inset-0 bg-white/70 backdrop-blur-sm flex items-center justify-center z-50">
+        <div className="fixed inset-0 bg-white/[.06] backdrop-blur-sm flex items-center justify-center z-50">
           <div className="glass-strong p-6 sm:p-7 rounded-[1.75rem] max-w-lg w-full mx-4 max-h-[88vh] overflow-y-auto animate-rise custom-scrollbar">
             <p className="mb-2 text-xs font-semibold uppercase tracking-[.14em] text-muted">Member summary</p>
             <div className="grid gap-3">
@@ -2590,9 +2590,9 @@ function AdminDashboardContent() {
                   <Pencil onClick={() => { const parts = (selectedCustomer.name || '').split(' '); setEditField({ key: 'name', label: 'Name', v1: parts[0] || '', v2: parts.slice(1).join(' ') }) }} />
                 </p>
                 <div className="flex flex-wrap items-center gap-1.5 pt-1">
-                  <span className="rounded-full bg-black/[.06] px-2.5 py-1 text-xs font-semibold text-ink2">{selectedCustomer.membershipType}</span>
-                  <span className={`rounded-full px-2.5 py-1 text-xs font-semibold ${selectedCustomer.unpaidThisMonth ? 'bg-aura text-white' : ['ACTIVE','TRIALING'].includes(selectedCustomer.status) ? 'bg-ink text-white' : selectedCustomer.status === 'PAUSED' ? 'bg-black/[.06] text-ink2' : 'bg-aura/10 text-aura-dark'}`}>{selectedCustomer.unpaidThisMonth ? 'UNPAID this month' : selectedCustomer.status}</span>
-                  {selectedCustomer.account && <span className="rounded-full bg-white px-2.5 py-1 text-xs font-semibold text-ink2 shadow-[0_0_0_1px_rgba(0,0,0,.08)]">{selectedCustomer.account}</span>}
+                  <span className="rounded-full bg-white/10 px-2.5 py-1 text-xs font-semibold text-ink2">{selectedCustomer.membershipType}</span>
+                  <span className={`rounded-full px-2.5 py-1 text-xs font-semibold ${selectedCustomer.unpaidThisMonth ? 'bg-aura text-white' : ['ACTIVE','TRIALING'].includes(selectedCustomer.status) ? 'bg-ink text-onink' : selectedCustomer.status === 'PAUSED' ? 'bg-white/10 text-ink2' : 'bg-aura/10 text-red-400'}`}>{selectedCustomer.unpaidThisMonth ? 'UNPAID this month' : selectedCustomer.status}</span>
+                  {selectedCustomer.account && <span className="rounded-full bg-surface px-2.5 py-1 text-xs font-semibold text-ink2 shadow-[0_0_0_1px_rgba(255,255,255,.14)]">{selectedCustomer.account}</span>}
                 </div>
                 {selectedCustomer.familyContext?.isChild && (
                   <button
@@ -2607,7 +2607,7 @@ function AdminDashboardContent() {
                       router.push(`/admin?${params.toString()}`, { scroll: false })
                       setActiveTab('families')
                     }}
-                    className="text-xs text-blue-700 hover:text-blue-800 underline underline-offset-2 inline-flex items-center gap-1"
+                    className="text-xs text-blue-400 hover:text-blue-400 underline underline-offset-2 inline-flex items-center gap-1"
                     title="Open this family in the Families tab"
                   >
                     Family member under {selectedCustomer.familyContext.parentName || 'parent account'} →
@@ -2626,12 +2626,12 @@ function AdminDashboardContent() {
               {/* Vertical collapsibles */}
               <div className="space-y-2">
                 {/* Personal Information */}
-    <button onClick={() => setOpenPill(openPill==='personal'? null:'personal')} className="w-full flex items-center justify-between rounded-2xl bg-white/70 px-4 py-3 text-left shadow-[0_0_0_1px_rgba(0,0,0,.05)] transition-colors duration-150 hover:bg-white">
+    <button onClick={() => setOpenPill(openPill==='personal'? null:'personal')} className="w-full flex items-center justify-between rounded-2xl bg-white/[.06] px-4 py-3 text-left shadow-[0_0_0_1px_rgba(255,255,255,.14)] transition-colors duration-150 hover:bg-white/10">
                   <span className="text-ink text-[15px] font-semibold">Personal Information</span>
                   <span className="text-muted text-xs">{openPill==='personal' ? '▾' : '▸'}</span>
                 </button>
                 {openPill==='personal' && (
-                  <div className="rounded-2xl bg-white/50 px-4 py-3 space-y-2">
+                  <div className="rounded-2xl bg-white/[.06] px-4 py-3 space-y-2">
                     <p className="text-ink"><strong className="text-ink">Date of Birth:</strong> {(selectedCustomer as any).dateOfBirth ? new Date((selectedCustomer as any).dateOfBirth).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }) : '—'}
                       <Pencil onClick={() => setEditField({ key: 'dateOfBirth', label: 'Date of Birth', v1: (selectedCustomer as any).dateOfBirth ? String((selectedCustomer as any).dateOfBirth).slice(0, 10) : '', type: 'date' })} />
                     </p>
@@ -2644,7 +2644,7 @@ function AdminDashboardContent() {
                           if (!confirm('Delete this photo?')) return
                           const r = await fetch('/api/reception/photo', { method: 'DELETE', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ userId: selectedCustomer.id }) })
                           if (r.ok) setSummaryPhoto(null)
-                        }} className="inline-flex items-center align-middle p-1 rounded-xl text-red-700/70 hover:text-red-700 hover:bg-red-500/10 transition" ><Trash2 className="h-4 w-4" /></button>
+                        }} className="inline-flex items-center align-middle p-1 rounded-xl text-red-400/70 hover:text-red-400 hover:bg-red-500/10 transition" ><Trash2 className="h-4 w-4" /></button>
                       )}
                     </p>
                   {(() => {
@@ -2679,9 +2679,9 @@ function AdminDashboardContent() {
                       )
                     })()}
                   {selectedCustomer.pendingPackage ? (
-                    <p className="text-ink"><strong className="text-ink">Switching:</strong> monthly ends {selectedCustomer.pendingPackage.start ? new Date(new Date(selectedCustomer.pendingPackage.start).getTime() - 86400000).toLocaleDateString() : '—'}, then <span className="text-green-700">{selectedCustomer.pendingPackage.name}</span> until {selectedCustomer.pendingPackage.end ? new Date(selectedCustomer.pendingPackage.end).toLocaleDateString() : '—'}</p>
+                    <p className="text-ink"><strong className="text-ink">Switching:</strong> monthly ends {selectedCustomer.pendingPackage.start ? new Date(new Date(selectedCustomer.pendingPackage.start).getTime() - 86400000).toLocaleDateString() : '—'}, then <span className="text-green-400">{selectedCustomer.pendingPackage.name}</span> until {selectedCustomer.pendingPackage.end ? new Date(selectedCustomer.pendingPackage.end).toLocaleDateString() : '—'}</p>
                   ) : (selectedCustomer as any).packageEnd ? (
-                    <p className="text-ink"><strong className="text-ink">Package {new Date((selectedCustomer as any).packageEnd) >= new Date() ? 'ends' : 'ended'}:</strong> <span className={new Date((selectedCustomer as any).packageEnd) < new Date() ? 'text-red-700 font-semibold' : ''}>{new Date((selectedCustomer as any).packageEnd).toLocaleDateString()}</span></p>
+                    <p className="text-ink"><strong className="text-ink">Package {new Date((selectedCustomer as any).packageEnd) >= new Date() ? 'ends' : 'ended'}:</strong> <span className={new Date((selectedCustomer as any).packageEnd) < new Date() ? 'text-red-400 font-semibold' : ''}>{new Date((selectedCustomer as any).packageEnd).toLocaleDateString()}</span></p>
                   ) : (
                     <p className="text-ink"><strong className="text-ink">Next Billing:</strong> {new Date(selectedCustomer.nextBilling).toLocaleDateString()}</p>
                   )}
@@ -2689,12 +2689,12 @@ function AdminDashboardContent() {
                 )}
 
                 {/* Emergency Contact */}
-    <button onClick={() => setOpenPill(openPill==='contact'? null:'contact')} className="w-full flex items-center justify-between rounded-2xl bg-white/70 px-4 py-3 text-left shadow-[0_0_0_1px_rgba(0,0,0,.05)] transition-colors duration-150 hover:bg-white">
+    <button onClick={() => setOpenPill(openPill==='contact'? null:'contact')} className="w-full flex items-center justify-between rounded-2xl bg-white/[.06] px-4 py-3 text-left shadow-[0_0_0_1px_rgba(255,255,255,.14)] transition-colors duration-150 hover:bg-white/10">
                   <span className="text-ink text-[15px] font-semibold">Emergency Contact</span>
                   <span className="text-muted text-xs">{openPill==='contact' ? '▾' : '▸'}</span>
                 </button>
                 {openPill==='contact' && (
-                  <div className="rounded-2xl bg-white/50 px-4 py-3 space-y-2">
+                  <div className="rounded-2xl bg-white/[.06] px-4 py-3 space-y-2">
                     {(() => {
                       try {
                         const raw = (selectedCustomer as any)?.emergencyContact
@@ -2723,7 +2723,7 @@ function AdminDashboardContent() {
                   )}
 
                 {/* Recent Payments - Now fetches ALL payments for this customer */}
-    <button onClick={() => setOpenPill(openPill==='payments'? null:'payments')} className="w-full flex items-center justify-between rounded-2xl bg-white/70 px-4 py-3 text-left shadow-[0_0_0_1px_rgba(0,0,0,.05)] transition-colors duration-150 hover:bg-white">
+    <button onClick={() => setOpenPill(openPill==='payments'? null:'payments')} className="w-full flex items-center justify-between rounded-2xl bg-white/[.06] px-4 py-3 text-left shadow-[0_0_0_1px_rgba(255,255,255,.14)] transition-colors duration-150 hover:bg-white/10">
                   <span className="text-ink text-[15px] font-semibold">Payments ({customerPaymentsLoading ? '...' : customerPayments.length})</span>
                   <span className="text-muted text-xs">{openPill==='payments' ? '▾' : '▸'}</span>
                 </button>
@@ -2759,18 +2759,18 @@ function AdminDashboardContent() {
                         setActiveTab('payments')
                         setSelectedCustomer(null)
                         window.scrollTo({ top: 0, behavior: 'smooth' }) 
-                      }} className="border-line text-ink hover:bg-black/5">View all payments</Button>
+                      }} className="border-line text-ink hover:bg-white/10">View all payments</Button>
               </div>
             </div>
                 )}
 
                 {/* History — every charge, credit, refund and admin action with the reason, newest first */}
-    <button onClick={() => { const next = openPill==='history' ? null : 'history'; setOpenPill(next); if (next) loadHistory(selectedCustomer.id) }} className="w-full flex items-center justify-between rounded-2xl bg-white/70 px-4 py-3 text-left shadow-[0_0_0_1px_rgba(0,0,0,.05)] transition-colors duration-150 hover:bg-white">
+    <button onClick={() => { const next = openPill==='history' ? null : 'history'; setOpenPill(next); if (next) loadHistory(selectedCustomer.id) }} className="w-full flex items-center justify-between rounded-2xl bg-white/[.06] px-4 py-3 text-left shadow-[0_0_0_1px_rgba(255,255,255,.14)] transition-colors duration-150 hover:bg-white/10">
                   <span className="text-ink text-[15px] font-semibold">History{historyFor === selectedCustomer.id && !historyLoading ? ` (${historyEvents.filter(e => e.kind !== 'system').length})` : ''}</span>
                   <span className="text-muted text-xs">{openPill==='history' ? '▾' : '▸'}</span>
                 </button>
                 {openPill==='history' && (
-                  <div className="rounded-2xl bg-white/50 px-4 py-3 space-y-2">
+                  <div className="rounded-2xl bg-white/[.06] px-4 py-3 space-y-2">
                     <p className="text-muted text-xs">Everything that happened on this account and why, in UK time. Children's events are labelled with the child's name because they bill to this card.</p>
                     {(() => {
                       const months = Array.from(new Set(historyEvents.map(e => e.at.slice(0, 7)))).sort().reverse()
@@ -2786,21 +2786,21 @@ function AdminDashboardContent() {
                       return (
                         <>
                           <div className="flex flex-wrap gap-2 items-center">
-                            <select value={historyMonth} onChange={e => setHistoryMonth(e.target.value)} className="bg-black/5 border border-line text-ink text-xs rounded px-2 py-1">
+                            <select value={historyMonth} onChange={e => setHistoryMonth(e.target.value)} className="bg-white/10 border border-line text-ink text-xs rounded px-2 py-1">
                               <option value="all">All months</option>
                               {months.map(m => <option key={m} value={m}>{monthLabel(m)}</option>)}
                             </select>
-                            <select value={historyKind} onChange={e => setHistoryKind(e.target.value as any)} className="bg-black/5 border border-line text-ink text-xs rounded px-2 py-1">
+                            <select value={historyKind} onChange={e => setHistoryKind(e.target.value as any)} className="bg-white/10 border border-line text-ink text-xs rounded px-2 py-1">
                               <option value="all">Money + actions</option>
                               <option value="money">Money only</option>
                               <option value="actions">Actions only</option>
                             </select>
-                            <input value={historySearch} onChange={e => setHistorySearch(e.target.value)} placeholder="Search (e.g. credit, cancel, £21.60)" className="flex-1 min-w-[160px] bg-black/5 border border-line text-ink text-xs rounded px-2 py-1 placeholder:text-ink/45" />
+                            <input value={historySearch} onChange={e => setHistorySearch(e.target.value)} placeholder="Search (e.g. credit, cancel, £21.60)" className="flex-1 min-w-[160px] bg-white/10 border border-line text-ink text-xs rounded px-2 py-1 placeholder:text-ink/45" />
                             {systemCount > 0 && (
                               <label className="text-muted text-xs flex items-center gap-1 cursor-pointer"><input type="checkbox" checked={historyShowSystem} onChange={e => setHistoryShowSystem(e.target.checked)} /> Show {systemCount} automatic retries</label>
                             )}
                           </div>
-                          {historyWarnings.map((w, i) => <div key={i} className="text-amber-700 text-xs">{w}</div>)}
+                          {historyWarnings.map((w, i) => <div key={i} className="text-amber-400 text-xs">{w}</div>)}
                           {historyLoading ? (
                             <div className="text-muted text-sm py-4 text-center">Loading history from Stripe…</div>
                           ) : visible.length === 0 ? (
@@ -2812,8 +2812,8 @@ function AdminDashboardContent() {
                                   <div className="flex items-start justify-between gap-3">
                                     <div className="min-w-0">
                                       <div className="text-ink">
-                                        <span className={e.kind === 'refund' ? 'text-amber-700' : e.kind === 'payment' ? (e.title.startsWith('Invoice') ? 'text-red-700' : 'text-green-700') : e.kind === 'system' ? 'text-muted' : 'text-blue-700'}>{e.title}</span>
-                                        {e.member && <span className="ml-2 text-xs px-1.5 py-0.5 rounded bg-purple-500/20 text-purple-800">{e.member}</span>}
+                                        <span className={e.kind === 'refund' ? 'text-amber-400' : e.kind === 'payment' ? (e.title.startsWith('Invoice') ? 'text-red-400' : 'text-green-400') : e.kind === 'system' ? 'text-muted' : 'text-blue-400'}>{e.title}</span>
+                                        {e.member && <span className="ml-2 text-xs px-1.5 py-0.5 rounded bg-purple-500/20 text-purple-400">{e.member}</span>}
                                       </div>
                                       {e.details.map((d, i) => <div key={i} className="text-ink2 text-xs mt-0.5">{d}</div>)}
                                     </div>
@@ -2833,13 +2833,13 @@ function AdminDashboardContent() {
                 )}
 
                 {/* Membership Management */}
-    <button onClick={() => setOpenPill(openPill==='management'? null:'management')} className="w-full flex items-center justify-between rounded-2xl bg-white/70 px-4 py-3 text-left shadow-[0_0_0_1px_rgba(0,0,0,.05)] transition-colors duration-150 hover:bg-white">
+    <button onClick={() => setOpenPill(openPill==='management'? null:'management')} className="w-full flex items-center justify-between rounded-2xl bg-white/[.06] px-4 py-3 text-left shadow-[0_0_0_1px_rgba(255,255,255,.14)] transition-colors duration-150 hover:bg-white/10">
                   <span className="text-ink text-[15px] font-semibold">Membership Management</span>
                   <span className="text-muted text-xs">{openPill==='management' ? '▾' : '▸'}</span>
                 </button>
                 {openPill==='management' && (
                   <div className="px-3 pb-3 space-y-3">
-                    <div className="p-2 bg-blue-500/10 rounded text-xs text-blue-700">Subscription: {selectedCustomer.subscriptionStatus} • Membership: {selectedCustomer.membershipStatus}{selectedCustomer.cancelAtPeriodEnd && ' • Scheduled for cancellation'}</div>
+                    <div className="p-2 bg-blue-500/10 rounded text-xs text-blue-400">Subscription: {selectedCustomer.subscriptionStatus} • Membership: {selectedCustomer.membershipStatus}{selectedCustomer.cancelAtPeriodEnd && ' • Scheduled for cancellation'}</div>
                 {/* Abandoned online signup (no card, no money) -> cash package */}
                 {(['PENDING_PAYMENT', 'INCOMPLETE', 'INCOMPLETE_EXPIRED'].includes(selectedCustomer.subscriptionStatus) || (selectedCustomer.subscriptionStatus === 'NO_SUBSCRIPTION' && selectedCustomer.membershipStatus === 'PENDING_PAYMENT' && !(selectedCustomer as any).packageEnd) || (selectedCustomer.subscriptionStatus === 'CANCELLED' && !(selectedCustomer as any).packageEnd && !selectedCustomer.pendingPackage)) && (
                   <div className="flex flex-col gap-2">
@@ -2850,26 +2850,26 @@ function AdminDashboardContent() {
                         <p className="text-xs text-ink2">{selectedCustomer.subscriptionStatus === 'CANCELLED' ? 'Paid cash at the desk? Puts this cancelled member on a fixed-term cash package on the same account. Nothing is charged or refunded; anything still owed stays in To-Do.' : 'Paid cash at the desk? Converts this pending online signup into a fixed-term cash package. No card, no Stripe billing.'}</p>
                         <div className="flex gap-2">
                           {[6, 12].map(m => (
-                            <button key={m} type="button" onClick={() => setLinkPkgMonths(m)} className={`flex-1 h-9 rounded-xl text-sm border ${linkPkgMonths === m ? 'bg-ink text-white border-ink' : 'border-line text-ink hover:bg-black/5'}`}>{m} months</button>
+                            <button key={m} type="button" onClick={() => setLinkPkgMonths(m)} className={`flex-1 h-9 rounded-xl text-sm border ${linkPkgMonths === m ? 'bg-ink text-onink border-ink' : 'border-line text-ink hover:bg-white/10'}`}>{m} months</button>
                           ))}
-                          <input type="number" min={1} max={24} value={[6, 12].includes(linkPkgMonths) ? '' : linkPkgMonths} placeholder="Custom" onChange={e => setLinkPkgMonths(Number(e.target.value) || 0)} className="w-24 h-9 px-2 rounded-xl bg-white/70 border border-line text-ink text-sm" />
+                          <input type="number" min={1} max={24} value={[6, 12].includes(linkPkgMonths) ? '' : linkPkgMonths} placeholder="Custom" onChange={e => setLinkPkgMonths(Number(e.target.value) || 0)} className="w-24 h-9 px-2 rounded-xl bg-white/[.06] border border-line text-ink text-sm" />
                         </div>
                         <div className="grid grid-cols-2 gap-2">
                           <div>
                             <Label className="text-ink2 text-xs mb-1 block">Start date</Label>
-                            <input type="date" value={linkPkgStart} onChange={e => setLinkPkgStart(e.target.value)} className="w-full h-9 px-2 rounded-xl bg-white/70 border border-line text-ink text-sm [color-scheme:dark]" />
+                            <input type="date" value={linkPkgStart} onChange={e => setLinkPkgStart(e.target.value)} className="w-full h-9 px-2 rounded-xl bg-white/[.06] border border-line text-ink text-sm [color-scheme:dark]" />
                           </div>
                           <div>
                             <Label className="text-ink2 text-xs mb-1 block">Package price (£)</Label>
-                            <input type="number" min={0} step="0.01" value={linkPkgPrice} onChange={e => setLinkPkgPrice(e.target.value)} placeholder="e.g. 300" className="w-full h-9 px-2 rounded-xl bg-white/70 border border-line text-ink text-sm" />
+                            <input type="number" min={0} step="0.01" value={linkPkgPrice} onChange={e => setLinkPkgPrice(e.target.value)} placeholder="e.g. 300" className="w-full h-9 px-2 rounded-xl bg-white/[.06] border border-line text-ink text-sm" />
                           </div>
                           <div>
                             <Label className="text-ink2 text-xs mb-1 block">Cash paid (£, optional)</Label>
-                            <input type="number" min={0} step="0.01" value={linkPkgCash} onChange={e => setLinkPkgCash(e.target.value)} placeholder="e.g. 300" className="w-full h-9 px-2 rounded-xl bg-white/70 border border-line text-ink text-sm" />
+                            <input type="number" min={0} step="0.01" value={linkPkgCash} onChange={e => setLinkPkgCash(e.target.value)} placeholder="e.g. 300" className="w-full h-9 px-2 rounded-xl bg-white/[.06] border border-line text-ink text-sm" />
                           </div>
                         </div>
                         <div className="flex gap-2">
-                          <Button variant="outline" onClick={() => setLinkPkgOpen(false)} className="border-line text-ink hover:bg-black/5">Cancel</Button>
+                          <Button variant="outline" onClick={() => setLinkPkgOpen(false)} className="border-line text-ink hover:bg-white/10">Cancel</Button>
                           <Button disabled={linkPkgBusy || !linkPkgStart || !Number.isInteger(linkPkgMonths) || linkPkgMonths < 1 || linkPkgMonths > 24} onClick={async () => {
                             if (!confirm(`Link ${selectedCustomer.name} to a ${linkPkgMonths}-month cash package from ${linkPkgStart}?${selectedCustomer.subscriptionStatus === 'CANCELLED' ? ' Same account, nothing charged or refunded.' : ' The pending online signup will be removed.'}`)) return
                             setLinkPkgBusy(true)
@@ -2883,7 +2883,7 @@ function AdminDashboardContent() {
                                 await fetchAdminData()
                               } else alert('Failed: ' + (j.error || 'Unknown error'))
                             } finally { setLinkPkgBusy(false) }
-                          }} className="flex-1 bg-ink text-white hover:bg-ink/90">{linkPkgBusy ? 'Linking…' : 'Confirm'}</Button>
+                          }} className="flex-1 bg-ink text-onink hover:bg-ink/90">{linkPkgBusy ? 'Linking…' : 'Confirm'}</Button>
                         </div>
                       </div>
                     )}
@@ -2903,7 +2903,7 @@ function AdminDashboardContent() {
                         if (resp.ok && j.success) { alert(j.message); setSelectedCustomer({ ...selectedCustomer, pendingPackage: null, cancelAtPeriodEnd: false }); await fetchAdminData() }
                         else alert('Failed: ' + (j.error || 'Unknown error'))
                       } finally { setSwitchPkgBusy(false) }
-                    }} className="border-orange-500/20 text-orange-700 hover:bg-orange-500/10 w-full">Undo switch</Button>
+                    }} className="border-orange-500/20 text-orange-400 hover:bg-orange-500/10 w-full">Undo switch</Button>
                   </div>
                 )}
                 {/* Switch an existing monthly member to a cash package — same account, package starts when the paid month ends */}
@@ -2917,9 +2917,9 @@ function AdminDashboardContent() {
                         <div>
                           <Label className="text-ink2 text-xs mb-1 block">Package</Label>
                           <Select value={switchPkgId} onValueChange={(v) => { setSwitchPkgId(v); setSwitchPkgPlan(null); const pk = offlinePkgs.find((x: any) => x.id === v); if (pk) { setSwitchPkgMonths(String(pk.months)); setSwitchPkgPrice(String(pk.price)) } }}>
-                            <SelectTrigger className="bg-white/70 border-line text-ink h-9"><SelectValue placeholder="Pick a package" /></SelectTrigger>
+                            <SelectTrigger className="bg-white/[.06] border-line text-ink h-9"><SelectValue placeholder="Pick a package" /></SelectTrigger>
                             <SelectContent className="glass-pop">
-                              {offlinePkgs.map((pk: any) => (<SelectItem key={pk.id} value={pk.id} className="text-ink hover:bg-black/5">{pk.name} — {pk.months}mo · £{pk.price}</SelectItem>))}
+                              {offlinePkgs.map((pk: any) => (<SelectItem key={pk.id} value={pk.id} className="text-ink hover:bg-white/10">{pk.name} — {pk.months}mo · £{pk.price}</SelectItem>))}
                               {offlinePkgs.length === 0 && <SelectItem value="_none" disabled className="text-muted">No packages — create one in Package Management</SelectItem>}
                             </SelectContent>
                           </Select>
@@ -2927,26 +2927,26 @@ function AdminDashboardContent() {
                         <div className="grid grid-cols-3 gap-2">
                           <div>
                             <Label className="text-ink2 text-xs mb-1 block">Months</Label>
-                            <input type="number" min={1} max={24} value={switchPkgMonths} onChange={e => { setSwitchPkgMonths(e.target.value); setSwitchPkgPlan(null) }} className="w-full h-9 px-2 rounded-xl bg-white/70 border border-line text-ink text-sm" />
+                            <input type="number" min={1} max={24} value={switchPkgMonths} onChange={e => { setSwitchPkgMonths(e.target.value); setSwitchPkgPlan(null) }} className="w-full h-9 px-2 rounded-xl bg-white/[.06] border border-line text-ink text-sm" />
                           </div>
                           <div>
                             <Label className="text-ink2 text-xs mb-1 block">Price (£)</Label>
-                            <input type="number" min={0} step="0.01" value={switchPkgPrice} onChange={e => { setSwitchPkgPrice(e.target.value); setSwitchPkgPlan(null) }} className="w-full h-9 px-2 rounded-xl bg-white/70 border border-line text-ink text-sm" />
+                            <input type="number" min={0} step="0.01" value={switchPkgPrice} onChange={e => { setSwitchPkgPrice(e.target.value); setSwitchPkgPlan(null) }} className="w-full h-9 px-2 rounded-xl bg-white/[.06] border border-line text-ink text-sm" />
                           </div>
                           <div>
                             <Label className="text-ink2 text-xs mb-1 block">Cash taken (£)</Label>
-                            <input type="number" min={0} step="0.01" value={switchPkgCash} onChange={e => { setSwitchPkgCash(e.target.value); setSwitchPkgPlan(null) }} placeholder="optional" className="w-full h-9 px-2 rounded-xl bg-white/70 border border-line text-ink text-sm" />
+                            <input type="number" min={0} step="0.01" value={switchPkgCash} onChange={e => { setSwitchPkgCash(e.target.value); setSwitchPkgPlan(null) }} placeholder="optional" className="w-full h-9 px-2 rounded-xl bg-white/[.06] border border-line text-ink text-sm" />
                           </div>
                         </div>
                         {switchPkgPlan && (
-                          <div className="p-2 rounded bg-white/70 text-sm text-ink space-y-1">
+                          <div className="p-2 rounded bg-white/[.06] text-sm text-ink space-y-1">
                             <p><strong>Monthly ends:</strong> {new Date(switchPkgPlan.monthlyEnds).toLocaleDateString()}</p>
                             <p><strong>Package:</strong> {switchPkgPlan.packageName} — {new Date(switchPkgPlan.packageStart).toLocaleDateString()} to {new Date(switchPkgPlan.packageEnd).toLocaleDateString()}{switchPkgPlan.price != null ? ` · £${switchPkgPlan.price}` : ''}{switchPkgPlan.cashPaid != null ? ` · £${switchPkgPlan.cashPaid} cash` : ''}</p>
-                            {switchPkgPlan.notes?.map((n: string, i: number) => <p key={i} className="text-xs text-orange-700">⚠️ {n}</p>)}
+                            {switchPkgPlan.notes?.map((n: string, i: number) => <p key={i} className="text-xs text-orange-400">⚠️ {n}</p>)}
                           </div>
                         )}
                         <div className="flex gap-2">
-                          <Button variant="outline" onClick={() => setSwitchPkgOpen(false)} className="border-line text-ink hover:bg-black/5">Cancel</Button>
+                          <Button variant="outline" onClick={() => setSwitchPkgOpen(false)} className="border-line text-ink hover:bg-white/10">Cancel</Button>
                           <Button disabled={switchPkgBusy || !(Number(switchPkgMonths) >= 1)} onClick={async () => {
                             setSwitchPkgBusy(true)
                             try {
@@ -2961,7 +2961,7 @@ function AdminDashboardContent() {
                               setSelectedCustomer({ ...selectedCustomer, cancelAtPeriodEnd: true, pendingPackage: j.plan ? { name: j.plan.packageName, start: j.plan.packageStart, end: j.plan.packageEnd, price: j.plan.price ?? null, cash: j.plan.cashPaid ?? null } : null })
                               await fetchAdminData()
                             } finally { setSwitchPkgBusy(false) }
-                          }} className="flex-1 bg-ink text-white hover:bg-ink/90">{switchPkgBusy ? 'Working…' : (switchPkgPlan ? 'Confirm switch' : 'Preview')}</Button>
+                          }} className="flex-1 bg-ink text-onink hover:bg-ink/90">{switchPkgBusy ? 'Working…' : (switchPkgPlan ? 'Confirm switch' : 'Preview')}</Button>
                         </div>
                       </div>
                     )}
@@ -2969,8 +2969,8 @@ function AdminDashboardContent() {
                 )}
                 {(selectedCustomer.subscriptionStatus === 'ACTIVE' || selectedCustomer.status === 'ACTIVE') && !selectedCustomer.pendingPackage && (
           <div className="flex flex-col gap-2">
-                        <Button variant="outline" onClick={() => openMembershipActionModal('pause')} className="border-yellow-500/20 text-yellow-700 hover:bg-yellow-500/10">Pause</Button>
-                        <Button variant="outline" onClick={() => openMembershipActionModal('cancel')} className="border-red-500/20 text-red-700 hover:bg-red-500/10">Cancel</Button>
+                        <Button variant="outline" onClick={() => openMembershipActionModal('pause')} className="border-yellow-500/20 text-yellow-400 hover:bg-yellow-500/10">Pause</Button>
+                        <Button variant="outline" onClick={() => openMembershipActionModal('cancel')} className="border-red-500/20 text-red-400 hover:bg-red-500/10">Cancel</Button>
                       </div>
                 )}
                 {(selectedCustomer.subscriptionStatus === 'PAUSED' || selectedCustomer.status === 'PAUSED') && (
@@ -2979,7 +2979,7 @@ function AdminDashboardContent() {
             <Button variant="outline" onClick={() => {
               const d = new Date(); const endNextMonth = new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth() + 2, 0))
               setExtendPauseDate(endNextMonth.toISOString().slice(0, 10)); setExtendPauseReason(''); setShowExtendPause(true)
-            }} className="border-yellow-500/20 text-yellow-700 hover:bg-yellow-500/10 w-full">Extend pause</Button>
+            }} className="border-yellow-500/20 text-yellow-400 hover:bg-yellow-500/10 w-full">Extend pause</Button>
             <Button variant="outline" onClick={() => openMembershipActionModal('cancel')} className="w-full justify-start text-aura hover:bg-aura/10">Cancel membership</Button>
           </div>
                     )}
@@ -2988,7 +2988,7 @@ function AdminDashboardContent() {
                     )}
                     {selectedCustomer.cancelAtPeriodEnd && !selectedCustomer.pendingPackage && ['ACTIVE', 'TRIALING', 'PAST_DUE', 'PAUSED'].includes(selectedCustomer.subscriptionStatus) && (
                       <div className="flex flex-col gap-2">
-                        <div className="text-orange-700 text-xs">⚠️ Scheduled for cancellation at period end</div>
+                        <div className="text-orange-400 text-xs">⚠️ Scheduled for cancellation at period end</div>
                         <Button variant="outline" onClick={async () => {
                           if (!confirm('Remove the scheduled cancellation? The membership will continue billing as normal.')) return
                           const resp = await fetch(`/api/admin/customers/${selectedCustomer.id}/remove-scheduled-cancel`, { method: 'POST' })
@@ -3000,7 +3000,7 @@ function AdminDashboardContent() {
                           } else {
                             alert(json.error || 'Failed to remove scheduled cancellation')
                           }
-                        }} className="border-orange-500/20 text-orange-700 hover:bg-orange-500/10 w-full">Remove scheduled cancellation</Button>
+                        }} className="border-orange-500/20 text-orange-400 hover:bg-orange-500/10 w-full">Remove scheduled cancellation</Button>
                       </div>
                     )}
                     {/* Admin tools moved here */}
@@ -3034,7 +3034,7 @@ function AdminDashboardContent() {
           }} className="w-full justify-start">Change Plan (Admin)</Button>
           <Button variant="outline" onClick={() => handlePasswordReset(selectedCustomer.id)} disabled={resetPasswordLoading} className="w-full justify-start">{resetPasswordLoading ? 'Resetting…' : 'Reset Password'}</Button>
           <Button variant="outline" onClick={handleUpdatePaymentMethod} disabled={updatePMLoading || !selectedCustomer.stripeCustomerId} className="w-full justify-start">{updatePMLoading ? 'Setting up…' : 'Update Payment Method'}</Button>
-          {updatePMError && <div className="text-red-700 text-xs">{updatePMError}</div>}
+          {updatePMError && <div className="text-red-400 text-xs">{updatePMError}</div>}
                   </div>
                   </div>
                 )}
@@ -3042,7 +3042,7 @@ function AdminDashboardContent() {
 
               {/* Close button aligned bottom */}
               <div className="flex justify-end items-center gap-2 mt-4">
-              <Button variant="outline" onClick={() => setSelectedCustomer(null)} className="bg-ink text-white hover:bg-ink/90">Close</Button>
+              <Button variant="outline" onClick={() => setSelectedCustomer(null)} className="bg-ink text-onink hover:bg-ink/90">Close</Button>
               </div>
             </div>
           </div>
@@ -3051,12 +3051,12 @@ function AdminDashboardContent() {
 
       {/* Update Payment Method Modal */}
       {showUpdatePM && updatePMClientSecret && updatePMPublishableKey && (
-        <div className="fixed inset-0 bg-white/70 backdrop-blur-sm flex items-center justify-center z-50">
+        <div className="fixed inset-0 bg-white/[.06] backdrop-blur-sm flex items-center justify-center z-50">
           <div className="glass-strong p-6 rounded-2xl shadow-glass max-w-md w-full mx-4 max-h-[90vh] overflow-y-auto">
             {updatePMSuccess ? (
               <div className="text-center space-y-3 py-4">
                 <div className="w-12 h-12 bg-green-500/10 rounded-full flex items-center justify-center mx-auto">
-                  <CreditCard className="h-6 w-6 text-green-700" />
+                  <CreditCard className="h-6 w-6 text-green-400" />
                 </div>
                 <h3 className="text-lg font-bold text-ink">Payment Method Updated</h3>
                 <p className="text-muted text-sm">The new card is now the default for this customer.</p>
@@ -3068,7 +3068,7 @@ function AdminDashboardContent() {
                   <button onClick={() => { setShowUpdatePM(false); setUpdatePMClientSecret(''); setUpdatePMError('') }} className="text-muted hover:text-ink text-xl">&times;</button>
                 </div>
                 <p className="text-muted text-sm mb-4">Enter new card details for <strong className="text-ink">{selectedCustomer?.name}</strong>. This will become their default payment method.</p>
-                {updatePMError && <div className="text-red-700 text-xs mb-3">{updatePMError}</div>}
+                {updatePMError && <div className="text-red-400 text-xs mb-3">{updatePMError}</div>}
                 <Elements
                   stripe={loadStripe(updatePMPublishableKey)}
                   options={{ clientSecret: updatePMClientSecret, appearance: { theme: 'night', variables: { colorPrimary: '#a855f7' } } }}
@@ -3083,11 +3083,11 @@ function AdminDashboardContent() {
 
       {/* Password Reset Success Modal */}
       {showResetSuccess && resetPasswordResult && (
-        <div className="fixed inset-0 bg-white/70 backdrop-blur-sm flex items-center justify-center z-50">
+        <div className="fixed inset-0 bg-white/[.06] backdrop-blur-sm flex items-center justify-center z-50">
           <div className="glass-strong p-6 rounded-2xl shadow-glass max-w-md w-full mx-4 max-h-[90vh] overflow-y-auto">
             <div className="text-center space-y-4">
               <div className="w-16 h-16 bg-green-500/10 rounded-full flex items-center justify-center mx-auto">
-                <Key className="h-8 w-8 text-green-700" />
+                <Key className="h-8 w-8 text-green-400" />
               </div>
               
               <div>
@@ -3098,18 +3098,18 @@ function AdminDashboardContent() {
               </div>
 
               <div className="bg-red-500/10 border border-red-500/20 p-4 rounded-2xl">
-                <p className="text-sm text-red-700 mb-2">
+                <p className="text-sm text-red-400 mb-2">
                   <strong>Temporary Password:</strong>
                 </p>
-                <div className="bg-white/70 p-3 rounded border font-mono text-lg text-ink text-center tracking-wider">
+                <div className="bg-white/[.06] p-3 rounded border font-mono text-lg text-ink text-center tracking-wider">
                   {resetPasswordResult.tempPassword}
                 </div>
-                <p className="text-xs text-red-700/80 mt-2">
+                <p className="text-xs text-red-400/80 mt-2">
                   ⚠️ This password will only be displayed once. Please provide it to the customer immediately.
                 </p>
               </div>
 
-              <div className="bg-white/70 border border-line p-4 rounded-2xl text-left">
+              <div className="bg-white/[.06] border border-line p-4 rounded-2xl text-left">
                 <p className="text-sm text-ink/80 mb-2">
                   <strong>Instructions for customer:</strong>
                 </p>
@@ -3127,7 +3127,7 @@ function AdminDashboardContent() {
                     navigator.clipboard.writeText(resetPasswordResult.tempPassword)
                     alert('Password copied to clipboard!')
                   }}
-                  className="flex-1 bg-black/5 border border-line text-ink hover:bg-black/10"
+                  className="flex-1 bg-white/10 border border-line text-ink hover:bg-white/15"
                 >
                   Copy Password
                 </Button>
@@ -3136,7 +3136,7 @@ function AdminDashboardContent() {
                     setShowResetSuccess(false)
                     setResetPasswordResult(null)
                   }}
-                  className="flex-1 bg-ink text-white hover:bg-ink/90"
+                  className="flex-1 bg-ink text-onink hover:bg-ink/90"
                 >
                   Done
                 </Button>
@@ -3148,12 +3148,12 @@ function AdminDashboardContent() {
 
       {/* Add Customer Modal */}
       {showAddCustomer && (
-        <div className="fixed inset-0 bg-white/70 backdrop-blur-sm flex items-center justify-center z-50">
+        <div className="fixed inset-0 bg-white/[.06] backdrop-blur-sm flex items-center justify-center z-50">
           <div className="glass-strong p-6 rounded-2xl shadow-glass max-w-2xl w-full mx-4 max-h-[90vh] overflow-y-auto">
             <h3 className="text-xl font-bold mb-4 text-ink">Add New Customer</h3>
             {addCustomerError && (
               <Alert variant="destructive" className="mb-4 border-red-500/20 bg-red-500/10">
-                <AlertDescription className="text-red-700">{addCustomerError}</AlertDescription>
+                <AlertDescription className="text-red-400">{addCustomerError}</AlertDescription>
               </Alert>
             )}
             <form onSubmit={handleAddCustomer} className="grid gap-4">
@@ -3166,7 +3166,7 @@ function AdminDashboardContent() {
                     value={addCustomerData.firstName} 
                     onChange={(e) => setAddCustomerData({ ...addCustomerData, firstName: e.target.value })}
                     required
-                    className="bg-white/70 border-line text-ink placeholder:text-muted"
+                    className="bg-white/[.06] border-line text-ink placeholder:text-muted"
                   />
                 </div>
                 <div>
@@ -3177,7 +3177,7 @@ function AdminDashboardContent() {
                     value={addCustomerData.lastName} 
                     onChange={(e) => setAddCustomerData({ ...addCustomerData, lastName: e.target.value })}
                     required
-                    className="bg-white/70 border-line text-ink placeholder:text-muted"
+                    className="bg-white/[.06] border-line text-ink placeholder:text-muted"
                   />
                 </div>
               </div>
@@ -3191,7 +3191,7 @@ function AdminDashboardContent() {
                     value={addCustomerData.email} 
                     onChange={(e) => setAddCustomerData({ ...addCustomerData, email: e.target.value })}
                     required
-                    className="bg-white/70 border-line text-ink placeholder:text-muted"
+                    className="bg-white/[.06] border-line text-ink placeholder:text-muted"
                   />
                 </div>
                 <div>
@@ -3201,7 +3201,7 @@ function AdminDashboardContent() {
                     placeholder="Enter customer phone" 
                     value={addCustomerData.phone} 
                     onChange={(e) => setAddCustomerData({ ...addCustomerData, phone: e.target.value })}
-                    className="bg-white/70 border-line text-ink placeholder:text-muted"
+                    className="bg-white/[.06] border-line text-ink placeholder:text-muted"
                   />
                 </div>
               </div>
@@ -3217,10 +3217,10 @@ function AdminDashboardContent() {
                   <div>
                     <Label className="text-ink">Package *</Label>
                     <Select value={addPackageId} onValueChange={(v) => { setAddPackageId(v); const pk = offlinePkgs.find((x: any) => x.id === v); if (pk) { setAddPackageMonths(String(pk.months)); setAddPackagePrice(String(pk.price)) } }}>
-                      <SelectTrigger className="bg-white/70 border-line text-ink"><SelectValue placeholder="Pick a package" /></SelectTrigger>
+                      <SelectTrigger className="bg-white/[.06] border-line text-ink"><SelectValue placeholder="Pick a package" /></SelectTrigger>
                       <SelectContent className="glass-pop">
                         {offlinePkgs.map((pk: any) => (
-                          <SelectItem key={pk.id} value={pk.id} className="text-ink hover:bg-black/5">{pk.name} — {pk.months}mo · £{pk.price} cash</SelectItem>
+                          <SelectItem key={pk.id} value={pk.id} className="text-ink hover:bg-white/10">{pk.name} — {pk.months}mo · £{pk.price} cash</SelectItem>
                         ))}
                         {offlinePkgs.length === 0 && <SelectItem value="_none" disabled className="text-muted">No packages — create one in Package Management</SelectItem>}
                       </SelectContent>
@@ -3228,21 +3228,21 @@ function AdminDashboardContent() {
                   </div>
                   <div>
                     <Label className="text-ink">Package start date *</Label>
-                    <Input type="date" value={addPackageStart} onChange={(e) => setAddPackageStart(e.target.value)} className="bg-white/70 border-line text-ink [color-scheme:dark]" />
+                    <Input type="date" value={addPackageStart} onChange={(e) => setAddPackageStart(e.target.value)} className="bg-white/[.06] border-line text-ink [color-scheme:dark]" />
                     <p className="text-xs text-muted mt-1">Paid in cash at the desk — no Stripe, no billing.</p>
                   </div>
                   <div>
                     <Label className="text-ink">Months</Label>
-                    <Input type="number" min={1} max={24} value={addPackageMonths} onChange={(e) => setAddPackageMonths(e.target.value)} className="bg-white/70 border-line text-ink" />
+                    <Input type="number" min={1} max={24} value={addPackageMonths} onChange={(e) => setAddPackageMonths(e.target.value)} className="bg-white/[.06] border-line text-ink" />
                     <p className="text-xs text-muted mt-1">Defaults to the package; change it for a bespoke deal.</p>
                   </div>
                   <div>
                     <Label className="text-ink">Price (£)</Label>
-                    <Input type="number" min={0} step="0.01" value={addPackagePrice} onChange={(e) => setAddPackagePrice(e.target.value)} className="bg-white/70 border-line text-ink" />
+                    <Input type="number" min={0} step="0.01" value={addPackagePrice} onChange={(e) => setAddPackagePrice(e.target.value)} className="bg-white/[.06] border-line text-ink" />
                   </div>
                   <div>
                     <Label className="text-ink">Cash taken (£, optional)</Label>
-                    <Input type="number" min={0} step="0.01" value={addPackageCash} onChange={(e) => setAddPackageCash(e.target.value)} className="bg-white/70 border-line text-ink" />
+                    <Input type="number" min={0} step="0.01" value={addPackageCash} onChange={(e) => setAddPackageCash(e.target.value)} className="bg-white/[.06] border-line text-ink" />
                   </div>
                 </div>
               )}
@@ -3250,16 +3250,16 @@ function AdminDashboardContent() {
                 <div>
                   <Label htmlFor="add-membership" className="text-ink">Membership Type *</Label>
                   <Select value={addCustomerData.membershipType} onValueChange={(value) => setAddCustomerData({ ...addCustomerData, membershipType: value })}>
-                    <SelectTrigger id="add-membership" className="bg-white/70 border-line text-ink">
+                    <SelectTrigger id="add-membership" className="bg-white/[.06] border-line text-ink">
                       <SelectValue placeholder="Select membership type" className="text-muted" />
                     </SelectTrigger>
                     <SelectContent className="glass-pop">
-                                        <SelectItem value="FULL_ADULT" className="text-ink hover:bg-black/5">Full Adult Membership</SelectItem>
-                  <SelectItem value="WEEKEND_ADULT" className="text-ink hover:bg-black/5">Weekend Only Membership</SelectItem>
-                  <SelectItem value="KIDS_UNLIMITED_UNDER14" className="text-ink hover:bg-black/5">Kids Unlimited (Under 14s)</SelectItem>
-                  <SelectItem value="KIDS_WEEKEND_UNDER14" className="text-ink hover:bg-black/5">Kids Weekend (Under 14s)</SelectItem>
-                  <SelectItem value="MASTERS" className="text-ink hover:bg-black/5">Masters Program (30+)</SelectItem>
-                  <SelectItem value="WOMENS_CLASSES" className="text-ink hover:bg-black/5">Women's Classes</SelectItem>
+                                        <SelectItem value="FULL_ADULT" className="text-ink hover:bg-white/10">Full Adult Membership</SelectItem>
+                  <SelectItem value="WEEKEND_ADULT" className="text-ink hover:bg-white/10">Weekend Only Membership</SelectItem>
+                  <SelectItem value="KIDS_UNLIMITED_UNDER14" className="text-ink hover:bg-white/10">Kids Unlimited (Under 14s)</SelectItem>
+                  <SelectItem value="KIDS_WEEKEND_UNDER14" className="text-ink hover:bg-white/10">Kids Weekend (Under 14s)</SelectItem>
+                  <SelectItem value="MASTERS" className="text-ink hover:bg-white/10">Masters Program (30+)</SelectItem>
+                  <SelectItem value="WOMENS_CLASSES" className="text-ink hover:bg-white/10">Women's Classes</SelectItem>
                     </SelectContent>
                   </Select>
                 </div>
@@ -3273,7 +3273,7 @@ function AdminDashboardContent() {
                     value={addCustomerData.customPrice} 
                     onChange={(e) => setAddCustomerData({ ...addCustomerData, customPrice: e.target.value })}
                     required={addBillingMode === 'stripe'}
-                    className="bg-white/70 border-line text-ink placeholder:text-muted"
+                    className="bg-white/[.06] border-line text-ink placeholder:text-muted"
                   />
                 </div>
               </div>)}
@@ -3284,7 +3284,7 @@ function AdminDashboardContent() {
                     value={addCustomerData.startDate ? addCustomerData.startDate.substring(0, 7) : ''} 
                     onValueChange={(value) => setAddCustomerData({ ...addCustomerData, startDate: value + '-01' })}
                   >
-                    <SelectTrigger id="add-startDate" className="bg-white/70 border-line text-ink">
+                    <SelectTrigger id="add-startDate" className="bg-white/[.06] border-line text-ink">
                       <SelectValue placeholder="Select start month" className="text-muted" />
                     </SelectTrigger>
                     <SelectContent className="glass-pop">
@@ -3299,7 +3299,7 @@ function AdminDashboardContent() {
                             month: 'long' 
                           })
                           months.push(
-                            <SelectItem key={yearMonth} value={yearMonth} className="text-ink hover:bg-black/5">
+                            <SelectItem key={yearMonth} value={yearMonth} className="text-ink hover:bg-white/10">
                               {displayText}
                             </SelectItem>
                           )
@@ -3319,7 +3319,7 @@ function AdminDashboardContent() {
                     type="date"
                     value={addCustomerData.dateOfBirth} 
                     onChange={(e) => setAddCustomerData({ ...addCustomerData, dateOfBirth: e.target.value })}
-                    className="bg-white/70 border-line text-ink"
+                    className="bg-white/[.06] border-line text-ink"
                   />
                 </div>
               </div>
@@ -3333,7 +3333,7 @@ function AdminDashboardContent() {
                       placeholder="Contact name" 
                       value={addCustomerData.emergencyContact.name} 
                       onChange={(e) => setAddCustomerData({ ...addCustomerData, emergencyContact: { ...addCustomerData.emergencyContact, name: e.target.value } })}
-                      className="bg-white/70 border-line text-ink placeholder:text-muted"
+                      className="bg-white/[.06] border-line text-ink placeholder:text-muted"
                     />
                   </div>
                   <div>
@@ -3343,7 +3343,7 @@ function AdminDashboardContent() {
                       placeholder="Contact phone" 
                       value={addCustomerData.emergencyContact.phone} 
                       onChange={(e) => setAddCustomerData({ ...addCustomerData, emergencyContact: { ...addCustomerData.emergencyContact, phone: e.target.value } })}
-                      className="bg-white/70 border-line text-ink placeholder:text-muted"
+                      className="bg-white/[.06] border-line text-ink placeholder:text-muted"
                     />
                   </div>
                   <div>
@@ -3353,15 +3353,15 @@ function AdminDashboardContent() {
                       placeholder="e.g. Parent" 
                       value={addCustomerData.emergencyContact.relationship} 
                       onChange={(e) => setAddCustomerData({ ...addCustomerData, emergencyContact: { ...addCustomerData.emergencyContact, relationship: e.target.value } })}
-                      className="bg-white/70 border-line text-ink placeholder:text-muted"
+                      className="bg-white/[.06] border-line text-ink placeholder:text-muted"
                     />
                   </div>
                 </div>
               </div>
             </form>
             <div className="flex justify-end mt-6 gap-2 border-t border-line pt-4">
-              <Button variant="outline" onClick={() => setShowAddCustomer(false)} className="border-line text-ink hover:bg-black/5">Cancel</Button>
-              <Button onClick={handleAddCustomer} disabled={addCustomerLoading} className="bg-ink text-white hover:bg-ink/90">
+              <Button variant="outline" onClick={() => setShowAddCustomer(false)} className="border-line text-ink hover:bg-white/10">Cancel</Button>
+              <Button onClick={handleAddCustomer} disabled={addCustomerLoading} className="bg-ink text-onink hover:bg-ink/90">
                 {addCustomerLoading ? 'Creating...' : 'Create & Setup Payment'}
               </Button>
             </div>
@@ -3371,7 +3371,7 @@ function AdminDashboardContent() {
 
       {/* Payment Modal */}
       {showPaymentModal && paymentClientSecret && createdSubscriptionId && (
-        <div className="fixed inset-0 bg-white/70 backdrop-blur-sm flex items-center justify-center z-50">
+        <div className="fixed inset-0 bg-white/[.06] backdrop-blur-sm flex items-center justify-center z-50">
           <div className="glass-strong p-6 rounded-2xl shadow-glass max-w-md w-full mx-4 max-h-[90vh] overflow-y-auto">
             <h3 className="text-xl font-bold mb-4 text-ink">Setup Payment Method</h3>
             <p className="text-sm text-ink2 mb-4">
@@ -3407,7 +3407,7 @@ function AdminDashboardContent() {
 
       {/* 🚀 NEW: Membership Action Modal */}
       {showMembershipActionModal && membershipAction && selectedCustomer && (
-        <div className="fixed inset-0 bg-white/70 backdrop-blur-sm flex items-center justify-center z-50">
+        <div className="fixed inset-0 bg-white/[.06] backdrop-blur-sm flex items-center justify-center z-50">
           <div className="glass-strong p-6 rounded-2xl shadow-glass max-w-md w-full mx-4 max-h-[90vh] overflow-y-auto">
             <h3 className="text-xl font-bold mb-4 text-ink">
               {membershipAction === 'pause' && 'Pause Membership'}
@@ -3455,13 +3455,13 @@ function AdminDashboardContent() {
                   <>
                 <Label htmlFor="pauseBehavior" className="text-ink mb-2 block">Pause Behavior</Label>
                 <Select value={pauseBehavior} onValueChange={(value: any) => setPauseBehavior(value)}>
-                  <SelectTrigger className="bg-white/70 border-line text-ink">
+                  <SelectTrigger className="bg-white/[.06] border-line text-ink">
                     <SelectValue />
                   </SelectTrigger>
                   <SelectContent className="glass-pop">
-                    <SelectItem value="void" className="text-ink hover:bg-black/5">Void invoices (recommended)</SelectItem>
-                    <SelectItem value="keep_as_draft" className="text-ink hover:bg-black/5">Keep as draft</SelectItem>
-                    <SelectItem value="mark_uncollectible" className="text-ink hover:bg-black/5">Mark uncollectible</SelectItem>
+                    <SelectItem value="void" className="text-ink hover:bg-white/10">Void invoices (recommended)</SelectItem>
+                    <SelectItem value="keep_as_draft" className="text-ink hover:bg-white/10">Keep as draft</SelectItem>
+                    <SelectItem value="mark_uncollectible" className="text-ink hover:bg-white/10">Mark uncollectible</SelectItem>
                   </SelectContent>
                 </Select>
                 <p className="text-xs text-muted mt-1">
@@ -3484,7 +3484,7 @@ function AdminDashboardContent() {
                     placeholder="0 = no charge (goodwill rest of month)"
                     value={reactivateProrateAmount}
                     onChange={(e) => setReactivateProrateAmount(e.target.value)}
-                    className="w-full p-3 bg-white/70 border border-line rounded text-ink placeholder:text-muted"
+                    className="w-full p-3 bg-white/[.06] border border-line rounded text-ink placeholder:text-muted"
                   />
                   <p className="text-xs text-muted mt-1">
                     Leave blank or 0 to skip the prorate charge. Any amount entered is charged to the saved card immediately.
@@ -3497,14 +3497,14 @@ function AdminDashboardContent() {
                     type="date"
                     value={reactivateTrialEnd}
                     onChange={(e) => setReactivateTrialEnd(e.target.value)}
-                    className="w-full p-3 bg-white/70 border border-line rounded text-ink"
+                    className="w-full p-3 bg-white/[.06] border border-line rounded text-ink"
                   />
                   <p className="text-xs text-muted mt-1">
                     The first full monthly charge will hit on this date. Defaults to the 1st of next month.
                   </p>
                 </div>
                 <div className="bg-blue-500/10 border border-blue-500/20 p-3 rounded-2xl mb-4">
-                  <p className="text-blue-700 text-xs">
+                  <p className="text-blue-400 text-xs">
                     A new Stripe subscription will be created on the existing customer (the old cancelled one stays cancelled in Stripe — that's how Stripe works). The customer's saved card will be used.
                   </p>
                 </div>
@@ -3515,12 +3515,12 @@ function AdminDashboardContent() {
               <div className="mb-4">
                 <Label htmlFor="cancelationType" className="text-ink mb-2 block">Cancellation Type</Label>
                 <Select value={cancelationType} onValueChange={(value: any) => setCancelationType(value)}>
-                  <SelectTrigger className="bg-white/70 border-line text-ink">
+                  <SelectTrigger className="bg-white/[.06] border-line text-ink">
                     <SelectValue />
                   </SelectTrigger>
                   <SelectContent className="glass-pop">
-                    <SelectItem value="end_of_period" className="text-ink hover:bg-black/5">End of billing period (recommended)</SelectItem>
-                    <SelectItem value="immediate" className="text-ink hover:bg-black/5">Immediate cancellation</SelectItem>
+                    <SelectItem value="end_of_period" className="text-ink hover:bg-white/10">End of billing period (recommended)</SelectItem>
+                    <SelectItem value="immediate" className="text-ink hover:bg-white/10">Immediate cancellation</SelectItem>
                   </SelectContent>
                 </Select>
                 <p className="text-xs text-muted mt-1">
@@ -3533,14 +3533,14 @@ function AdminDashboardContent() {
 
             <div className="mb-4">
               <Label htmlFor="membershipReason" className="text-ink mb-2 block">
-                Reason <span className="text-red-700">*</span>
+                Reason <span className="text-red-400">*</span>
               </Label>
               <textarea
                 id="membershipReason"
                 placeholder={`Why are you ${membershipAction === 'cancel' ? 'cancelling' : membershipAction === 'pause' ? 'pausing' : membershipAction === 'reactivate' ? 'reactivating' : 'resuming'} this membership?`}
                 value={membershipActionReason}
                 onChange={(e) => setMembershipActionReason(e.target.value)}
-                className="w-full p-3 bg-white/70 border border-line rounded text-ink placeholder:text-muted min-h-[80px]"
+                className="w-full p-3 bg-white/[.06] border border-line rounded text-ink placeholder:text-muted min-h-[80px]"
                 maxLength={500}
               />
               <p className="text-xs text-muted mt-1">
@@ -3550,8 +3550,8 @@ function AdminDashboardContent() {
 
             {membershipAction === 'cancel' && cancelationType === 'immediate' && (
               <div className="bg-red-500/10 border border-red-500/20 p-3 rounded-2xl mb-4">
-                <p className="text-red-700 text-sm font-medium">⚠️ Warning: Immediate Cancellation</p>
-                <p className="text-red-700/80 text-xs mt-1">
+                <p className="text-red-400 text-sm font-medium">⚠️ Warning: Immediate Cancellation</p>
+                <p className="text-red-400/80 text-xs mt-1">
                   Cancels the subscription now and removes access. Nothing is refunded or credited automatically.
                   If money should go back, use the Refund button on the payment afterwards.
                 </p>
@@ -3562,7 +3562,7 @@ function AdminDashboardContent() {
               <Button
                 onClick={() => setShowMembershipActionModal(false)}
                 variant="outline"
-                className="flex-1 border-line text-ink hover:bg-black/5"
+                className="flex-1 border-line text-ink hover:bg-white/10"
                 disabled={membershipActionLoading}
               >
                 Cancel
@@ -3596,7 +3596,7 @@ function AdminDashboardContent() {
       )}
 
       {photoLightbox && summaryPhoto && (
-        <div className="fixed inset-0 z-[60] bg-white/70 grid place-items-center p-6 cursor-zoom-out" onClick={() => setPhotoLightbox(false)}>
+        <div className="fixed inset-0 z-[60] bg-white/[.06] grid place-items-center p-6 cursor-zoom-out" onClick={() => setPhotoLightbox(false)}>
           <img src={summaryPhoto} alt="" className="max-h-[80vh] max-w-[80vw] rounded-2xl shadow-glass-lg" />
         </div>
       )}
@@ -3606,18 +3606,18 @@ function AdminDashboardContent() {
       )}
       {/* Inline field edit */}
       {editField && selectedCustomer && (
-        <div className="fixed inset-0 z-[60] bg-white/70 flex items-center justify-center p-4">
+        <div className="fixed inset-0 z-[60] bg-white/[.06] flex items-center justify-center p-4">
           <div className="bg-ink border border-line rounded-2xl max-w-xs w-full p-5">
             <h3 className="text-ink font-semibold mb-3">Edit {editField.label}</h3>
             {editField.key === 'name' ? (
               <div className="space-y-2 mb-4">
-                <input value={editField.v1} onChange={e => setEditField({ ...editField, v1: e.target.value })} placeholder="First name" className="w-full p-2.5 bg-white/70 border border-line rounded text-ink" autoFocus />
-                <input value={editField.v2 || ''} onChange={e => setEditField({ ...editField, v2: e.target.value })} placeholder="Last name" className="w-full p-2.5 bg-white/70 border border-line rounded text-ink" />
+                <input value={editField.v1} onChange={e => setEditField({ ...editField, v1: e.target.value })} placeholder="First name" className="w-full p-2.5 bg-white/[.06] border border-line rounded text-ink" autoFocus />
+                <input value={editField.v2 || ''} onChange={e => setEditField({ ...editField, v2: e.target.value })} placeholder="Last name" className="w-full p-2.5 bg-white/[.06] border border-line rounded text-ink" />
               </div>
             ) : (
               <input type={editField.type || 'text'} value={editField.v1} onChange={e => setEditField({ ...editField, v1: e.target.value })}
                 onKeyDown={e => { if (e.key === 'Enter') saveEditField() }}
-                className="w-full mb-4 p-2.5 bg-white/70 border border-line rounded text-ink [color-scheme:dark]" autoFocus />
+                className="w-full mb-4 p-2.5 bg-white/[.06] border border-line rounded text-ink [color-scheme:dark]" autoFocus />
             )}
             <div className="flex gap-2">
               <Button variant="outline" className="flex-1 border-line text-ink" onClick={() => setEditField(null)}>Cancel</Button>
@@ -3628,16 +3628,16 @@ function AdminDashboardContent() {
       )}
       {/* Extend Pause Modal */}
       {showExtendPause && selectedCustomer && (
-        <div className="fixed inset-0 z-50 bg-white/70 flex items-center justify-center p-4">
+        <div className="fixed inset-0 z-50 bg-white/[.06] flex items-center justify-center p-4">
           <div className="bg-ink border border-line rounded-2xl max-w-sm w-full p-6 max-h-[90vh] overflow-y-auto">
             <h3 className="text-ink text-lg font-semibold">Extend pause</h3>
             <p className="text-muted text-sm mt-1 mb-4">{selectedCustomer.name} stays paused (no billing) until this date. First charge is the day after. Max 3 months total.</p>
             <Label className="text-ink mb-1.5 block">Paused until (inclusive)</Label>
             <input type="date" value={extendPauseDate} onChange={e => setExtendPauseDate(e.target.value)}
-              className="w-full mb-4 p-3 bg-white/70 border border-line rounded text-ink [color-scheme:dark]" />
+              className="w-full mb-4 p-3 bg-white/[.06] border border-line rounded text-ink [color-scheme:dark]" />
             <Label className="text-ink mb-1.5 block">Reason</Label>
             <input value={extendPauseReason} onChange={e => setExtendPauseReason(e.target.value)} placeholder="e.g. Family away until September"
-              className="w-full mb-5 p-3 bg-white/70 border border-line rounded text-ink placeholder:text-ink/45" />
+              className="w-full mb-5 p-3 bg-white/[.06] border border-line rounded text-ink placeholder:text-ink/45" />
             <div className="flex gap-2">
               <Button variant="outline" className="flex-1 border-line text-ink" onClick={() => setShowExtendPause(false)}>Cancel</Button>
               <Button className="flex-1 bg-yellow-600 hover:bg-yellow-500" disabled={extendPauseBusy || !extendPauseDate || extendPauseReason.trim().length < 3}
@@ -3661,11 +3661,11 @@ function AdminDashboardContent() {
       )}
       {/* 🚀 NEW: Change Plan (Admin) Modal */}
       {showChangePlanModal && selectedCustomer && (
-        <div className="fixed inset-0 bg-white/70 backdrop-blur-sm flex items-center justify-center z-50">
+        <div className="fixed inset-0 bg-white/[.06] backdrop-blur-sm flex items-center justify-center z-50">
           <div className="glass-strong p-6 rounded-2xl shadow-glass max-w-lg w-full mx-4 max-h-[90vh] overflow-y-auto">
             <h3 className="text-xl font-bold mb-4 text-ink">Change Customer Plan</h3>
             <div className="space-y-4">
-              <div className="bg-white/70 border border-line p-3 rounded">
+              <div className="bg-white/[.06] border border-line p-3 rounded">
                 <p className="text-sm text-ink/80"><strong>Customer:</strong> {selectedCustomer.name}</p>
                 <p className="text-sm text-ink/80"><strong>Current Plan:</strong> {selectedCustomer.membershipType}</p>
                 <p className="text-sm text-ink/80"><strong>Next Billing:</strong> {(selectedCustomer as any).packageEnd ? '— (cash package)' : new Date(selectedCustomer.nextBilling).toLocaleDateString()}</p>
@@ -3673,7 +3673,7 @@ function AdminDashboardContent() {
               <div>
                 <Label className="text-ink mb-2 block">New Plan</Label>
                 <Select value={newPlanKey} onValueChange={setNewPlanKey}>
-                  <SelectTrigger className="bg-white/70 border-line text-ink">
+                  <SelectTrigger className="bg-white/[.06] border-line text-ink">
                     <SelectValue />
                   </SelectTrigger>
                   <SelectContent className="glass-pop max-h-[300px]">
@@ -3681,13 +3681,13 @@ function AdminDashboardContent() {
                       <SelectItem value="_loading" disabled className="text-muted">Loading plans...</SelectItem>
                     ) : availablePlans.length > 0 ? (
                       availablePlans.map((plan) => (
-                        <SelectItem key={plan.key} value={plan.key} className="text-ink hover:bg-black/5">
+                        <SelectItem key={plan.key} value={plan.key} className="text-ink hover:bg-white/10">
                           {plan.displayName} (£{plan.monthlyPrice}/mo){plan.migrationOnly ? ' [Migration]' : ''}
                         </SelectItem>
                       ))
                     ) : (
                       Object.entries(MEMBERSHIP_PLANS).map(([key, plan]) => (
-                        <SelectItem key={key} value={key} className="text-ink hover:bg-black/5">
+                        <SelectItem key={key} value={key} className="text-ink hover:bg-white/10">
                           {plan.displayName} (£{plan.monthlyPrice}/mo)
                         </SelectItem>
                       ))
@@ -3780,7 +3780,7 @@ function AdminDashboardContent() {
         </DialogDescription>
       </DialogHeader>
       <div className="space-y-4">
-        <div className="border border-line rounded-2xl p-4 bg-white/70">
+        <div className="border border-line rounded-2xl p-4 bg-white/[.06]">
           <p className="font-semibold text-ink">Mark Paid</p>
           <p className="text-sm text-ink2">
             You collected payment outside Stripe (cash/bank transfer). This marks the invoice paid so the member stays active and future renewals continue.
@@ -3789,12 +3789,12 @@ function AdminDashboardContent() {
             {resolveLoadingAction === 'mark' ? 'Processing…' : 'Mark as Paid'}
           </Button>
         </div>
-        <div className="border border-line rounded-2xl p-4 bg-white/70">
+        <div className="border border-line rounded-2xl p-4 bg-white/[.06]">
           <p className="font-semibold text-ink">Void / Forgive</p>
           <p className="text-sm text-ink2">
             Stop Stripe retries for this invoice (member not paying / admin error). The subscription remains active, so the next month will still bill unless you cancel it.
           </p>
-          <Button variant="outline" className="mt-3 w-full border-ink/30 text-red-700 hover:bg-black/5" disabled={resolveLoading} onClick={handleVoidInvoice}>
+          <Button variant="outline" className="mt-3 w-full border-ink/30 text-red-400 hover:bg-white/10" disabled={resolveLoading} onClick={handleVoidInvoice}>
             {resolveLoadingAction === 'void' ? 'Processing…' : 'Void Invoice'}
           </Button>
         </div>
@@ -3887,19 +3887,19 @@ function AdminSetupForm({ subscriptionId, onSuccess, onError }: { subscriptionId
 
   return (
     <form onSubmit={handleSubmit} className="space-y-4">
-      <div className="bg-white/70 border border-line p-4 rounded-2xl">
+      <div className="bg-white/[.06] border border-line p-4 rounded-2xl">
         <PaymentElement />
       </div>
       {error && (
         <Alert variant="destructive" className="border-red-500/20 bg-red-500/10">
-          <AlertDescription className="text-red-700">{error}</AlertDescription>
+          <AlertDescription className="text-red-400">{error}</AlertDescription>
         </Alert>
       )}
       <div className="space-y-2">
-        <Button type="submit" disabled={!stripe || isProcessing} className="w-full bg-ink text-white hover:bg-ink/90">
+        <Button type="submit" disabled={!stripe || isProcessing} className="w-full bg-ink text-onink hover:bg-ink/90">
           {isProcessing ? 'Processing…' : 'Complete Payment Setup'}
         </Button>
-        <Button type="button" variant="outline" onClick={() => window.history.back()} className="w-full border-line text-ink hover:bg-black/5">
+        <Button type="button" variant="outline" onClick={() => window.history.back()} className="w-full border-line text-ink hover:bg-white/10">
           Cancel
         </Button>
       </div>
@@ -3944,10 +3944,10 @@ function AdminPMForm({ onFinalize, onError }: { onFinalize: (setupIntentId: stri
 
   return (
     <form onSubmit={handleSubmit} className="space-y-4">
-      <div className="bg-white/70 border border-line p-4 rounded-2xl">
+      <div className="bg-white/[.06] border border-line p-4 rounded-2xl">
         <PaymentElement />
       </div>
-      {error && <div className="text-red-700 text-xs">{error}</div>}
+      {error && <div className="text-red-400 text-xs">{error}</div>}
       <Button type="submit" disabled={!stripe || isProcessing} className="w-full bg-purple-600 text-white hover:bg-purple-700">
         {isProcessing ? 'Processing…' : 'Save Payment Method'}
       </Button>

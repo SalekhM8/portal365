@@ -13,7 +13,7 @@ const DialogPortal = DialogPrimitive.Portal
 const DialogOverlay = ({ className, ...props }: DialogPrimitive.DialogOverlayProps) => (
   <DialogPrimitive.Overlay
     className={cn(
-      "fixed inset-0 z-50 bg-black/20 backdrop-blur-sm data-[state=open]:animate-fade-in",
+      "fixed inset-0 z-50 bg-black/60 backdrop-blur-sm data-[state=open]:animate-fade-in",
       className
     )}
     {...props}
@@ -31,7 +31,7 @@ const DialogContent = ({ className, children, ...props }: DialogPrimitive.Dialog
       {...props}
     >
       {children}
-      <DialogPrimitive.Close className="absolute right-4 top-4 grid h-8 w-8 place-items-center rounded-full bg-black/5 text-ink2 hover:bg-black/10 hover:text-ink focus:outline-none focus-visible:ring-[3px] focus-visible:ring-aura/30 disabled:pointer-events-none">
+      <DialogPrimitive.Close className="absolute right-4 top-4 grid h-8 w-8 place-items-center rounded-full bg-white/10 text-ink2 hover:bg-white/15 hover:text-ink focus:outline-none focus-visible:ring-[3px] focus-visible:ring-aura/30 disabled:pointer-events-none">
         <X className="h-4 w-4" />
         <span className="sr-only">Close</span>
       </DialogPrimitive.Close>

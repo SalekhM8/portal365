@@ -47,7 +47,7 @@ export default function Home() {
   const fromPrice = allPlans.length ? Math.min(...allPlans.map((p: any) => Number(p.monthlyPrice) || Infinity)) : 25
 
   return (
-    <div className="min-h-screen bg-white text-ink">
+    <div className="min-h-screen bg-canvas text-ink">
       {/* Floating glass nav */}
       <header className="sticky top-3 z-50 px-3 sm:px-6">
         <nav className="glass mx-auto flex h-14 max-w-6xl items-center justify-between rounded-full pl-3 pr-2 sm:h-16 sm:pl-5">
@@ -70,10 +70,10 @@ export default function Home() {
         </nav>
         {mobileMenuOpen && (
           <div className="glass mx-auto mt-2 flex max-w-6xl animate-rise flex-col gap-1 rounded-3xl p-2 sm:hidden">
-            <a href="#programmes" onClick={() => setMobileMenuOpen(false)} className="rounded-2xl px-4 py-3 text-sm font-medium hover:bg-black/5">Programmes</a>
-            <a href="#plans" onClick={() => setMobileMenuOpen(false)} className="rounded-2xl px-4 py-3 text-sm font-medium hover:bg-black/5">Memberships</a>
-            <button type="button" onClick={() => { setMobileMenuOpen(false); setTimetableOpen(true) }} className="rounded-2xl px-4 py-3 text-left text-sm font-medium hover:bg-black/5">Timetable</button>
-            <Link href="/auth/signin" className="rounded-2xl px-4 py-3 text-sm font-medium hover:bg-black/5">Log in</Link>
+            <a href="#programmes" onClick={() => setMobileMenuOpen(false)} className="rounded-2xl px-4 py-3 text-sm font-medium hover:bg-white/10">Programmes</a>
+            <a href="#plans" onClick={() => setMobileMenuOpen(false)} className="rounded-2xl px-4 py-3 text-sm font-medium hover:bg-white/10">Memberships</a>
+            <button type="button" onClick={() => { setMobileMenuOpen(false); setTimetableOpen(true) }} className="rounded-2xl px-4 py-3 text-left text-sm font-medium hover:bg-white/10">Timetable</button>
+            <Link href="/auth/signin" className="rounded-2xl px-4 py-3 text-sm font-medium hover:bg-white/10">Log in</Link>
           </div>
         )}
       </header>
@@ -97,14 +97,14 @@ export default function Home() {
 
       {/* Black poster block — the inverted panel. No photo needed, type does the work. */}
       <section className="px-3 sm:px-6">
-        <div className="relative mx-auto max-w-[1392px] overflow-hidden rounded-[2rem] bg-ink px-6 py-20 text-white sm:px-14 sm:py-28">
+        <div className="relative mx-auto max-w-[1392px] overflow-hidden rounded-[2rem] bg-ink px-6 py-20 text-onink sm:px-14 sm:py-28">
           <div aria-hidden="true" className="absolute right-[-6%] top-[-10%] h-[70%] w-[38%] -skew-x-[20deg] bg-aura" />
           <p className="font-display text-[22vw] font-extrabold uppercase leading-[.85] tracking-[-.05em] text-white sm:text-[12rem]">Aura</p>
           <p className="mt-2 max-w-md text-base text-white/80 sm:text-lg">A collaboration by friends to spread the martial arts lifestyle in the community. One of the UK's top martial arts facilities.</p>
-          <div className="glass mt-10 inline-flex flex-wrap gap-8 rounded-3xl px-6 py-5 text-ink">
-            <div><div className="font-display text-4xl font-extrabold tracking-tight">900+</div><div className="mt-1 text-xs text-ink2">active members</div></div>
-            <div><div className="font-display text-4xl font-extrabold tracking-tight">7 days</div><div className="mt-1 text-xs text-ink2">classes every week</div></div>
-            <div><div className="font-display text-4xl font-extrabold tracking-tight">Ages 4+</div><div className="mt-1 text-xs text-ink2">kids to masters</div></div>
+          <div className="mt-10 inline-flex flex-wrap gap-8 rounded-3xl bg-black/[.06] px-6 py-5 text-onink shadow-[0_0_0_1px_rgba(0,0,0,.08)]">
+            <div><div className="font-display text-4xl font-extrabold tracking-tight">900+</div><div className="mt-1 text-xs text-onink/70">active members</div></div>
+            <div><div className="font-display text-4xl font-extrabold tracking-tight">7 days</div><div className="mt-1 text-xs text-onink/70">classes every week</div></div>
+            <div><div className="font-display text-4xl font-extrabold tracking-tight">Ages 4+</div><div className="mt-1 text-xs text-onink/70">kids to masters</div></div>
           </div>
         </div>
       </section>
@@ -126,7 +126,7 @@ export default function Home() {
               <div id={b.id === 'aura_mma' ? 'plans' : undefined} className="mt-2 space-y-2 scroll-mt-28">
                 <h4 className="text-xs font-semibold uppercase tracking-[.14em] text-muted">Memberships</h4>
                 {(plansByBusiness[b.id] || []).map((p: any) => (
-                  <Link key={p.key} href={`/register/details?business=${b.id}&plan=${p.key}`} className="group flex items-center justify-between rounded-2xl bg-white px-4 py-3.5 shadow-[0_0_0_1px_rgba(0,0,0,.06)] transition-all duration-180 ease-apple hover:-translate-y-[1px] hover:shadow-lift">
+                  <Link key={p.key} href={`/register/details?business=${b.id}&plan=${p.key}`} className="group flex items-center justify-between rounded-2xl bg-surface px-4 py-3.5 shadow-[0_0_0_1px_rgba(255,255,255,.14)] transition-all duration-180 ease-apple hover:-translate-y-[1px] hover:shadow-lift">
                     <span className="font-medium">{p.displayName}</span>
                     <span className="flex items-center gap-2 font-display text-lg font-extrabold tracking-tight">
                       £{p.monthlyPrice}<span className="text-sm font-medium text-muted">/mo</span>
@@ -134,7 +134,7 @@ export default function Home() {
                     </span>
                   </Link>
                 ))}
-                {(plansByBusiness[b.id] || []).length === 0 && <div className="rounded-2xl bg-white/70 px-4 py-3 text-sm text-muted">Loading plans…</div>}
+                {(plansByBusiness[b.id] || []).length === 0 && <div className="rounded-2xl bg-white/[.06] px-4 py-3 text-sm text-muted">Loading plans…</div>}
               </div>
               <Button asChild className="mt-1 h-12 w-full text-[15px]"><Link href={`/register?business=${b.id}`}>Join {b.name}<ArrowRight className="h-4 w-4" /></Link></Button>
             </article>
@@ -228,10 +228,10 @@ function TimetableAccordion({ classes }: { classes: any[] }) {
   return (
     <div className="space-y-3">
       {byDay.map(col => (
-        <details key={col.day} className="group rounded-2xl bg-white shadow-[0_0_0_1px_rgba(0,0,0,.06)]">
-          <summary className="list-none cursor-pointer select-none flex items-center justify-between gap-3 rounded-2xl px-3 py-2.5 hover:bg-black/[.03] transition-colors">
+        <details key={col.day} className="group rounded-2xl bg-surface shadow-[0_0_0_1px_rgba(255,255,255,.14)]">
+          <summary className="list-none cursor-pointer select-none flex items-center justify-between gap-3 rounded-2xl px-3 py-2.5 hover:bg-white/10 transition-colors">
             <div className="flex items-center gap-2">
-              <span className="bg-ink text-white text-xs font-semibold px-2.5 py-1 rounded-full">{col.label}</span>
+              <span className="bg-ink text-onink text-xs font-semibold px-2.5 py-1 rounded-full">{col.label}</span>
               <span className="text-xs text-muted">{col.items.length} classes</span>
             </div>
             <span className="text-muted text-xs group-open:rotate-180 transition-transform duration-180">▾</span>
@@ -241,7 +241,7 @@ function TimetableAccordion({ classes }: { classes: any[] }) {
               <div className="text-sm text-muted py-2">No classes</div>
             ) : (
               col.items.map((c: any) => (
-                <div key={c.id} className="rounded-2xl bg-canvas p-3 hover:bg-black/5 transition-colors">
+                <div key={c.id} className="rounded-2xl bg-canvas p-3 hover:bg-white/10 transition-colors">
                   <div className="flex items-start justify-between gap-3">
                     <div className="min-w-0">
                       <div className="font-semibold leading-tight truncate">{c.name}</div>
@@ -252,7 +252,7 @@ function TimetableAccordion({ classes }: { classes: any[] }) {
                   {parseTags(c).length > 0 && (
                     <div className="mt-2 flex flex-wrap gap-1.5">
                       {parseTags(c).map((t: any) => (
-                        <span key={t.key} className={`text-[10px] px-2 py-0.5 rounded-full ${t.variant === 'red' ? 'bg-aura text-white' : 'bg-black/5 text-ink2'}`}>{t.label}</span>
+                        <span key={t.key} className={`text-[10px] px-2 py-0.5 rounded-full ${t.variant === 'red' ? 'bg-aura text-white' : 'bg-white/10 text-ink2'}`}>{t.label}</span>
                       ))}
                     </div>
                   )}
@@ -269,8 +269,8 @@ function TimetableAccordion({ classes }: { classes: any[] }) {
 
 function DayColumn({ label, items, className }: { label: string; items: any[]; className?: string }) {
   return (
-    <div className={`rounded-2xl bg-white shadow-[0_0_0_1px_rgba(0,0,0,.06)] overflow-hidden ${className || ''}`}>
-      <div className="bg-ink text-white px-3 py-2 font-semibold text-sm sticky top-0 z-10">{label}</div>
+    <div className={`rounded-2xl bg-surface shadow-[0_0_0_1px_rgba(255,255,255,.14)] overflow-hidden ${className || ''}`}>
+      <div className="bg-ink text-onink px-3 py-2 font-semibold text-sm sticky top-0 z-10">{label}</div>
       <div className="divide-y divide-line">
         {items.length === 0 ? (
           <div className="p-4 text-sm text-muted">No classes</div>
@@ -285,7 +285,7 @@ function DayColumn({ label, items, className }: { label: string; items: any[]; c
 function ClassCard({ c }: { c: any }) {
   const tags = parseTags(c);
   return (
-    <div className="p-3 hover:bg-black/[.03] transition-colors">
+    <div className="p-3 hover:bg-white/10 transition-colors">
       <div className="flex items-center justify-between gap-3">
         <div className="font-medium leading-tight truncate">{c.name}</div>
         <span className="bg-aura text-white text-[10px] px-2 py-0.5 rounded-full whitespace-nowrap">{c.startTime}–{c.endTime}</span>
@@ -298,7 +298,7 @@ function ClassCard({ c }: { c: any }) {
       {tags.length > 0 && (
         <div className="mt-2 flex flex-wrap gap-1.5">
           {tags.map((t: any) => (
-            <span key={t.key} className={`text-[10px] px-2 py-0.5 rounded-full ${t.variant === 'red' ? 'bg-aura text-white' : 'bg-black/5 text-ink2'}`}>{t.label}</span>
+            <span key={t.key} className={`text-[10px] px-2 py-0.5 rounded-full ${t.variant === 'red' ? 'bg-aura text-white' : 'bg-white/10 text-ink2'}`}>{t.label}</span>
           ))}
         </div>
       )}
@@ -320,7 +320,7 @@ function LegendBar() {
       <div className="flex flex-wrap gap-2 items-center">
         {items.map(i => (
           <div key={i.label} className="flex items-center gap-2 text-xs text-ink2">
-            <span className={`text-[10px] px-2 py-0.5 rounded-full ${i.variant === 'red' ? 'bg-aura text-white' : 'bg-black/5 text-ink2'}`}>{i.label}</span>
+            <span className={`text-[10px] px-2 py-0.5 rounded-full ${i.variant === 'red' ? 'bg-aura text-white' : 'bg-white/10 text-ink2'}`}>{i.label}</span>
             <span className="hidden sm:inline">{i.desc}</span>
           </div>
         ))}

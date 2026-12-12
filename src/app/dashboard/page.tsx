@@ -114,8 +114,8 @@ function DashboardContent() {
         <div className="border border-yellow-500/30 bg-yellow-500/10 rounded-2xl p-4">
           <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
             <div>
-              <p className="font-semibold text-yellow-800">Payment required to activate your membership</p>
-              <p className="text-yellow-800/80 text-sm">Complete your initial payment to unlock access. You won’t be charged again until the 1st of next month.</p>
+              <p className="font-semibold text-yellow-400">Payment required to activate your membership</p>
+              <p className="text-yellow-400/80 text-sm">Complete your initial payment to unlock access. You won’t be charged again until the 1st of next month.</p>
             </div>
             <Button
               onClick={async () => {
@@ -148,8 +148,8 @@ function DashboardContent() {
         <div className="border border-red-500/30 bg-red-500/10 rounded-2xl p-4">
           <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
             <div>
-              <p className="font-semibold text-red-800">Membership suspended due to failed payments</p>
-              <p className="text-red-800/80 text-sm">Update your payment method to restore access. Once the overdue invoice is paid, your membership will automatically become active.</p>
+              <p className="font-semibold text-red-400">Membership suspended due to failed payments</p>
+              <p className="text-red-400/80 text-sm">Update your payment method to restore access. Once the overdue invoice is paid, your membership will automatically become active.</p>
             </div>
             <Button
               onClick={() => router.push('/dashboard/payment-methods')}
@@ -161,7 +161,7 @@ function DashboardContent() {
       )}
       {/* Door PIN intro modal */}
       {userData?.pin && userData?.pinAcknowledged === false && !pinDismissed && (
-        <div className="fixed inset-0 z-50 bg-white/70 flex items-center justify-center p-4">
+        <div className="fixed inset-0 z-50 bg-white/[.06] flex items-center justify-center p-4">
           <div className="bg-background border rounded-2xl max-w-sm w-full p-6 text-center shadow-glass-lg">
             <h2 className="text-xl font-bold">Your door check-in PIN</h2>
             <p className="text-sm text-muted-foreground mt-1">Tell reception this PIN when you arrive at the gym.</p>
@@ -371,7 +371,7 @@ function DashboardContent() {
                 <button
                   key={m.id}
                   onClick={() => setSelectedMemberId(m.id)}
-                  className={`px-3 py-1 rounded-full border ${selectedMemberId === m.id ? 'bg-ink text-white' : 'border-line text-ink'}`}
+                  className={`px-3 py-1 rounded-full border ${selectedMemberId === m.id ? 'bg-ink text-onink' : 'border-line text-ink'}`}
                 >
                   {m.name}
                 </button>

@@ -91,15 +91,15 @@ export default function MembershipPage() {
           {currentMembership && (
             <div className="bg-blue-500/10 border border-blue-500/20 p-6 rounded-2xl">
               <div className="flex items-center gap-3 mb-4">
-                <CheckCircle2 className="h-4 w-4 text-blue-700" />
-                <h3 className="font-semibold text-blue-700">Current Plan Benefits</h3>
+                <CheckCircle2 className="h-4 w-4 text-blue-400" />
+                <h3 className="font-semibold text-blue-400">Current Plan Benefits</h3>
               </div>
               <div className="space-y-4">
                 <div>
                   <div className="text-muted text-xs uppercase mb-2">Features</div>
                   {currentMembership.type && MEMBERSHIP_PLANS[currentMembership.type as keyof typeof MEMBERSHIP_PLANS]?.features?.map((feature: string, index: number) => (
                     <div key={index} className="flex items-center gap-2 text-sm text-ink/80">
-                      <CheckCircle2 className="h-4 w-4 text-green-700 flex-shrink-0" />
+                      <CheckCircle2 className="h-4 w-4 text-green-400 flex-shrink-0" />
                       <span>{feature}</span>
                     </div>
                   )) || (
@@ -117,15 +117,15 @@ export default function MembershipPage() {
       </Card>
 
       {/* Contact Notice */}
-      <Card className="border-orange-200">
+      <Card className="border-orange-500/30">
         <CardHeader>
-          <CardTitle className="flex items-center gap-2 text-orange-800">
+          <CardTitle className="flex items-center gap-2 text-orange-400">
             <Phone className="h-5 w-5" />
             Need to Make Changes?
           </CardTitle>
         </CardHeader>
         <CardContent>
-          <p className="text-orange-700">
+          <p className="text-orange-400">
             To change or cancel your membership, please call us at{' '}
             <a href="tel:07825443999" className="font-semibold underline">
               07825 443 999

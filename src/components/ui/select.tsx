@@ -38,11 +38,11 @@ function SelectTrigger({
       data-size={size}
       className={cn(
         // Base styling with much better visibility
-        "flex w-full items-center justify-between gap-2 rounded-2xl border border-black/10 bg-white/70 px-4 py-3 text-sm font-medium transition-all duration-180 ease-apple",
+        "flex w-full items-center justify-between gap-2 rounded-2xl border border-white/15 bg-white/[.06] px-4 py-3 text-sm font-medium transition-all duration-180 ease-apple",
         // Focus states with much better visibility
-        "focus:border-aura focus:ring-[3px] focus:ring-aura/20 focus:outline-none focus:bg-white",
+        "focus:border-aura focus:ring-[3px] focus:ring-aura/20 focus:outline-none focus:bg-white/10",
         // Hover states
-        "hover:bg-white hover:border-black/20",
+        "hover:bg-white/10 hover:border-white/15",
         // Placeholder styling
         "data-[placeholder]:text-muted",
         // Disabled states
@@ -129,7 +129,7 @@ function SelectItem({
         // Base item styling with much better visibility
         "relative flex w-full cursor-pointer items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium text-ink outline-none transition-colors duration-150",
         // Hover and focus states
-        "hover:bg-black/5 focus:bg-black/5",
+        "hover:bg-white/10 focus:bg-white/10",
         // Selected state
         "data-[state=checked]:bg-aura/10 data-[state=checked]:text-ink data-[state=checked]:font-semibold",
         // Disabled state
@@ -171,7 +171,7 @@ function SelectScrollUpButton({
     <SelectPrimitive.ScrollUpButton
       data-slot="select-scroll-up-button"
       className={cn(
-        "flex cursor-pointer items-center justify-center py-2 text-muted hover:text-ink hover:bg-black/5 transition-colors",
+        "flex cursor-pointer items-center justify-center py-2 text-muted hover:text-ink hover:bg-white/10 transition-colors",
         className
       )}
       {...props}
@@ -189,7 +189,7 @@ function SelectScrollDownButton({
     <SelectPrimitive.ScrollDownButton
       data-slot="select-scroll-down-button"
       className={cn(
-        "flex cursor-pointer items-center justify-center py-2 text-muted hover:text-ink hover:bg-black/5 transition-colors",
+        "flex cursor-pointer items-center justify-center py-2 text-muted hover:text-ink hover:bg-white/10 transition-colors",
         className
       )}
       {...props}

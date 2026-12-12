@@ -18,14 +18,14 @@ type Member = {
 type Entry = { userId?: string; time: string; name: string; photo: string | null; status: string; plan?: string | null; outsidePlanDays?: string | null }
 
 const PILL: Record<string, { label: string; sub: string; cls: string; dot: string }> = {
-  ACTIVE:    { label: 'Active',        sub: 'Good to go',                           cls: 'bg-green-100 text-green-800',   dot: 'bg-green-600' },
-  TRIALING:  { label: 'Active',        sub: 'Good to go',                           cls: 'bg-green-100 text-green-800',   dot: 'bg-green-600' },
-  UNPAID:    { label: 'Unpaid',        sub: "This month's payment failed or was voided — take payment before they train", cls: 'bg-red-100 text-red-800', dot: 'bg-red-600' },
-  PAST_DUE:  { label: 'Payment due',   sub: 'Let in — mention the failed payment',  cls: 'bg-amber-100 text-amber-800',   dot: 'bg-amber-500' },
-  PAUSED:    { label: 'Paused',        sub: 'Membership is paused',                 cls: 'bg-zinc-200 text-zinc-700',     dot: 'bg-zinc-500' },
-  CANCELLED: { label: 'Cancelled',     sub: 'No active membership',                 cls: 'bg-red-100 text-red-800',       dot: 'bg-red-600' },
-  EXPIRED:   { label: 'Package ended', sub: 'Package term is over — renew at the desk', cls: 'bg-red-100 text-red-800',   dot: 'bg-red-600' },
-  NONE:      { label: 'No membership', sub: 'Nothing on file',                      cls: 'bg-red-100 text-red-800',       dot: 'bg-red-600' },
+  ACTIVE:    { label: 'Active',        sub: 'Good to go',                           cls: 'bg-green-500/15 text-green-400',   dot: 'bg-green-600' },
+  TRIALING:  { label: 'Active',        sub: 'Good to go',                           cls: 'bg-green-500/15 text-green-400',   dot: 'bg-green-600' },
+  UNPAID:    { label: 'Unpaid',        sub: "This month's payment failed or was voided — take payment before they train", cls: 'bg-red-500/15 text-red-400', dot: 'bg-red-600' },
+  PAST_DUE:  { label: 'Payment due',   sub: 'Let in — mention the failed payment',  cls: 'bg-amber-500/15 text-amber-400',   dot: 'bg-amber-500' },
+  PAUSED:    { label: 'Paused',        sub: 'Membership is paused',                 cls: 'bg-white/15 text-ink2',     dot: 'bg-zinc-500' },
+  CANCELLED: { label: 'Cancelled',     sub: 'No active membership',                 cls: 'bg-red-500/15 text-red-400',       dot: 'bg-red-600' },
+  EXPIRED:   { label: 'Package ended', sub: 'Package term is over — renew at the desk', cls: 'bg-red-500/15 text-red-400',   dot: 'bg-red-600' },
+  NONE:      { label: 'No membership', sub: 'Nothing on file',                      cls: 'bg-red-500/15 text-red-400',       dot: 'bg-red-600' },
 }
 const pill = (s: string) => PILL[s] || PILL.NONE
 const fmtTime = (iso: string) => new Date(iso).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' })
@@ -58,27 +58,27 @@ export default function ReceptionPage() {
     }).catch(() => setAuthed(false))
   }, [])
 
-  if (authed === null) return <main className="min-h-screen bg-[#F7F7F8]" />
+  if (authed === null) return <main className="min-h-screen bg-canvas" />
   if (!authed) return <Login onDone={() => setAuthed(true)} />
   return (
-    <main className="min-h-screen bg-[#F7F7F8] text-zinc-900 flex flex-col items-center px-6 py-5">
+    <main className="min-h-screen bg-canvas text-ink flex flex-col items-center px-6 py-5">
       <header className="w-full max-w-2xl flex items-center justify-between mb-10">
         <div className="flex items-center gap-3">
           <Logo />
           <div className="leading-tight">
             <p className="font-semibold tracking-tight">Tracker</p>
-            <p className="text-xs text-zinc-500">Reception</p>
+            <p className="text-xs text-muted">Reception</p>
           </div>
         </div>
-        <div className="flex items-center rounded-xl bg-zinc-200/70 p-1">
+        <div className="flex items-center rounded-xl bg-white/15/70 p-1">
           {(['checkin', 'today'] as const).map(t => (
             <button key={t} onClick={() => setTab(t)}
-              className={`px-4 py-1.5 rounded-lg text-sm font-medium transition ${tab === t ? 'bg-white text-zinc-900 shadow-sm' : 'text-zinc-500 hover:text-zinc-800'}`}>
+              className={`px-4 py-1.5 rounded-lg text-sm font-medium transition ${tab === t ? 'bg-surface text-ink shadow-sm' : 'text-muted hover:text-ink2'}`}>
               {t === 'checkin' ? 'Check in' : 'Today'}
             </button>
           ))}
         </div>
-        <button onClick={() => signOut({ callbackUrl: '/reception' })} className="text-sm text-zinc-400 hover:text-zinc-700 transition">Sign out</button>
+        <button onClick={() => signOut({ callbackUrl: '/reception' })} className="text-sm text-muted hover:text-ink2 transition">Sign out</button>
       </header>
       {tab === 'checkin' ? <CheckIn /> : <Today />}
     </main>
@@ -96,19 +96,19 @@ function Login({ onDone }: { onDone: () => void }) {
     if (res?.ok) onDone(); else setErr('That login didn’t work — check the username and password.')
   }
   return (
-    <main className="min-h-screen bg-[#F7F7F8] flex items-center justify-center px-6">
-      <form onSubmit={submit} className="w-full max-w-sm bg-white border border-zinc-200 rounded-2xl shadow-sm p-8">
+    <main className="min-h-screen bg-canvas flex items-center justify-center px-6">
+      <form onSubmit={submit} className="w-full max-w-sm bg-surface border border-line rounded-2xl shadow-sm p-8">
         <Logo />
-        <h1 className="text-2xl font-semibold tracking-tight text-zinc-900 mt-6">Tracker</h1>
-        <p className="text-sm text-zinc-500 mt-1 mb-7">Sign in to the reception desk</p>
-        <label className="block text-sm font-medium text-zinc-700 mb-1.5">Username</label>
+        <h1 className="text-2xl font-semibold tracking-tight text-ink mt-6">Tracker</h1>
+        <p className="text-sm text-muted mt-1 mb-7">Sign in to the reception desk</p>
+        <label className="block text-sm font-medium text-ink2 mb-1.5">Username</label>
         <input value={u} onChange={e => setU(e.target.value)} autoFocus
-          className="w-full mb-4 h-12 px-3.5 rounded-xl border border-zinc-300 text-zinc-900 outline-none focus:border-zinc-900 focus:ring-2 focus:ring-zinc-900/10 transition" />
-        <label className="block text-sm font-medium text-zinc-700 mb-1.5">Password</label>
+          className="w-full mb-4 h-12 px-3.5 rounded-xl border border-line text-ink outline-none focus:border-aura focus:ring-2 focus:ring-aura/30 transition" />
+        <label className="block text-sm font-medium text-ink2 mb-1.5">Password</label>
         <input value={p} onChange={e => setP(e.target.value)} type="password"
-          className="w-full mb-5 h-12 px-3.5 rounded-xl border border-zinc-300 text-zinc-900 outline-none focus:border-zinc-900 focus:ring-2 focus:ring-zinc-900/10 transition" />
-        {err && <p className="text-sm text-red-700 bg-red-50 border border-red-100 rounded-lg px-3 py-2 mb-4">{err}</p>}
-        <button disabled={busy} className="w-full h-12 rounded-xl bg-zinc-900 text-white font-medium hover:bg-zinc-800 active:scale-[0.99] transition disabled:opacity-50">
+          className="w-full mb-5 h-12 px-3.5 rounded-xl border border-line text-ink outline-none focus:border-aura focus:ring-2 focus:ring-aura/30 transition" />
+        {err && <p className="text-sm text-red-400 bg-red-500/15 border border-red-500/30 rounded-lg px-3 py-2 mb-4">{err}</p>}
+        <button disabled={busy} className="w-full h-12 rounded-xl bg-ink text-onink font-medium hover:bg-ink/90 active:scale-[0.99] transition disabled:opacity-50">
           {busy ? 'Signing in…' : 'Sign in'}
         </button>
       </form>
@@ -176,17 +176,17 @@ function CheckIn() {
     <div className="w-full max-w-2xl flex flex-col items-center">
       {!member && !confirmed && (
         <>
-          <p className="text-sm text-zinc-500 mb-5">Ask the member for their 4-digit PIN</p>
+          <p className="text-sm text-muted mb-5">Ask the member for their 4-digit PIN</p>
           {/* PIN boxes */}
           <div className="flex gap-3 mb-3">
             {[0, 1, 2, 3].map(i => (
-              <div key={i} className={`h-16 w-14 rounded-xl border-2 bg-white grid place-items-center text-3xl font-semibold tabular-nums transition-colors ${pin[i] ? 'border-zinc-900 text-zinc-900' : 'border-zinc-200 text-zinc-300'}`}>
+              <div key={i} className={`h-16 w-14 rounded-xl border-2 bg-surface grid place-items-center text-3xl font-semibold tabular-nums transition-colors ${pin[i] ? 'border-zinc-900 text-ink' : 'border-line text-ink2'}`}>
                 {pin[i] || ''}
               </div>
             ))}
           </div>
           <div className="h-6 mb-2">
-            {notFound && <p className="text-sm text-red-700">No member with that PIN — try again, or search by name below.</p>}
+            {notFound && <p className="text-sm text-red-400">No member with that PIN — try again, or search by name below.</p>}
           </div>
           {/* keypad */}
           <div className="grid grid-cols-3 gap-2.5 w-full max-w-xs">
@@ -194,8 +194,8 @@ function CheckIn() {
               <button key={k}
                 onClick={() => { if (k === 'clear') reset(); else if (k === 'del') setPin(p => p.slice(0, -1)); else if (pin.length < 4) setPin(p => p + k) }}
                 className={`h-16 rounded-2xl transition active:scale-[0.96] ${/^\d$/.test(k)
-                  ? 'bg-white border border-zinc-200 shadow-sm text-2xl font-medium text-zinc-900 hover:border-zinc-300'
-                  : 'text-sm font-medium text-zinc-400 hover:text-zinc-700'}`}>
+                  ? 'bg-surface border border-line shadow-sm text-2xl font-medium text-ink hover:border-line'
+                  : 'text-sm font-medium text-muted hover:text-ink2'}`}>
                 {k === 'del' ? '⌫' : k === 'clear' ? 'Clear' : k}
               </button>
             ))}
@@ -206,17 +206,17 @@ function CheckIn() {
               onChange={e => setSearch(e.target.value)}
               onKeyDown={e => { if (e.key === 'Enter' && search.trim().length >= 2) lookup({ name: search }) }}
               placeholder="Forgot PIN? Search name, then press Enter"
-              className="w-full h-11 px-3.5 rounded-xl border border-zinc-200 bg-white text-sm text-zinc-900 placeholder:text-zinc-400 outline-none focus:border-zinc-900 focus:ring-2 focus:ring-zinc-900/10 transition" />
+              className="w-full h-11 px-3.5 rounded-xl border border-line bg-surface text-sm text-ink placeholder:text-muted outline-none focus:border-aura focus:ring-2 focus:ring-aura/30 transition" />
           </div>
           {results.length > 1 && (
-            <div className="w-full max-w-md mt-4 bg-white border border-zinc-200 rounded-2xl shadow-sm divide-y divide-zinc-100 overflow-hidden">
+            <div className="w-full max-w-md mt-4 bg-surface border border-line rounded-2xl shadow-sm divide-y divide-zinc-100 overflow-hidden">
               {results.map(m => (
                 <button key={m.id} onClick={() => { setMember(m); setResults([]) }}
-                  className="w-full flex items-center gap-3 px-4 py-3 hover:bg-zinc-50 transition text-left">
-                  <span className="h-9 w-9 rounded-full bg-zinc-100 grid place-items-center text-xs font-semibold text-zinc-600 shrink-0">{initials(m.name)}</span>
+                  className="w-full flex items-center gap-3 px-4 py-3 hover:bg-white/10 transition text-left">
+                  <span className="h-9 w-9 rounded-full bg-white/10 grid place-items-center text-xs font-semibold text-muted shrink-0">{initials(m.name)}</span>
                   <span className="flex-1 min-w-0">
-                    <span className="block font-medium text-zinc-900 truncate">{m.name}</span>
-                    <span className="block text-xs text-zinc-500">PIN {m.pin} · {planLabel(m.plan)}</span>
+                    <span className="block font-medium text-ink truncate">{m.name}</span>
+                    <span className="block text-xs text-muted">PIN {m.pin} · {planLabel(m.plan)}</span>
                   </span>
                   <StatusPill status={m.status} />
                 </button>
@@ -228,34 +228,34 @@ function CheckIn() {
 
       {/* member card */}
       {member && !confirmed && (
-        <div className="w-full max-w-md mt-4 bg-white border border-zinc-200 rounded-2xl shadow-sm overflow-hidden animate-in">
+        <div className="w-full max-w-md mt-4 bg-surface border border-line rounded-2xl shadow-sm overflow-hidden animate-in">
           <div className="p-6">
             <div className="flex items-center gap-4">
-              <div className="h-14 w-14 rounded-full bg-zinc-100 grid place-items-center text-lg font-semibold text-zinc-600 overflow-hidden shrink-0">
+              <div className="h-14 w-14 rounded-full bg-white/10 grid place-items-center text-lg font-semibold text-muted overflow-hidden shrink-0">
                 {member.photo ? <img src={member.photo} alt="" className="h-full w-full object-cover" /> : initials(member.name)}
               </div>
               <div className="min-w-0 flex-1">
-                <h2 className="text-xl font-semibold tracking-tight text-zinc-900 truncate">{member.name}</h2>
-                <p className="text-sm text-zinc-500 mt-0.5">{planLabel(member.plan)}{member.packageEnd ? ` · ends ${fmtDay(member.packageEnd)}` : (member.price ? ` · £${member.price}/mo` : '')} · PIN {member.pin}</p>
+                <h2 className="text-xl font-semibold tracking-tight text-ink truncate">{member.name}</h2>
+                <p className="text-sm text-muted mt-0.5">{planLabel(member.plan)}{member.packageEnd ? ` · ends ${fmtDay(member.packageEnd)}` : (member.price ? ` · £${member.price}/mo` : '')} · PIN {member.pin}</p>
               </div>
               <StatusPill status={member.status} />
             </div>
             {member.notes && member.notes.length > 0 && (
-              <div className="mt-4 rounded-xl bg-yellow-50 border border-yellow-200 px-4 py-3">
+              <div className="mt-4 rounded-xl bg-yellow-500/15 border border-yellow-500/30 px-4 py-3">
                 <p className="text-xs font-semibold text-yellow-900 uppercase tracking-wide mb-1">Desk notes</p>
                 {member.notes.map(n => (
                   <p key={n.id} className="text-sm text-yellow-900 leading-snug mt-1">
-                    {n.text} <span className="text-yellow-700/70 text-xs">— {n.authorName}, {fmtDay(n.createdAt)}</span>
+                    {n.text} <span className="text-yellow-400/70 text-xs">— {n.authorName}, {fmtDay(n.createdAt)}</span>
                   </p>
                 ))}
               </div>
             )}
             {member.outsidePlanDays && !member.blockedUntil && (
-              <div className="mt-4 rounded-xl bg-red-50 border border-red-200 px-4 py-3.5 flex items-start gap-3">
+              <div className="mt-4 rounded-xl bg-red-500/15 border border-red-500/30 px-4 py-3.5 flex items-start gap-3">
                 <svg className="h-5 w-5 text-red-600 shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
                 <div>
                   <p className="text-sm font-semibold text-red-900">Not a plan day — {planLabel(member.plan)} is {member.allowedDays}</p>
-                  <p className="text-sm text-red-800 mt-0.5">
+                  <p className="text-sm text-red-400 mt-0.5">
                     {member.offPlanVisits30 ? `${member.offPlanVisits30} off-plan visit${member.offPlanVisits30 === 1 ? '' : 's'} in the last 30 days. ` : ''}
                     Let them train only if they upgrade or pay for the session.
                   </p>
@@ -263,20 +263,20 @@ function CheckIn() {
               </div>
             )}
             {member.blockedUntil ? (
-              <div className="mt-4 rounded-xl bg-amber-50 border border-amber-200 px-4 py-3.5 flex items-start gap-3">
+              <div className="mt-4 rounded-xl bg-amber-500/15 border border-amber-500/30 px-4 py-3.5 flex items-start gap-3">
                 <svg className="h-5 w-5 text-amber-600 shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
                 <div>
                   <p className="text-sm font-semibold text-amber-900">Already checked in · {fmtTime(member.checkedInToday || member.lastVisit || member.blockedUntil)}</p>
-                  <p className="text-sm text-amber-800 mt-0.5">Can't check in again until {fmtTime(member.blockedUntil)}. They're either already in the gym, or they need their own membership.</p>
+                  <p className="text-sm text-amber-400 mt-0.5">Can't check in again until {fmtTime(member.blockedUntil)}. They're either already in the gym, or they need their own membership.</p>
                 </div>
               </div>
             ) : (
-              <div className="mt-4 rounded-xl bg-zinc-50 border border-zinc-100 px-4 py-3 flex items-center justify-between">
-                <p className="text-sm text-zinc-600">{pill(member.status).sub}</p>
-                <button onClick={() => setShowCamera(true)} className="text-xs font-medium text-zinc-500 hover:text-zinc-900 underline shrink-0 ml-3">
+              <div className="mt-4 rounded-xl bg-white/10 border border-line px-4 py-3 flex items-center justify-between">
+                <p className="text-sm text-muted">{pill(member.status).sub}</p>
+                <button onClick={() => setShowCamera(true)} className="text-xs font-medium text-muted hover:text-ink underline shrink-0 ml-3">
                   {member.photo ? 'Retake photo' : 'Add photo'}
                 </button>
-                <p className="text-xs text-zinc-400 text-right">
+                <p className="text-xs text-muted text-right">
                   {member.checkedInToday ? `Already in today · ${fmtTime(member.checkedInToday)}`
                     : member.lastVisit ? `Last visit ${fmtDay(member.lastVisit)}` : 'First visit'}
                   {typeof member.visits30 === 'number' && <><br />{member.visits30} visit{member.visits30 === 1 ? '' : 's'} in 30 days · {member.visitsTotal} total</>}
@@ -286,12 +286,12 @@ function CheckIn() {
           </div>
           <div className="px-6 pb-6 flex gap-3">
             {member.blockedUntil ? (
-              <button onClick={reset} className="h-12 flex-1 rounded-xl border border-zinc-200 text-sm font-medium text-zinc-600 hover:bg-zinc-50 transition">Done</button>
+              <button onClick={reset} className="h-12 flex-1 rounded-xl border border-line text-sm font-medium text-muted hover:bg-white/10 transition">Done</button>
             ) : (
               <>
-                <button onClick={reset} className="h-12 px-5 rounded-xl border border-zinc-200 text-sm font-medium text-zinc-600 hover:bg-zinc-50 transition">Cancel</button>
+                <button onClick={reset} className="h-12 px-5 rounded-xl border border-line text-sm font-medium text-muted hover:bg-white/10 transition">Cancel</button>
                 <button onClick={doCheckin} disabled={busy}
-                  className="h-12 flex-1 rounded-xl bg-zinc-900 text-white font-medium hover:bg-zinc-800 active:scale-[0.99] transition disabled:opacity-60">
+                  className="h-12 flex-1 rounded-xl bg-ink text-onink font-medium hover:bg-ink/90 active:scale-[0.99] transition disabled:opacity-60">
                   {busy ? 'Checking in…' : 'Check in'}
                 </button>
               </>
@@ -303,11 +303,11 @@ function CheckIn() {
       {/* confirmation */}
       {confirmed && member && (
         <div className="mt-20 flex flex-col items-center animate-in">
-          <div className="h-20 w-20 rounded-full bg-green-100 grid place-items-center">
+          <div className="h-20 w-20 rounded-full bg-green-500/15 grid place-items-center">
             <svg className="h-10 w-10 text-green-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
           </div>
-          <h2 className="text-2xl font-semibold tracking-tight text-zinc-900 mt-5">You're in, {member.name.split(' ')[0]}</h2>
-          <p className="text-sm text-zinc-500 mt-1">Checked in at {fmtTime(confirmed)}</p>
+          <h2 className="text-2xl font-semibold tracking-tight text-ink mt-5">You're in, {member.name.split(' ')[0]}</h2>
+          <p className="text-sm text-muted mt-1">Checked in at {fmtTime(confirmed)}</p>
         </div>
       )}
       {showCamera && member && (
@@ -335,33 +335,33 @@ function Today() {
     <div className="w-full max-w-2xl">
       <div className="flex items-end justify-between">
         <div>
-          <p className="text-sm text-zinc-500">{windowH ? `Checked in — last ${windowH}h` : today ? 'Checked in today' : `Attendance · ${date}`}</p>
+          <p className="text-sm text-muted">{windowH ? `Checked in — last ${windowH}h` : today ? 'Checked in today' : `Attendance · ${date}`}</p>
           <p className="text-6xl font-semibold tracking-tight tabular-nums mt-1">{data ? shown.length : '—'}</p>
         </div>
         <input type="date" value={date} onChange={e => setDate(e.target.value)}
-          className="h-10 px-3 rounded-xl border border-zinc-200 bg-white text-sm text-zinc-700 outline-none focus:border-zinc-900" />
+          className="h-10 px-3 rounded-xl border border-line bg-surface text-sm text-ink2 outline-none focus:border-aura" />
       </div>
-      <div className="inline-flex items-center rounded-xl bg-zinc-200/70 p-1 mt-5 mb-5">
+      <div className="inline-flex items-center rounded-xl bg-white/15/70 p-1 mt-5 mb-5">
         {([[1, 'Last hour'], [2, '2h'], [3, '3h'], [null, 'All day']] as const).map(([h, label]) => (
           <button key={label} onClick={() => setWindowH(h as number | null)} disabled={!today && h !== null}
-            className={`px-3.5 py-1.5 rounded-lg text-sm font-medium transition ${windowH === h ? 'bg-white text-zinc-900 shadow-sm' : 'text-zinc-500 hover:text-zinc-800 disabled:opacity-30'}`}>
+            className={`px-3.5 py-1.5 rounded-lg text-sm font-medium transition ${windowH === h ? 'bg-surface text-ink shadow-sm' : 'text-muted hover:text-ink2 disabled:opacity-30'}`}>
             {label}
           </button>
         ))}
       </div>
-      <div className="bg-white border border-zinc-200 rounded-2xl shadow-sm divide-y divide-zinc-100 overflow-hidden">
+      <div className="bg-surface border border-line rounded-2xl shadow-sm divide-y divide-zinc-100 overflow-hidden">
         {shown.map((e, i) => (
-          <div key={i} onClick={() => e.userId && setPeek(e.userId)} className="flex items-center gap-3 px-4 py-3 cursor-pointer hover:bg-zinc-50 transition">
-            <span className="h-9 w-9 rounded-full bg-zinc-100 grid place-items-center text-xs font-semibold text-zinc-600 shrink-0">{initials(e.name)}</span>
+          <div key={i} onClick={() => e.userId && setPeek(e.userId)} className="flex items-center gap-3 px-4 py-3 cursor-pointer hover:bg-white/10 transition">
+            <span className="h-9 w-9 rounded-full bg-white/10 grid place-items-center text-xs font-semibold text-muted shrink-0">{initials(e.name)}</span>
             <span className="flex-1 min-w-0">
-              <span className="block font-medium text-zinc-900 truncate">{e.name}</span>
-              {e.outsidePlanDays && <span className="inline-flex items-center gap-1 mt-0.5 text-[11px] font-medium text-red-700 bg-red-50 border border-red-200 rounded-full px-2 py-0.5">Not a plan day · {planLabel(e.plan ?? null)}</span>}
+              <span className="block font-medium text-ink truncate">{e.name}</span>
+              {e.outsidePlanDays && <span className="inline-flex items-center gap-1 mt-0.5 text-[11px] font-medium text-red-400 bg-red-500/15 border border-red-500/30 rounded-full px-2 py-0.5">Not a plan day · {planLabel(e.plan ?? null)}</span>}
             </span>
             <StatusPill status={e.status} />
-            <span className="text-sm text-zinc-400 tabular-nums w-12 text-right">{fmtTime(e.time)}</span>
+            <span className="text-sm text-muted tabular-nums w-12 text-right">{fmtTime(e.time)}</span>
           </div>
         ))}
-        {data && shown.length === 0 && <p className="text-sm text-zinc-400 text-center py-14">No check-ins {windowH ? `in the last ${windowH}h` : today ? 'yet today' : 'on this day'}.</p>}
+        {data && shown.length === 0 && <p className="text-sm text-muted text-center py-14">No check-ins {windowH ? `in the last ${windowH}h` : today ? 'yet today' : 'on this day'}.</p>}
       </div>
       {peek && <MemberPeek userId={peek} onClose={() => setPeek(null)} />}
     </div>

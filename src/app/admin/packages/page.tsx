@@ -81,7 +81,7 @@ function PackagesContent() {
       </div>
 
       {isPlansAdminEnabled() && (
-        <Card className="bg-white/70 border-line">
+        <Card className="bg-white/[.06] border-line">
           <CardHeader>
             <CardTitle className="text-ink text-lg">Create New Plan</CardTitle>
             <CardDescription className="text-ink2">Minimal fields; price does not auto-migrate existing members</CardDescription>
@@ -89,23 +89,23 @@ function PackagesContent() {
           <CardContent className="grid gap-3 md:grid-cols-2">
             <div>
               <Label className="text-ink/80">Key</Label>
-              <Input value={newPlan.key} onChange={e => setNewPlan(p => ({ ...p, key: e.target.value }))} className="bg-white/70 border-line text-ink" placeholder="FULL_ADULT" />
+              <Input value={newPlan.key} onChange={e => setNewPlan(p => ({ ...p, key: e.target.value }))} className="bg-white/[.06] border-line text-ink" placeholder="FULL_ADULT" />
             </div>
             <div>
               <Label className="text-ink/80">Monthly Price (£)</Label>
-              <Input type="number" step="0.01" value={newPlan.monthlyPrice} onChange={e => setNewPlan(p => ({ ...p, monthlyPrice: e.target.value }))} className="bg-white/70 border-line text-ink" placeholder="75" />
+              <Input type="number" step="0.01" value={newPlan.monthlyPrice} onChange={e => setNewPlan(p => ({ ...p, monthlyPrice: e.target.value }))} className="bg-white/[.06] border-line text-ink" placeholder="75" />
             </div>
             <div>
               <Label className="text-ink/80">Name</Label>
-              <Input value={newPlan.name} onChange={e => setNewPlan(p => ({ ...p, name: e.target.value }))} className="bg-white/70 border-line text-ink" placeholder="Full Adult Access" />
+              <Input value={newPlan.name} onChange={e => setNewPlan(p => ({ ...p, name: e.target.value }))} className="bg-white/[.06] border-line text-ink" placeholder="Full Adult Access" />
             </div>
             <div>
               <Label className="text-ink/80">Display Name</Label>
-              <Input value={newPlan.displayName} onChange={e => setNewPlan(p => ({ ...p, displayName: e.target.value }))} className="bg-white/70 border-line text-ink" placeholder="Full Access" />
+              <Input value={newPlan.displayName} onChange={e => setNewPlan(p => ({ ...p, displayName: e.target.value }))} className="bg-white/[.06] border-line text-ink" placeholder="Full Access" />
             </div>
             <div className="md:col-span-2">
               <Label className="text-ink/80">Description</Label>
-              <Input value={newPlan.description} onChange={e => setNewPlan(p => ({ ...p, description: e.target.value }))} className="bg-white/70 border-line text-ink" placeholder="Complete training freedom" />
+              <Input value={newPlan.description} onChange={e => setNewPlan(p => ({ ...p, description: e.target.value }))} className="bg-white/[.06] border-line text-ink" placeholder="Complete training freedom" />
             </div>
             <div className="md:col-span-2 space-y-2">
               <Label className="text-ink/80">Visibility</Label>
@@ -148,9 +148,9 @@ function PackagesContent() {
                       })}
                     </div>
                     <div className="grid grid-cols-2 gap-2">
-                      <Input placeholder="start HH:mm" value={w.start} onChange={e => setNewWindows(arr => { const copy = [...arr]; copy[idx] = { ...copy[idx], start: e.target.value }; return copy })} className="bg-white/70 border-line text-ink" />
+                      <Input placeholder="start HH:mm" value={w.start} onChange={e => setNewWindows(arr => { const copy = [...arr]; copy[idx] = { ...copy[idx], start: e.target.value }; return copy })} className="bg-white/[.06] border-line text-ink" />
                       <div className="flex gap-2">
-                        <Input placeholder="end HH:mm" value={w.end} onChange={e => setNewWindows(arr => { const copy = [...arr]; copy[idx] = { ...copy[idx], end: e.target.value }; return copy })} className="bg-white/70 border-line text-ink" />
+                        <Input placeholder="end HH:mm" value={w.end} onChange={e => setNewWindows(arr => { const copy = [...arr]; copy[idx] = { ...copy[idx], end: e.target.value }; return copy })} className="bg-white/[.06] border-line text-ink" />
                         <Button type="button" size="sm" variant="outline" onClick={() => setNewWindows(arr => arr.filter((_,i) => i!==idx))}>Remove</Button>
                       </div>
                     </div>
@@ -164,7 +164,7 @@ function PackagesContent() {
               <div className="space-y-2">
                 {newFeatures.map((f, idx) => (
                   <div key={idx} className="flex gap-2">
-                    <Input value={f} onChange={e => setNewFeatures(arr => { const copy = [...arr]; copy[idx] = e.target.value; return copy })} className="bg-white/70 border-line text-ink" placeholder="e.g., 7 days/week access" />
+                    <Input value={f} onChange={e => setNewFeatures(arr => { const copy = [...arr]; copy[idx] = e.target.value; return copy })} className="bg-white/[.06] border-line text-ink" placeholder="e.g., 7 days/week access" />
                     <Button type="button" size="sm" variant="outline" onClick={() => setNewFeatures(arr => arr.filter((_,i) => i!==idx))}>Remove</Button>
                   </div>
                 ))}
@@ -218,14 +218,14 @@ function PackagesContent() {
 
       <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
         {plans.map((plan) => (
-          <Card key={plan.key} className="bg-white/70 border-line">
+          <Card key={plan.key} className="bg-white/[.06] border-line">
             <CardHeader>
               <div className="flex items-center justify-between">
                 <CardTitle className="text-ink">{plan.displayName}</CardTitle>
                 <div className="flex items-center gap-2 flex-wrap">
-                  <Badge className={`border-line ${plan.active ? 'bg-green-500/20 text-green-800' : 'bg-black/5 text-ink'}`}>{plan.active ? 'Active' : 'Archived'}</Badge>
-                  {plan.migrationOnly && <Badge className="bg-orange-500/20 text-orange-800 border-orange-500/30">Migration Only</Badge>}
-                  <Badge className="bg-black/5 text-ink border-line">£{plan.monthlyPrice}/mo</Badge>
+                  <Badge className={`border-line ${plan.active ? 'bg-green-500/20 text-green-400' : 'bg-white/10 text-ink'}`}>{plan.active ? 'Active' : 'Archived'}</Badge>
+                  {plan.migrationOnly && <Badge className="bg-orange-500/20 text-orange-400 border-orange-500/30">Migration Only</Badge>}
+                  <Badge className="bg-white/10 text-ink border-line">£{plan.monthlyPrice}/mo</Badge>
                 </div>
               </div>
               <CardDescription className="text-ink2">{plan.description}</CardDescription>
@@ -272,11 +272,11 @@ function PackagesContent() {
                     <div className="grid md:grid-cols-2 gap-3">
                       <div>
                         <Label className="text-ink/80">Display Name</Label>
-                        <Input value={editDraft.displayName} onChange={e => setEditDraft((d: any) => ({ ...d, displayName: e.target.value }))} className="bg-white/70 border-line text-ink" />
+                        <Input value={editDraft.displayName} onChange={e => setEditDraft((d: any) => ({ ...d, displayName: e.target.value }))} className="bg-white/[.06] border-line text-ink" />
                       </div>
                       <div>
                         <Label className="text-ink/80">Monthly Price (£)</Label>
-                        <Input type="number" step="0.01" value={editDraft.monthlyPrice} onChange={e => setEditDraft((d: any) => ({ ...d, monthlyPrice: e.target.value }))} className="bg-white/70 border-line text-ink" />
+                        <Input type="number" step="0.01" value={editDraft.monthlyPrice} onChange={e => setEditDraft((d: any) => ({ ...d, monthlyPrice: e.target.value }))} className="bg-white/[.06] border-line text-ink" />
                       </div>
                     </div>
                     <div>
@@ -284,7 +284,7 @@ function PackagesContent() {
                       <div className="space-y-2">
                         {(editDraft.features || []).map((f: string, idx: number) => (
                           <div key={idx} className="flex gap-2">
-                            <Input value={f} onChange={e => setEditDraft((d: any) => { const arr = [...(d.features || [])]; arr[idx] = e.target.value; return { ...d, features: arr } })} className="bg-white/70 border-line text-ink" placeholder="Feature text" />
+                            <Input value={f} onChange={e => setEditDraft((d: any) => { const arr = [...(d.features || [])]; arr[idx] = e.target.value; return { ...d, features: arr } })} className="bg-white/[.06] border-line text-ink" placeholder="Feature text" />
                             <Button size="sm" variant="outline" onClick={() => setEditDraft((d: any) => ({ ...d, features: (d.features || []).filter((_: any, i: number) => i !== idx) }))}>Remove</Button>
                           </div>
                         ))}
@@ -293,7 +293,7 @@ function PackagesContent() {
                     </div>
                     <div>
                       <Label className="text-ink/80">Description</Label>
-                      <Input value={editDraft.description} onChange={e => setEditDraft((d: any) => ({ ...d, description: e.target.value }))} className="bg-white/70 border-line text-ink" />
+                      <Input value={editDraft.description} onChange={e => setEditDraft((d: any) => ({ ...d, description: e.target.value }))} className="bg-white/[.06] border-line text-ink" />
                     </div>
                     <div>
                       <Label className="text-ink/80">Allowed Windows (days,start,end)</Label>
@@ -318,9 +318,9 @@ function PackagesContent() {
                               })}
                             </div>
                             <div className="grid grid-cols-2 gap-2">
-                              <Input placeholder="HH:mm" value={w.start} onChange={e => setEditDraft((d: any) => { const arr = [...d.windows]; arr[idx] = { ...arr[idx], start: e.target.value }; return { ...d, windows: arr } })} className="bg-white/70 border-line text-ink" />
+                              <Input placeholder="HH:mm" value={w.start} onChange={e => setEditDraft((d: any) => { const arr = [...d.windows]; arr[idx] = { ...arr[idx], start: e.target.value }; return { ...d, windows: arr } })} className="bg-white/[.06] border-line text-ink" />
                               <div className="flex gap-2">
-                                <Input placeholder="HH:mm" value={w.end} onChange={e => setEditDraft((d: any) => { const arr = [...d.windows]; arr[idx] = { ...arr[idx], end: e.target.value }; return { ...d, windows: arr } })} className="bg-white/70 border-line text-ink" />
+                                <Input placeholder="HH:mm" value={w.end} onChange={e => setEditDraft((d: any) => { const arr = [...d.windows]; arr[idx] = { ...arr[idx], end: e.target.value }; return { ...d, windows: arr } })} className="bg-white/[.06] border-line text-ink" />
                                 <Button size="sm" variant="outline" onClick={() => setEditDraft((d: any) => ({ ...d, windows: d.windows.filter((_: any, i: number) => i !== idx) }))}>Remove</Button>
                               </div>
                             </div>
@@ -408,15 +408,15 @@ function OfflinePackagesSection() {
   const load = () => fetch('/api/admin/offline-packages').then(r => r.json()).then(j => setPkgs(j.packages || [])).catch(() => {})
   useEffect(() => { load() }, [])
   return (
-    <div className="rounded-3xl border border-line bg-white/70 p-4 space-y-4">
+    <div className="rounded-3xl border border-line bg-white/[.06] p-4 space-y-4">
       <div>
         <h2 className="text-lg font-semibold text-ink">Cash packages (offline)</h2>
         <p className="text-xs text-muted">Fixed-term memberships paid at the desk — no Stripe, no billing. Members get a PIN and expire at term end.</p>
       </div>
       <div className="grid gap-2 md:grid-cols-4">
-        <Input placeholder="Name e.g. 6-Month Cash" value={name} onChange={e => setName(e.target.value)} className="bg-white/70 border-line text-ink placeholder:text-ink/45" />
-        <Input placeholder="Months" type="number" min="1" max="24" value={months} onChange={e => setMonths(e.target.value)} className="bg-white/70 border-line text-ink placeholder:text-ink/45" />
-        <Input placeholder="Cash price £" type="number" step="0.01" value={price} onChange={e => setPrice(e.target.value)} className="bg-white/70 border-line text-ink placeholder:text-ink/45" />
+        <Input placeholder="Name e.g. 6-Month Cash" value={name} onChange={e => setName(e.target.value)} className="bg-white/[.06] border-line text-ink placeholder:text-ink/45" />
+        <Input placeholder="Months" type="number" min="1" max="24" value={months} onChange={e => setMonths(e.target.value)} className="bg-white/[.06] border-line text-ink placeholder:text-ink/45" />
+        <Input placeholder="Cash price £" type="number" step="0.01" value={price} onChange={e => setPrice(e.target.value)} className="bg-white/[.06] border-line text-ink placeholder:text-ink/45" />
         <Button disabled={busy || !name.trim() || !months || !price} onClick={async () => {
           setBusy(true)
           try {
@@ -430,7 +430,7 @@ function OfflinePackagesSection() {
         {pkgs.map(pk => (
           <div key={pk.id} className="flex items-center justify-between px-3 py-2 rounded-2xl border border-line">
             <span className="text-ink text-sm">{pk.name} <span className="text-ink/45">· {pk.months}mo · £{pk.price}</span></span>
-            <Button size="sm" variant="outline" className={pk.active ? 'border-line text-ink2' : 'border-green-500/20 text-green-700'}
+            <Button size="sm" variant="outline" className={pk.active ? 'border-line text-ink2' : 'border-green-500/20 text-green-400'}
               onClick={async () => { await fetch('/api/admin/offline-packages', { method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id: pk.id, active: !pk.active }) }); load() }}>
               {pk.active ? 'Deactivate' : 'Activate'}
             </Button>

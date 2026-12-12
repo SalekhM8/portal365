@@ -307,7 +307,7 @@ function RegisterDetailsContent() {
         <div className="grid gap-8 lg:grid-cols-3">
           {/* Registration Form */}
           <div className="lg:col-span-2">
-            <Card className="bg-white/70 border-line backdrop-blur-sm">
+            <Card className="bg-white/[.06] border-line backdrop-blur-sm">
               <CardHeader className="p-6 sm:p-8">
                 <CardTitle className="text-2xl text-ink">Complete Your Registration</CardTitle>
                 <CardDescription className="text-ink2">
@@ -317,7 +317,7 @@ function RegisterDetailsContent() {
               <CardContent className="p-6 sm:p-8 pt-0">
                 <form onSubmit={handleSubmit} className="space-y-6">
                   {error && (
-                    <Alert className="bg-red-500/10 border-red-500/20 text-red-700">
+                    <Alert className="bg-red-500/10 border-red-500/20 text-red-400">
                       <AlertDescription>{error}</AlertDescription>
                     </Alert>
                   )}
@@ -328,8 +328,8 @@ function RegisterDetailsContent() {
                       <User className="h-5 w-5" />
                       Personal Details
                     </h3>
-                    <Alert className="bg-amber-500/10 border-amber-500/30 text-amber-800">
-                      <AlertTriangle className="h-4 w-4 text-amber-700" />
+                    <Alert className="bg-amber-500/10 border-amber-500/30 text-amber-400">
+                      <AlertTriangle className="h-4 w-4 text-amber-400" />
                       <AlertDescription className="text-amber-100">
                         Enter the <span className="font-semibold">student's</span> details here — the person who will be training. <span className="font-semibold">Parent / guardian</span> details go in <span className="font-semibold">Emergency Contact</span> below.
                       </AlertDescription>
@@ -341,7 +341,7 @@ function RegisterDetailsContent() {
                           id="firstName"
                           value={formData.firstName}
                           onChange={(e) => handleInputChange('firstName', e.target.value)}
-                          className="bg-white/70 border-line text-ink placeholder:text-muted focus:border-aura"
+                          className="bg-white/[.06] border-line text-ink placeholder:text-muted focus:border-aura"
                           placeholder="Enter first name"
                           required
                         />
@@ -352,7 +352,7 @@ function RegisterDetailsContent() {
                           id="lastName"
                           value={formData.lastName}
                           onChange={(e) => handleInputChange('lastName', e.target.value)}
-                          className="bg-white/70 border-line text-ink placeholder:text-muted focus:border-aura"
+                          className="bg-white/[.06] border-line text-ink placeholder:text-muted focus:border-aura"
                           placeholder="Enter last name"
                           required
                         />
@@ -374,7 +374,7 @@ function RegisterDetailsContent() {
                           type="email"
                           value={formData.email}
                           onChange={(e) => handleInputChange('email', e.target.value)}
-                          className="bg-white/70 border-line text-ink placeholder:text-muted focus:border-aura"
+                          className="bg-white/[.06] border-line text-ink placeholder:text-muted focus:border-aura"
                           placeholder="Enter email address"
                           required
                         />
@@ -388,7 +388,7 @@ function RegisterDetailsContent() {
                           autoComplete="tel"
                           value={formData.phone}
                           onChange={(e) => handleInputChange('phone', e.target.value)}
-                          className="bg-white/70 border-line text-ink placeholder:text-muted focus:border-aura"
+                          className="bg-white/[.06] border-line text-ink placeholder:text-muted focus:border-aura"
                           placeholder="e.g. 07911 123456"
                           required
                         />
@@ -399,7 +399,7 @@ function RegisterDetailsContent() {
                           id="address"
                           value={formData.address}
                           onChange={(e) => handleInputChange('address', e.target.value)}
-                          className="bg-white/70 border-line text-ink placeholder:text-muted focus:border-aura"
+                          className="bg-white/[.06] border-line text-ink placeholder:text-muted focus:border-aura"
                           placeholder="House/Flat, Street, City"
                           required
                         />
@@ -410,7 +410,7 @@ function RegisterDetailsContent() {
                           id="postcode"
                           value={formData.postcode}
                           onChange={(e) => handleInputChange('postcode', e.target.value)}
-                          className="bg-white/70 border-line text-ink placeholder:text-muted focus:border-aura"
+                          className="bg-white/[.06] border-line text-ink placeholder:text-muted focus:border-aura"
                           placeholder="e.g., UB1 1AA"
                           required
                         />
@@ -432,7 +432,7 @@ function RegisterDetailsContent() {
                           type="password"
                           value={formData.password}
                           onChange={(e) => handleInputChange('password', e.target.value)}
-                          className="bg-white/70 border-line text-ink placeholder:text-muted focus:border-aura"
+                          className="bg-white/[.06] border-line text-ink placeholder:text-muted focus:border-aura"
                           placeholder="Create password"
                           required
                         />
@@ -444,7 +444,7 @@ function RegisterDetailsContent() {
                           type="password"
                           value={formData.confirmPassword}
                           onChange={(e) => handleInputChange('confirmPassword', e.target.value)}
-                          className={`bg-white/70 border-line text-white placeholder:text-muted focus:border-aura ${
+                          className={`bg-white/[.06] border-line text-white placeholder:text-muted focus:border-aura ${
                             formData.confirmPassword && formData.password !== formData.confirmPassword 
                               ? 'border-red-500/50 focus:border-red-500' 
                               : ''
@@ -453,7 +453,7 @@ function RegisterDetailsContent() {
                           required
                         />
                         {formData.confirmPassword && formData.password !== formData.confirmPassword && (
-                          <p className="text-red-700 text-xs">Passwords do not match</p>
+                          <p className="text-red-400 text-xs">Passwords do not match</p>
                         )}
                       </div>
                       <div className="space-y-2">
@@ -463,7 +463,7 @@ function RegisterDetailsContent() {
                           type="date"
                           value={formData.dateOfBirth}
                           onChange={(e) => handleInputChange('dateOfBirth', e.target.value)}
-                          className="bg-white/70 border-line text-ink placeholder:text-muted focus:border-aura"
+                          className="bg-white/[.06] border-line text-ink placeholder:text-muted focus:border-aura"
                           required
                         />
                       </div>
@@ -489,7 +489,7 @@ function RegisterDetailsContent() {
                             id="guardianName"
                             value={formData.guardian.name}
                             onChange={(e) => handleInputChange('guardian.name', e.target.value)}
-                            className="bg-white/70 border-line text-ink placeholder:text-muted focus:border-aura"
+                            className="bg-white/[.06] border-line text-ink placeholder:text-muted focus:border-aura"
                             placeholder="Full name"
                             required
                           />
@@ -503,7 +503,7 @@ function RegisterDetailsContent() {
                             autoComplete="tel"
                             value={formData.guardian.phone}
                             onChange={(e) => handleInputChange('guardian.phone', e.target.value)}
-                            className="bg-white/70 border-line text-ink placeholder:text-muted focus:border-aura"
+                            className="bg-white/[.06] border-line text-ink placeholder:text-muted focus:border-aura"
                             placeholder="e.g. 07911 123456"
                             required
                           />
@@ -535,7 +535,7 @@ function RegisterDetailsContent() {
                           id="emergencyName"
                           value={formData.emergencyContact.name}
                           onChange={(e) => handleInputChange('emergencyContact.name', e.target.value)}
-                          className="bg-white/70 border-line text-ink placeholder:text-muted focus:border-aura"
+                          className="bg-white/[.06] border-line text-ink placeholder:text-muted focus:border-aura"
                           placeholder="Emergency contact name"
                           required
                         />
@@ -549,7 +549,7 @@ function RegisterDetailsContent() {
                           autoComplete="tel"
                           value={formData.emergencyContact.phone}
                           onChange={(e) => handleInputChange('emergencyContact.phone', e.target.value)}
-                          className="bg-white/70 border-line text-ink placeholder:text-muted focus:border-aura"
+                          className="bg-white/[.06] border-line text-ink placeholder:text-muted focus:border-aura"
                           placeholder="e.g. 07911 123456"
                           required
                         />
@@ -561,7 +561,7 @@ function RegisterDetailsContent() {
                         id="emergencyRelationship"
                         value={formData.emergencyContact.relationship}
                         onChange={(e) => handleInputChange('emergencyContact.relationship', e.target.value)}
-                        className="bg-white/70 border-line text-ink placeholder:text-muted focus:border-aura"
+                        className="bg-white/[.06] border-line text-ink placeholder:text-muted focus:border-aura"
                         placeholder="Relationship to you"
                         required
                       />
@@ -587,7 +587,7 @@ function RegisterDetailsContent() {
                         onClick={() => setShowWaiverModal(true)}
                         variant="outline"
                         size="sm"
-                        className="text-xs bg-black/5 border-line text-ink hover:bg-black/10"
+                        className="text-xs bg-white/10 border-line text-ink hover:bg-white/15"
                       >
                         Review Terms
                       </Button>
@@ -603,7 +603,7 @@ function RegisterDetailsContent() {
                   <div className="rounded-3xl border border-amber-400/35 bg-amber-500/10 p-4 shadow-lg shadow-amber-900/20">
                     <div className="flex items-start gap-3">
                       <div className="mt-0.5 rounded-full bg-amber-400/20 p-1.5">
-                        <AlertTriangle className="h-4 w-4 text-amber-700" />
+                        <AlertTriangle className="h-4 w-4 text-amber-400" />
                       </div>
                       <p className="text-sm leading-relaxed text-amber-100">
                         Your first payment will be a prorated payment that calculates how much you owe for the rest of the month. For cancellations, you must give a 14-day notice.
@@ -613,7 +613,7 @@ function RegisterDetailsContent() {
 
                   <Button
                     type="submit"
-                    className="w-full bg-ink text-white hover:bg-ink/90 font-semibold py-6 text-base"
+                    className="w-full bg-ink text-onink hover:bg-ink/90 font-semibold py-6 text-base"
                     disabled={loading || !acceptedWaiver || formData.password !== formData.confirmPassword || formData.password.length < 6}
                   >
                       {loading ? (
@@ -635,7 +635,7 @@ function RegisterDetailsContent() {
 
           {/* Plan Summary */}
           <div className="lg:col-span-1">
-            <Card className="bg-white/70 border-line backdrop-blur-sm sticky top-8">
+            <Card className="bg-white/[.06] border-line backdrop-blur-sm sticky top-8">
               <CardHeader className="p-6">
                 <CardTitle className="text-xl text-ink">Plan Summary</CardTitle>
               </CardHeader>
@@ -673,7 +673,7 @@ function RegisterDetailsContent() {
 
       {/* Enhanced Terms & Conditions Modal */}
       {showWaiverModal && (
-        <div className="fixed inset-0 bg-white/70 backdrop-blur-sm flex items-center justify-center z-50 p-4">
+        <div className="fixed inset-0 bg-white/[.06] backdrop-blur-sm flex items-center justify-center z-50 p-4">
           <div className="bg-ink border border-line rounded-3xl shadow-glass-lg max-w-5xl w-full max-h-[95vh] overflow-hidden">
             {/* Header */}
             <div className="flex items-center justify-between p-6 border-b border-line bg-aura">
@@ -685,7 +685,7 @@ function RegisterDetailsContent() {
                 variant="ghost"
                 size="icon"
                 onClick={() => setShowWaiverModal(false)}
-                className="text-ink hover:bg-black/5 rounded-full"
+                className="text-ink hover:bg-white/10 rounded-full"
               >
                 <X className="h-5 w-5" />
               </Button>
@@ -702,23 +702,23 @@ function RegisterDetailsContent() {
                 </div>
                 
                 <div className="space-y-5">
-                  <div className="bg-white/70 p-4 rounded-2xl border-l-4 border-red-500">
+                  <div className="bg-white/[.06] p-4 rounded-2xl border-l-4 border-red-500">
                     <h4 className="font-semibold text-ink mb-2">1.1 Membership Agreement</h4>
                     <p className="text-sm leading-relaxed">By joining Aura MMA, you enter into a legally binding agreement to abide by all gym rules, policies, and procedures. Your membership is personal, non-transferable, and subject to all terms outlined in this agreement.</p>
                   </div>
 
-                  <div className="bg-white/70 p-4 rounded-2xl border-l-4 border-orange-500">
+                  <div className="bg-white/[.06] p-4 rounded-2xl border-l-4 border-orange-500">
                     <h4 className="font-semibold text-ink mb-2">1.2 Payment Terms & Admin Fees</h4>
                     <ul className="text-sm leading-relaxed space-y-2">
                       <li>• Monthly membership fees are due on the 1st of each month via automatic payment</li>
                       <li>• Failed or declined payments may result in immediate suspension of membership privileges</li>
-                      <li>• <strong className="text-orange-700">Repeated payment failures (3+ consecutive failures) will incur a £50 administrative fee</strong></li>
+                      <li>• <strong className="text-orange-400">Repeated payment failures (3+ consecutive failures) will incur a £50 administrative fee</strong></li>
                       <li>• All membership fees are non-refundable unless otherwise specified in writing</li>
                       <li>• Price changes require 30 days written notice</li>
                     </ul>
                   </div>
 
-                  <div className="bg-white/70 p-4 rounded-2xl border-l-4 border-yellow-500">
+                  <div className="bg-white/[.06] p-4 rounded-2xl border-l-4 border-yellow-500">
                     <h4 className="font-semibold text-ink mb-2">1.3 Facility Usage & Conduct</h4>
                     <ul className="text-sm leading-relaxed space-y-2">
                       <li>• Members must follow all posted rules and instructions from qualified staff</li>
@@ -728,7 +728,7 @@ function RegisterDetailsContent() {
                     </ul>
                   </div>
 
-                  <div className="bg-white/70 p-4 rounded-2xl border-l-4 border-blue-500">
+                  <div className="bg-white/[.06] p-4 rounded-2xl border-l-4 border-blue-500">
                     <h4 className="font-semibold text-ink mb-2">1.4 Equipment & Property Responsibility</h4>
                     <ul className="text-sm leading-relaxed space-y-2">
                       <li>• Members are financially responsible for any equipment damage caused by negligence</li>
@@ -747,7 +747,7 @@ function RegisterDetailsContent() {
                 </div>
 
                 <div className="bg-red-500/10 border border-red-500/30 p-6 rounded-2xl">
-                  <h4 className="font-semibold text-red-700 mb-3 flex items-center gap-2">
+                  <h4 className="font-semibold text-red-400 mb-3 flex items-center gap-2">
                     <AlertTriangle className="h-5 w-5" />
                     IMPORTANT: Assumption of Risk
                   </h4>
@@ -787,12 +787,12 @@ function RegisterDetailsContent() {
                 </div>
 
                 <div className="space-y-4">
-                  <div className="bg-white/70 p-4 rounded-2xl border-l-4 border-purple-500">
+                  <div className="bg-white/[.06] p-4 rounded-2xl border-l-4 border-purple-500">
                     <h4 className="font-semibold text-ink mb-2">2.1 Complete Release of Liability</h4>
                     <p className="text-sm leading-relaxed">I voluntarily assume ALL risks associated with martial arts training and completely release Aura MMA, its owners, instructors, staff, affiliates, and premises from any and all liability for injuries, damages, or losses that may occur during my participation, regardless of cause.</p>
                   </div>
 
-                  <div className="bg-white/70 p-4 rounded-2xl border-l-4 border-green-500">
+                  <div className="bg-white/[.06] p-4 rounded-2xl border-l-4 border-green-500">
                     <h4 className="font-semibold text-ink mb-2">2.2 Medical Clearance & Health Responsibility</h4>
                     <ul className="text-sm leading-relaxed space-y-2">
                       <li>• I confirm I am physically capable of participating in strenuous martial arts activities</li>
@@ -801,7 +801,7 @@ function RegisterDetailsContent() {
                     </ul>
                   </div>
 
-                  <div className="bg-white/70 p-4 rounded-2xl border-l-4 border-pink-500">
+                  <div className="bg-white/[.06] p-4 rounded-2xl border-l-4 border-pink-500">
                     <h4 className="font-semibold text-ink mb-2">2.3 Indemnification Agreement</h4>
                     <p className="text-sm leading-relaxed">I agree to indemnify and hold harmless Aura MMA from any claims, demands, lawsuits, or legal actions arising from my participation in training activities, including attorney fees and court costs.</p>
                   </div>
@@ -816,29 +816,29 @@ function RegisterDetailsContent() {
                 </div>
 
                 <div className="grid md:grid-cols-2 gap-6">
-                  <div className="bg-white/70 p-4 rounded-2xl border-l-4 border-emerald-500">
+                  <div className="bg-white/[.06] p-4 rounded-2xl border-l-4 border-emerald-500">
                     <h4 className="font-semibold text-ink mb-3">Training Safety Requirements</h4>
                     <ul className="text-sm space-y-2">
                       <li className="flex items-start gap-2">
-                        <Shield className="h-4 w-4 text-emerald-700 mt-0.5 flex-shrink-0" />
+                        <Shield className="h-4 w-4 text-emerald-400 mt-0.5 flex-shrink-0" />
                         Mandatory warm-up before all training sessions
                       </li>
                       <li className="flex items-start gap-2">
-                        <Shield className="h-4 w-4 text-emerald-700 mt-0.5 flex-shrink-0" />
+                        <Shield className="h-4 w-4 text-emerald-400 mt-0.5 flex-shrink-0" />
                         Follow all instructor guidance and protocols
                       </li>
                       <li className="flex items-start gap-2">
-                        <Shield className="h-4 w-4 text-emerald-700 mt-0.5 flex-shrink-0" />
+                        <Shield className="h-4 w-4 text-emerald-400 mt-0.5 flex-shrink-0" />
                         Report injuries immediately to staff
                       </li>
                       <li className="flex items-start gap-2">
-                        <Shield className="h-4 w-4 text-emerald-700 mt-0.5 flex-shrink-0" />
+                        <Shield className="h-4 w-4 text-emerald-400 mt-0.5 flex-shrink-0" />
                         Respect training partner boundaries
                       </li>
                     </ul>
                   </div>
 
-                  <div className="bg-white/70 p-4 rounded-2xl border-l-4 border-cyan-500">
+                  <div className="bg-white/[.06] p-4 rounded-2xl border-l-4 border-cyan-500">
                     <h4 className="font-semibold text-ink mb-3">Facility Policies</h4>
                     <ul className="text-sm space-y-2">
                       <li className="flex items-start gap-2">
@@ -871,7 +871,7 @@ function RegisterDetailsContent() {
 
                 {/* Payment Authorization & Mandate */}
                 <div className="bg-purple-500/10 border border-purple-500/30 p-6 rounded-2xl">
-                  <h4 className="font-semibold text-purple-700 mb-3">Payment Authorization & Mandate</h4>
+                  <h4 className="font-semibold text-purple-400 mb-3">Payment Authorization & Mandate</h4>
                   <ul className="text-sm leading-relaxed space-y-2 list-disc pl-5">
                     <li>
                       By submitting this form and completing payment setup, I authorize Aura MMA ("the Gym") to charge the payment method I provide for the membership selected, including recurring monthly charges on or after the 1st of each month, and any prorated or adjusted amounts disclosed during sign‑up.
@@ -895,7 +895,7 @@ function RegisterDetailsContent() {
                 </div>
 
                 <div className="bg-amber-500/10 border border-amber-500/30 p-6 rounded-2xl">
-                  <h4 className="font-semibold text-amber-700 mb-3 flex items-center gap-2">
+                  <h4 className="font-semibold text-amber-400 mb-3 flex items-center gap-2">
                     <Scale className="h-5 w-5" />
                     Binding Agreement
                   </h4>
