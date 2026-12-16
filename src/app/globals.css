@@ -7,6 +7,7 @@
    No gradients. Glass = translucent white + backdrop blur + 1px light edge. */
 :root {
   --radius: 1rem;
+  color-scheme: dark;
   --background: #000000;
   --foreground: #f5f5f7;
   --card: rgba(255, 255, 255, 0.06);

@@ -58,7 +58,7 @@ export default function AdminFamilyCreatePage() {
           <div className="grid grid-cols-2 gap-3">
             <div>
               <label className="block text-sm mb-1">Plan</label>
-              <select className="border rounded p-2 w-full" value={planKey} onChange={e=>setPlanKey(e.target.value)}>
+              <select className="border border-line bg-surface text-ink rounded-xl p-2 w-full" value={planKey} onChange={e=>setPlanKey(e.target.value)}>
                 <option value="KIDS_UNLIMITED_UNDER14">Kids Unlimited (Under 14s)</option>
                 <option value="KIDS_WEEKEND_UNDER14">Kids Weekend (Under 14s)</option>
                 <option value="FULL_ADULT">Full Adult</option>
@@ -68,7 +68,7 @@ export default function AdminFamilyCreatePage() {
             </div>
             <div>
               <label className="block text-sm mb-1">Stripe account</label>
-              <select className="border rounded p-2 w-full" value={account} onChange={e=>setAccount(e.target.value as any)}>
+              <select className="border border-line bg-surface text-ink rounded-xl p-2 w-full" value={account} onChange={e=>setAccount(e.target.value as any)}>
                 <option value="AURAUP">Aura Up</option>
                 <option value="AURA">Aura MMA</option>
                 <option value="AFC">Aura Fitness Centre</option>

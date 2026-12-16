@@ -99,8 +99,8 @@ export default function Home() {
       <section className="px-3 sm:px-6">
         <div className="relative mx-auto max-w-[1392px] overflow-hidden rounded-[2rem] bg-ink px-6 py-20 text-onink sm:px-14 sm:py-28">
           <div aria-hidden="true" className="absolute right-[-6%] top-[-10%] h-[70%] w-[38%] -skew-x-[20deg] bg-aura" />
-          <p className="font-display text-[22vw] font-extrabold uppercase leading-[.85] tracking-[-.05em] text-white sm:text-[12rem]">Aura</p>
-          <p className="mt-2 max-w-md text-base text-white/80 sm:text-lg">A collaboration by friends to spread the martial arts lifestyle in the community. One of the UK's top martial arts facilities.</p>
+          <p className="font-display text-[22vw] font-extrabold uppercase leading-[.85] tracking-[-.05em] text-onink sm:text-[12rem]">Aura</p>
+          <p className="mt-2 max-w-md text-base text-onink/75 sm:text-lg">A collaboration by friends to spread the martial arts lifestyle in the community. One of the UK's top martial arts facilities.</p>
           <div className="mt-10 inline-flex flex-wrap gap-8 rounded-3xl bg-black/[.06] px-6 py-5 text-onink shadow-[0_0_0_1px_rgba(0,0,0,.08)]">
             <div><div className="font-display text-4xl font-extrabold tracking-tight">900+</div><div className="mt-1 text-xs text-onink/70">active members</div></div>
             <div><div className="font-display text-4xl font-extrabold tracking-tight">7 days</div><div className="mt-1 text-xs text-onink/70">classes every week</div></div>

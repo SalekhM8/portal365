@@ -161,7 +161,7 @@ function DashboardContent() {
       )}
       {/* Door PIN intro modal */}
       {userData?.pin && userData?.pinAcknowledged === false && !pinDismissed && (
-        <div className="fixed inset-0 z-50 bg-white/[.06] flex items-center justify-center p-4">
+        <div className="fixed inset-0 z-50 bg-black/70 flex items-center justify-center p-4">
           <div className="bg-background border rounded-2xl max-w-sm w-full p-6 text-center shadow-glass-lg">
             <h2 className="text-xl font-bold">Your door check-in PIN</h2>
             <p className="text-sm text-muted-foreground mt-1">Tell reception this PIN when you arrive at the gym.</p>

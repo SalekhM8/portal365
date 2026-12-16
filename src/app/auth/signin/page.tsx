@@ -77,7 +77,7 @@ export default function SignInPage() {
         <p className="relative font-display text-7xl font-extrabold uppercase leading-[.9] tracking-[-.045em] xl:text-8xl">
           Show up.<br /><span className="text-aura">Every time.</span>
         </p>
-        <p className="relative max-w-sm text-sm text-white/70">Members, parents and staff all sign in here. Staff can use their username without the email part.</p>
+        <p className="relative max-w-sm text-sm text-onink/70">Members, parents and staff all sign in here. Staff can use their username without the email part.</p>
       </aside>
 
       {/* Right: glass form */}

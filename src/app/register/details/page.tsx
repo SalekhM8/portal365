@@ -673,8 +673,8 @@ function RegisterDetailsContent() {
 
       {/* Enhanced Terms & Conditions Modal */}
       {showWaiverModal && (
-        <div className="fixed inset-0 bg-white/[.06] backdrop-blur-sm flex items-center justify-center z-50 p-4">
-          <div className="bg-ink border border-line rounded-3xl shadow-glass-lg max-w-5xl w-full max-h-[95vh] overflow-hidden">
+        <div className="fixed inset-0 bg-black/70 backdrop-blur-sm flex items-center justify-center z-50 p-4">
+          <div className="bg-surface border border-line rounded-3xl shadow-glass-lg max-w-5xl w-full max-h-[95vh] overflow-hidden">
             {/* Header */}
             <div className="flex items-center justify-between p-6 border-b border-line bg-aura">
               <div>
