@@ -1606,13 +1606,13 @@ function AdminDashboardContent() {
       {/* Main Content Tabs */}
       <Tabs value={activeTab} onValueChange={setActiveTab} className="space-y-6">
         <div className="flex justify-center w-full">
-          <TabsList className="inline-grid grid-cols-2 lg:grid-cols-6 h-auto">
-            <TabsTrigger value="overview" className="text-xs lg:text-sm px-6">Overview</TabsTrigger>
-            <TabsTrigger value="customers" className="text-xs lg:text-sm px-6">Customers</TabsTrigger>
-            <TabsTrigger value="families" className="text-xs lg:text-sm px-6">Families</TabsTrigger>
-            <TabsTrigger value="payments" className="text-xs lg:text-sm px-6">Payments</TabsTrigger>
-            <TabsTrigger value="analytics" className="text-xs lg:text-sm px-6">Analytics</TabsTrigger>
-            <button type="button" onClick={() => { window.location.href = '/admin/attendance' }} className="inline-flex items-center justify-center whitespace-nowrap rounded-xl px-6 py-2 text-xs lg:text-sm font-semibold text-ink2 transition-all hover:bg-white/10 hover:text-gray-900">Attendance</button>
+          <TabsList className="no-scrollbar flex w-auto max-w-full justify-start overflow-x-auto sm:justify-center">
+            <TabsTrigger value="overview" className="shrink-0 text-xs lg:text-sm px-5 sm:px-6">Overview</TabsTrigger>
+            <TabsTrigger value="customers" className="shrink-0 text-xs lg:text-sm px-5 sm:px-6">Customers</TabsTrigger>
+            <TabsTrigger value="families" className="shrink-0 text-xs lg:text-sm px-5 sm:px-6">Families</TabsTrigger>
+            <TabsTrigger value="payments" className="shrink-0 text-xs lg:text-sm px-5 sm:px-6">Payments</TabsTrigger>
+            <TabsTrigger value="analytics" className="shrink-0 text-xs lg:text-sm px-5 sm:px-6">Analytics</TabsTrigger>
+            <button type="button" onClick={() => { window.location.href = '/admin/attendance' }} className="inline-flex h-10 shrink-0 items-center justify-center whitespace-nowrap rounded-full px-5 sm:px-6 text-xs lg:text-sm font-semibold text-ink2 transition-all hover:bg-white/10 hover:text-ink">Attendance</button>
           </TabsList>
         </div>
 
@@ -1625,7 +1625,7 @@ function AdminDashboardContent() {
                 <CardTitle>Overview</CardTitle>
                 <CardDescription>Quick access</CardDescription>
                 <Tabs defaultValue="todo" className="mt-3">
-                  <TabsList className="grid w-full grid-cols-3 h-auto">
+                  <TabsList className="grid w-full grid-cols-3">
                     <TabsTrigger value="todo" className="text-xs">To‑Do</TabsTrigger>
                     <TabsTrigger value="packages" className="text-xs">Packages{packagesTodo.length > 0 ? ` (${packagesTodo.length})` : ''}</TabsTrigger>
                     <TabsTrigger value="activity" className="text-xs">Recent</TabsTrigger>

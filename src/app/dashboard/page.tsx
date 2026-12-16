@@ -308,7 +308,7 @@ function DashboardContent() {
 
       {/* Main Content Tabs */}
         <Tabs defaultValue="classes" className="space-y-6">
-        <TabsList className="grid w-full grid-cols-3 h-auto">
+        <TabsList className="grid w-full grid-cols-3">
           <TabsTrigger value="classes" className="text-xs lg:text-sm">Timetable</TabsTrigger>
           <TabsTrigger value="payments" className="text-xs lg:text-sm">Payments</TabsTrigger>
           <TabsTrigger value="access" className="text-xs lg:text-sm">Access</TabsTrigger>
