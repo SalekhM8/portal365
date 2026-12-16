@@ -1612,7 +1612,7 @@ function AdminDashboardContent() {
             <TabsTrigger value="families" className="text-xs lg:text-sm px-6">Families</TabsTrigger>
             <TabsTrigger value="payments" className="text-xs lg:text-sm px-6">Payments</TabsTrigger>
             <TabsTrigger value="analytics" className="text-xs lg:text-sm px-6">Analytics</TabsTrigger>
-            <button type="button" onClick={() => { window.location.href = '/admin/attendance' }} className="inline-flex items-center justify-center whitespace-nowrap rounded-xl px-6 py-2 text-xs lg:text-sm font-semibold text-gray-600 transition-all hover:bg-white/10 hover:text-gray-900">Attendance</button>
+            <button type="button" onClick={() => { window.location.href = '/admin/attendance' }} className="inline-flex items-center justify-center whitespace-nowrap rounded-xl px-6 py-2 text-xs lg:text-sm font-semibold text-ink2 transition-all hover:bg-white/10 hover:text-gray-900">Attendance</button>
           </TabsList>
         </div>
 
@@ -2580,7 +2580,7 @@ function AdminDashboardContent() {
 
       {/* Customer Details Modal */}
       {selectedCustomer && (
-        <div className="fixed inset-0 bg-white/[.06] backdrop-blur-sm flex items-center justify-center z-50">
+        <div className="fixed inset-0 bg-black/70 backdrop-blur-sm flex items-center justify-center z-50">
           <div className="glass-strong p-6 sm:p-7 rounded-[1.75rem] max-w-lg w-full mx-4 max-h-[88vh] overflow-y-auto animate-rise custom-scrollbar">
             <p className="mb-2 text-xs font-semibold uppercase tracking-[.14em] text-muted">Member summary</p>
             <div className="grid gap-3">
@@ -3051,7 +3051,7 @@ function AdminDashboardContent() {
 
       {/* Update Payment Method Modal */}
       {showUpdatePM && updatePMClientSecret && updatePMPublishableKey && (
-        <div className="fixed inset-0 bg-white/[.06] backdrop-blur-sm flex items-center justify-center z-50">
+        <div className="fixed inset-0 bg-black/70 backdrop-blur-sm flex items-center justify-center z-50">
           <div className="glass-strong p-6 rounded-2xl shadow-glass max-w-md w-full mx-4 max-h-[90vh] overflow-y-auto">
             {updatePMSuccess ? (
               <div className="text-center space-y-3 py-4">
@@ -3083,7 +3083,7 @@ function AdminDashboardContent() {
 
       {/* Password Reset Success Modal */}
       {showResetSuccess && resetPasswordResult && (
-        <div className="fixed inset-0 bg-white/[.06] backdrop-blur-sm flex items-center justify-center z-50">
+        <div className="fixed inset-0 bg-black/70 backdrop-blur-sm flex items-center justify-center z-50">
           <div className="glass-strong p-6 rounded-2xl shadow-glass max-w-md w-full mx-4 max-h-[90vh] overflow-y-auto">
             <div className="text-center space-y-4">
               <div className="w-16 h-16 bg-green-500/10 rounded-full flex items-center justify-center mx-auto">
@@ -3148,7 +3148,7 @@ function AdminDashboardContent() {
 
       {/* Add Customer Modal */}
       {showAddCustomer && (
-        <div className="fixed inset-0 bg-white/[.06] backdrop-blur-sm flex items-center justify-center z-50">
+        <div className="fixed inset-0 bg-black/70 backdrop-blur-sm flex items-center justify-center z-50">
           <div className="glass-strong p-6 rounded-2xl shadow-glass max-w-2xl w-full mx-4 max-h-[90vh] overflow-y-auto">
             <h3 className="text-xl font-bold mb-4 text-ink">Add New Customer</h3>
             {addCustomerError && (
@@ -3371,7 +3371,7 @@ function AdminDashboardContent() {
 
       {/* Payment Modal */}
       {showPaymentModal && paymentClientSecret && createdSubscriptionId && (
-        <div className="fixed inset-0 bg-white/[.06] backdrop-blur-sm flex items-center justify-center z-50">
+        <div className="fixed inset-0 bg-black/70 backdrop-blur-sm flex items-center justify-center z-50">
           <div className="glass-strong p-6 rounded-2xl shadow-glass max-w-md w-full mx-4 max-h-[90vh] overflow-y-auto">
             <h3 className="text-xl font-bold mb-4 text-ink">Setup Payment Method</h3>
             <p className="text-sm text-ink2 mb-4">
@@ -3407,7 +3407,7 @@ function AdminDashboardContent() {
 
       {/* 🚀 NEW: Membership Action Modal */}
       {showMembershipActionModal && membershipAction && selectedCustomer && (
-        <div className="fixed inset-0 bg-white/[.06] backdrop-blur-sm flex items-center justify-center z-50">
+        <div className="fixed inset-0 bg-black/70 backdrop-blur-sm flex items-center justify-center z-50">
           <div className="glass-strong p-6 rounded-2xl shadow-glass max-w-md w-full mx-4 max-h-[90vh] overflow-y-auto">
             <h3 className="text-xl font-bold mb-4 text-ink">
               {membershipAction === 'pause' && 'Pause Membership'}
@@ -3596,7 +3596,7 @@ function AdminDashboardContent() {
       )}
 
       {photoLightbox && summaryPhoto && (
-        <div className="fixed inset-0 z-[60] bg-white/[.06] grid place-items-center p-6 cursor-zoom-out" onClick={() => setPhotoLightbox(false)}>
+        <div className="fixed inset-0 z-[60] bg-black/70 grid place-items-center p-6 cursor-zoom-out" onClick={() => setPhotoLightbox(false)}>
           <img src={summaryPhoto} alt="" className="max-h-[80vh] max-w-[80vw] rounded-2xl shadow-glass-lg" />
         </div>
       )}
@@ -3606,8 +3606,8 @@ function AdminDashboardContent() {
       )}
       {/* Inline field edit */}
       {editField && selectedCustomer && (
-        <div className="fixed inset-0 z-[60] bg-white/[.06] flex items-center justify-center p-4">
-          <div className="bg-ink border border-line rounded-2xl max-w-xs w-full p-5">
+        <div className="fixed inset-0 z-[60] bg-black/70 flex items-center justify-center p-4">
+          <div className="glass-pop rounded-2xl max-w-xs w-full p-5">
             <h3 className="text-ink font-semibold mb-3">Edit {editField.label}</h3>
             {editField.key === 'name' ? (
               <div className="space-y-2 mb-4">
@@ -3628,8 +3628,8 @@ function AdminDashboardContent() {
       )}
       {/* Extend Pause Modal */}
       {showExtendPause && selectedCustomer && (
-        <div className="fixed inset-0 z-50 bg-white/[.06] flex items-center justify-center p-4">
-          <div className="bg-ink border border-line rounded-2xl max-w-sm w-full p-6 max-h-[90vh] overflow-y-auto">
+        <div className="fixed inset-0 z-50 bg-black/70 flex items-center justify-center p-4">
+          <div className="glass-pop rounded-2xl max-w-sm w-full p-6 max-h-[90vh] overflow-y-auto">
             <h3 className="text-ink text-lg font-semibold">Extend pause</h3>
             <p className="text-muted text-sm mt-1 mb-4">{selectedCustomer.name} stays paused (no billing) until this date. First charge is the day after. Max 3 months total.</p>
             <Label className="text-ink mb-1.5 block">Paused until (inclusive)</Label>
@@ -3661,7 +3661,7 @@ function AdminDashboardContent() {
       )}
       {/* 🚀 NEW: Change Plan (Admin) Modal */}
       {showChangePlanModal && selectedCustomer && (
-        <div className="fixed inset-0 bg-white/[.06] backdrop-blur-sm flex items-center justify-center z-50">
+        <div className="fixed inset-0 bg-black/70 backdrop-blur-sm flex items-center justify-center z-50">
           <div className="glass-strong p-6 rounded-2xl shadow-glass max-w-lg w-full mx-4 max-h-[90vh] overflow-y-auto">
             <h3 className="text-xl font-bold mb-4 text-ink">Change Customer Plan</h3>
             <div className="space-y-4">

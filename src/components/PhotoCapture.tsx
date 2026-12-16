@@ -57,7 +57,7 @@ export default function PhotoCapture({ userId, name, onClose, onSaved }: {
   }
 
   return (
-    <div className="fixed inset-0 z-50 bg-white/[.06] flex items-center justify-center p-4">
+    <div className="fixed inset-0 z-50 bg-black/70 flex items-center justify-center p-4">
       <div className="bg-surface rounded-2xl shadow-glass w-full max-w-sm p-6 text-ink">
         <h3 className="font-semibold text-lg">Photo — {name}</h3>
         <p className="text-sm text-muted mb-4">Look at the camera, then Capture.</p>
