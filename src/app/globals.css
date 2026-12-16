@@ -76,6 +76,13 @@
     border: 1px solid rgba(255, 255, 255, 0.14);
     box-shadow: 0 12px 40px rgba(0, 0, 0, .6);
   }
+  /* Safari draws a backdrop-filter nested inside another backdrop-filter as a solid block. Nested glass keeps the tint, drops the blur. */
+  .glass .glass, .glass-strong .glass, .glass-pop .glass, .glass .glass-pop, .glass-strong .glass-pop {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+  .no-scrollbar { scrollbar-width: none; }
+  .no-scrollbar::-webkit-scrollbar { display: none; }
   .glass-card { @apply glass rounded-3xl; }
   .lift { @apply transition-all duration-220 ease-apple hover:-translate-y-[2px] hover:shadow-glass-lg; }
   .gradient-text { @apply text-aura; }
