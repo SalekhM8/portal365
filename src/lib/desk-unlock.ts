@@ -8,13 +8,15 @@ import { prisma } from '@/lib/prisma'
  *
  * - The code is stored hashed in system_settings (`reception:unlock_code`).
  * - A correct code sets a signed, httpOnly cookie that expires after UNLOCK_MINUTES.
+ *   The cookie only needs to outlive one open card: the member panel relocks
+ *   (DELETE /api/reception/unlock) when it closes, so the code is asked for every card.
  * - Routes that reveal member details call `requireDeskUnlock(request)` and return
  *   423 Locked when the cookie is missing or expired. The UI then shows the code pad.
  */
 export const DESK_CODE_KEY = 'reception:unlock_code'
 export const DESK_FAILS_KEY = 'reception:unlock_fails'
 export const UNLOCK_COOKIE = 'desk_unlock'
-export const UNLOCK_MINUTES = 10
+export const UNLOCK_MINUTES = 3
 export const MAX_FAILS = 5
 export const LOCKOUT_MINUTES = 5
 
