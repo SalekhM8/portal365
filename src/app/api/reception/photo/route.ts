@@ -2,11 +2,12 @@ import { NextRequest, NextResponse } from 'next/server'
 import { getServerSession } from 'next-auth/next'
 import { authOptions } from '@/lib/auth'
 import { prisma } from '@/lib/prisma'
+import { requireDeskUnlock } from "@/lib/desk-unlock"
 
 const ALLOWED = ['RECEPTIONIST', 'ADMIN', 'SUPER_ADMIN']
-async function gate() {
+async function gate(): Promise<string | null> {
   const session = await getServerSession(authOptions) as any
-  return session?.user?.role && ALLOWED.includes(session.user.role)
+  return session?.user?.role && ALLOWED.includes(session.user.role) ? session.user.role : null
 }
 
 // GET ?userId= -> current photo (on-demand so big lists never carry base64)
@@ -20,7 +21,10 @@ export async function GET(request: NextRequest) {
 
 // POST { userId, image: dataURL } -> save member photo
 export async function POST(request: NextRequest) {
-  if (!(await gate())) return NextResponse.json({ error: 'Forbidden' }, { status: 403 })
+  const role = await gate()
+  if (!role) return NextResponse.json({ error: 'Forbidden' }, { status: 403 })
+  const locked = requireDeskUnlock(request, role)
+  if (locked) return locked
   const { userId, image } = await request.json().catch(() => ({}))
   if (!userId || typeof image !== 'string') return NextResponse.json({ error: 'userId and image required' }, { status: 400 })
   if (!/^data:image\/jpeg;base64,/.test(image)) return NextResponse.json({ error: 'JPEG data URL required' }, { status: 400 })
@@ -34,7 +38,10 @@ export async function POST(request: NextRequest) {
 
 // DELETE { userId } -> remove member photo
 export async function DELETE(request: NextRequest) {
-  if (!(await gate())) return NextResponse.json({ error: 'Forbidden' }, { status: 403 })
+  const role = await gate()
+  if (!role) return NextResponse.json({ error: 'Forbidden' }, { status: 403 })
+  const locked = requireDeskUnlock(request, role)
+  if (locked) return locked
   const { userId } = await request.json().catch(() => ({}))
   if (!userId) return NextResponse.json({ error: 'userId required' }, { status: 400 })
   await prisma.user.update({ where: { id: userId }, data: { profileImage: null } })

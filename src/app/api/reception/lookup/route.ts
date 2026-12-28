@@ -67,7 +67,7 @@ export async function POST(request: NextRequest) {
       id: u.id,
       name: `${u.firstName} ${u.lastName}`.replace(/\s+/g, ' ').trim(),
       photo: u.profileImage || null,
-      pin: u.pin,
+      // PIN deliberately not returned here: the check-in screen is public-facing. Staff see it on the locked member card.
       plan,
       price: Number(sub?.monthlyPrice ?? membership?.monthlyPrice ?? 0),
       status,
