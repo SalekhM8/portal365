@@ -79,7 +79,6 @@ export default function ReceptionPage() {
           ))}
         </div>
         <div className="flex items-center gap-4">
-          <button onClick={() => fetch('/api/reception/unlock', { method: 'DELETE' })} title="Lock member details again now" className="text-sm text-muted hover:text-ink2 transition">Lock desk</button>
           <button onClick={() => signOut({ callbackUrl: '/reception' })} className="text-sm text-muted hover:text-ink2 transition">Sign out</button>
         </div>
       </header>

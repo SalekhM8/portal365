@@ -63,7 +63,7 @@ export default function AdminAttendancePage() {
           <form onSubmit={saveCode} className="glass rounded-2xl p-4 mb-5 flex flex-wrap items-end gap-3">
             <div className="flex-1 min-w-[220px]">
               <p className="text-sm font-semibold">Reception desk code</p>
-              <p className="text-xs text-muted mt-0.5">Staff enter this on the tablet to open a member's card (address, phone, PIN, notes). 4–6 digits. Unlocks for 10 minutes.</p>
+              <p className="text-xs text-muted mt-0.5">Staff enter this on the tablet to open a member's card (address, phone, PIN, notes). 4–6 digits. Asked every time a card is opened.</p>
             </div>
             <input inputMode="numeric" pattern="[0-9]*" maxLength={6} value={newCode} onChange={e => setNewCode(e.target.value.replace(/\D/g, ''))} placeholder="New code"
               className="h-10 w-32 rounded-xl border border-line bg-white/[.06] px-3 text-sm tracking-[.3em] text-ink placeholder:tracking-normal placeholder:text-muted outline-none focus:border-aura" />

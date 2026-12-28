@@ -33,7 +33,7 @@ export default function DeskUnlockPad({ onUnlocked, onCancel }: { onUnlocked: ()
     <div className="flex flex-col items-center text-center py-2" onClick={e => e.stopPropagation()}>
       <p className="text-xs font-semibold uppercase tracking-[.12em] text-muted">Staff only</p>
       <h3 className="mt-1 text-lg font-semibold tracking-tight">Enter the desk code</h3>
-      <p className="mt-1 text-sm text-muted max-w-[260px]">Member details stay locked until a staff member enters the code. It unlocks the desk for 10 minutes.</p>
+      <p className="mt-1 text-sm text-muted max-w-[260px]">Member details stay locked until a staff member enters the code. It is asked every time a card is opened.</p>
       <div className="mt-5 flex gap-2" aria-label="code">
         {Array.from({ length: Math.max(4, code.length) }).map((_, i) => (
           <div key={i} className={`h-3 w-3 rounded-full transition-colors ${code[i] ? 'bg-ink' : 'bg-white/20'}`} />

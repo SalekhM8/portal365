@@ -59,6 +59,9 @@ export default function MemberPeek({ userId, onClose }: { userId: string; onClos
     }).catch(() => setErr('Failed to load'))
   }, [userId])
   useEffect(() => { load() }, [load])
+  // Relock when the card closes so the next card asks for the code again.
+  // keepalive lets the request finish even if the page is navigating away.
+  useEffect(() => () => { fetch('/api/reception/unlock', { method: 'DELETE', keepalive: true }).catch(() => {}) }, [])
 
   const deletePhoto = async () => {
     if (!m?.photo || !confirm('Delete this photo?')) return
