@@ -3,6 +3,7 @@ import { getServerSession } from 'next-auth/next'
 import { authOptions } from '@/lib/auth'
 import { prisma } from '@/lib/prisma'
 import { ukDateTime } from '@/lib/uk-time'
+import { requireDeskUnlock } from "@/lib/desk-unlock"
 
 const ALLOWED = ['RECEPTIONIST', 'ADMIN', 'SUPER_ADMIN']
 const MAX_LEN = 500
@@ -19,7 +20,10 @@ const shapeNote = (n: { id: string; text: string; authorName: string; createdAt:
 
 // GET ?userId= -> all notes, newest first
 export async function GET(request: NextRequest) {
-  if (!(await staff())) return NextResponse.json({ error: 'Forbidden' }, { status: 403 })
+  const me = await staff()
+  if (!me) return NextResponse.json({ error: 'Forbidden' }, { status: 403 })
+  const locked = requireDeskUnlock(request, me.role)
+  if (locked) return locked
   const userId = request.nextUrl.searchParams.get('userId')
   if (!userId) return NextResponse.json({ error: 'userId required' }, { status: 400 })
   const notes = await prisma.memberNote.findMany({ where: { userId }, orderBy: { createdAt: 'desc' } })
@@ -30,6 +34,8 @@ export async function GET(request: NextRequest) {
 export async function POST(request: NextRequest) {
   const me = await staff()
   if (!me) return NextResponse.json({ error: 'Forbidden' }, { status: 403 })
+  const locked = requireDeskUnlock(request, me.role)
+  if (locked) return locked
   const { userId, text } = await request.json().catch(() => ({}))
   const clean = typeof text === 'string' ? text.trim() : ''
   if (!userId || !clean) return NextResponse.json({ error: 'userId and text required' }, { status: 400 })

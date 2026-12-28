@@ -1,7 +1,8 @@
 'use client'
 
-import { useEffect, useState } from 'react'
+import { useCallback, useEffect, useState } from 'react'
 import PhotoCapture from '@/components/PhotoCapture'
+import DeskUnlockPad from '@/components/DeskUnlockPad'
 
 type Peek = {
   id: string; name: string; photo: string | null; pin: string | null
@@ -29,6 +30,7 @@ export default function MemberPeek({ userId, onClose }: { userId: string; onClos
   const [noteText, setNoteText] = useState('')
   const [noteBusy, setNoteBusy] = useState(false)
   const [noteErr, setNoteErr] = useState('')
+  const [locked, setLocked] = useState(false)
   const addNote = async () => {
     const text = noteText.trim(); if (!text || noteBusy) return
     setNoteBusy(true); setNoteErr('')
@@ -36,33 +38,42 @@ export default function MemberPeek({ userId, onClose }: { userId: string; onClos
     const j = await r.json().catch(() => ({}))
     setNoteBusy(false)
     if (r.ok && j.note) { setM(p => p ? { ...p, notes: [j.note, ...(p.notes || [])] } : p); setNoteText('') }
+    else if (r.status === 423) setLocked(true)
     else setNoteErr(j.error || 'Could not save the note')
   }
   const deleteNote = async (id: string) => {
     if (!confirm('Delete this note?')) return
     const r = await fetch('/api/reception/notes', { method: 'DELETE', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id }) })
     if (r.ok) setM(p => p ? { ...p, notes: (p.notes || []).filter(n => n.id !== id) } : p)
+    else if (r.status === 423) setLocked(true)
     else { const j = await r.json().catch(() => ({})); setNoteErr(j.error || 'Could not delete') }
   }
 
-  useEffect(() => {
-    fetch(`/api/reception/member?userId=${userId}`).then(r => r.json())
-      .then(j => j.member ? setM(j.member) : setErr(j.error || 'Not found'))
-      .catch(() => setErr('Failed to load'))
+  const load = useCallback(() => {
+    setErr('')
+    fetch(`/api/reception/member?userId=${userId}`).then(async r => {
+      if (r.status === 423) { setLocked(true); return }
+      setLocked(false)
+      const j = await r.json().catch(() => ({}))
+      if (j.member) setM(j.member); else setErr(j.error || 'Not found')
+    }).catch(() => setErr('Failed to load'))
   }, [userId])
+  useEffect(() => { load() }, [load])
 
   const deletePhoto = async () => {
     if (!m?.photo || !confirm('Delete this photo?')) return
     const r = await fetch('/api/reception/photo', { method: 'DELETE', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ userId }) })
     if (r.ok) setM(p => p ? { ...p, photo: null } : p)
+    else if (r.status === 423) setLocked(true)
   }
 
   return (
     <div className="fixed inset-0 z-[70] bg-black/70 flex items-center justify-center p-4" onClick={onClose}>
       <div className="bg-surface rounded-2xl shadow-glass-lg w-full max-w-sm p-6 text-ink" onClick={e => e.stopPropagation()}>
-        {err && <p className="text-sm text-red-400">{err}</p>}
-        {!m && !err && <p className="text-sm text-muted py-8 text-center">Loading…</p>}
-        {m && (
+        {locked && <DeskUnlockPad onUnlocked={load} onCancel={onClose} />}
+        {!locked && err && <p className="text-sm text-red-400">{err}</p>}
+        {!locked && !m && !err && <p className="text-sm text-muted py-8 text-center">Loading…</p>}
+        {!locked && m && (
           <>
             <div className="flex items-center gap-4">
               <div className="h-16 w-16 rounded-full bg-white/10 grid place-items-center text-lg font-semibold text-muted overflow-hidden shrink-0">

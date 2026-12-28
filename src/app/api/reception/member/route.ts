@@ -4,6 +4,7 @@ import { authOptions } from '@/lib/auth'
 import { prisma } from '@/lib/prisma'
 import { effectiveMemberStatus, isUnpaidThisMonth, ukMonthStart } from '@/lib/member-status'
 import { planAccessDays, planAllowedWeekdays, ukWeekday } from '@/lib/plan-access'
+import { requireDeskUnlock } from "@/lib/desk-unlock"
 
 const ALLOWED = ['RECEPTIONIST', 'ADMIN', 'SUPER_ADMIN']
 
@@ -13,6 +14,8 @@ export async function GET(request: NextRequest) {
   if (!session?.user?.role || !ALLOWED.includes(session.user.role)) {
     return NextResponse.json({ error: 'Forbidden' }, { status: 403 })
   }
+  const locked = requireDeskUnlock(request, session.user.role)
+  if (locked) return locked
   const userId = request.nextUrl.searchParams.get('userId')
   if (!userId) return NextResponse.json({ error: 'userId required' }, { status: 400 })
   const u = await prisma.user.findUnique({ where: { id: userId } })

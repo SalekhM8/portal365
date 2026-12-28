@@ -6,7 +6,7 @@ import PhotoCapture from '@/components/PhotoCapture'
 import MemberPeek from '@/components/MemberPeek'
 
 type Member = {
-  id: string; name: string; photo: string | null; pin: string
+  id: string; name: string; photo: string | null
   plan: string | null; price: number; status: string
   packageEnd?: string | null
   lastVisit: string | null; checkedInToday: string | null
@@ -78,7 +78,10 @@ export default function ReceptionPage() {
             </button>
           ))}
         </div>
-        <button onClick={() => signOut({ callbackUrl: '/reception' })} className="text-sm text-muted hover:text-ink2 transition">Sign out</button>
+        <div className="flex items-center gap-4">
+          <button onClick={() => fetch('/api/reception/unlock', { method: 'DELETE' })} title="Lock member details again now" className="text-sm text-muted hover:text-ink2 transition">Lock desk</button>
+          <button onClick={() => signOut({ callbackUrl: '/reception' })} className="text-sm text-muted hover:text-ink2 transition">Sign out</button>
+        </div>
       </header>
       {tab === 'checkin' ? <CheckIn /> : <Today />}
     </main>
@@ -216,7 +219,7 @@ function CheckIn() {
                   <span className="h-9 w-9 rounded-full bg-white/10 grid place-items-center text-xs font-semibold text-muted shrink-0">{initials(m.name)}</span>
                   <span className="flex-1 min-w-0">
                     <span className="block font-medium text-ink truncate">{m.name}</span>
-                    <span className="block text-xs text-muted">PIN {m.pin} · {planLabel(m.plan)}</span>
+                    <span className="block text-xs text-muted">{planLabel(m.plan)}</span>
                   </span>
                   <StatusPill status={m.status} />
                 </button>
@@ -236,7 +239,7 @@ function CheckIn() {
               </div>
               <div className="min-w-0 flex-1">
                 <h2 className="text-xl font-semibold tracking-tight text-ink truncate">{member.name}</h2>
-                <p className="text-sm text-muted mt-0.5">{planLabel(member.plan)}{member.packageEnd ? ` · ends ${fmtDay(member.packageEnd)}` : (member.price ? ` · £${member.price}/mo` : '')} · PIN {member.pin}</p>
+                <p className="text-sm text-muted mt-0.5">{planLabel(member.plan)}{member.packageEnd ? ` · ends ${fmtDay(member.packageEnd)}` : (member.price ? ` · £${member.price}/mo` : '')}</p>
               </div>
               <StatusPill status={member.status} />
             </div>
