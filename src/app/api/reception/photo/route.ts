@@ -20,11 +20,10 @@ export async function GET(request: NextRequest) {
 }
 
 // POST { userId, image: dataURL } -> save member photo
+// Not behind the desk code: staff take the photo on the check-in screen right after a
+// member types their PIN, before any card is opened. Saving a photo reveals nothing.
 export async function POST(request: NextRequest) {
-  const role = await gate()
-  if (!role) return NextResponse.json({ error: 'Forbidden' }, { status: 403 })
-  const locked = requireDeskUnlock(request, role)
-  if (locked) return locked
+  if (!(await gate())) return NextResponse.json({ error: 'Forbidden' }, { status: 403 })
   const { userId, image } = await request.json().catch(() => ({}))
   if (!userId || typeof image !== 'string') return NextResponse.json({ error: 'userId and image required' }, { status: 400 })
   if (!/^data:image\/jpeg;base64,/.test(image)) return NextResponse.json({ error: 'JPEG data URL required' }, { status: 400 })
